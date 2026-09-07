@@ -40,7 +40,7 @@ const {
   hasSupabase
 } = require("../../api/_lib.js");
 
-const adminUsername = process.env.ADMIN_USERNAME || "Preetham Shetty";
+const adminUsername = process.env.ADMIN_USERNAME || "PreethamShetty";
 const adminPassword = process.env.ADMIN_PASSWORD || "Sinchana$06";
 const sessionSecret = process.env.ADMIN_SESSION_SECRET || "portfolio_secret_secure_key_2026";
 const adminSessions = new Map();

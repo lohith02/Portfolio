@@ -15,7 +15,7 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ success: false, message: "Method not allowed" });
   }
 
-  const adminUsername = process.env.ADMIN_USERNAME || "Preetham Shetty";
+  const adminUsername = process.env.ADMIN_USERNAME || "PreethamShetty";
   const adminPassword = process.env.ADMIN_PASSWORD || "Sinchana$06";
   const sessionSecret = process.env.ADMIN_SESSION_SECRET || "default_session_secret_portfolio_key";
 

@@ -12,12 +12,12 @@
   <main class="admin-shell admin-login-shell">
     <p class="admin-kicker">PRIVATE AREA</p>
     <h1>Admin access</h1>
-    <form id="admin-login-form" class="admin-form">
+    <form id="admin-login-form" class="admin-form" autocomplete="off">
       <label>USERNAME
-        <input name="username" type="text" autocomplete="username" placeholder="Preetham Shetty" required />
+        <input name="username" type="text" autocomplete="off" required />
       </label>
       <label>PASSWORD
-        <input name="password" type="password" autocomplete="current-password" placeholder="••••••••" required />
+        <input name="password" type="password" autocomplete="new-password" required />
       </label>
       <button type="submit">SIGN IN</button>
       <p id="admin-status" class="admin-status" role="status"></p>
