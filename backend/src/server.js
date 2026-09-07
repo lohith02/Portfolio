@@ -34,9 +34,15 @@ const mailTransporter = process.env.SMTP_HOST
   })
   : null;
 
-const adminUsername = process.env.ADMIN_USERNAME || "admin";
-const adminPassword = process.env.ADMIN_PASSWORD || "admin123";
-const sessionSecret = process.env.ADMIN_SESSION_SECRET || "default_session_secret_key";
+const {
+  saveToSupabase,
+  fetchFromSupabase,
+  hasSupabase
+} = require("../../api/_lib.js");
+
+const adminUsername = process.env.ADMIN_USERNAME || "Preetham Shetty";
+const adminPassword = process.env.ADMIN_PASSWORD || "Sinchana$06";
+const sessionSecret = process.env.ADMIN_SESSION_SECRET || "portfolio_secret_secure_key_2026";
 const adminSessions = new Map();
 
 async function readLocalInquiries() {
@@ -114,7 +120,7 @@ app.use(helmet({
   contentSecurityPolicy: false
 }));
 app.use(cors({
-  origin: allowedOrigins.length ? allowedOrigins : true,
+  origin: true,
   credentials: true
 }));
 app.use(express.json({ limit: "10kb" }));
@@ -153,11 +159,17 @@ app.post("/api/admin/logout", requireAdmin, (req, res) => {
 
 app.get("/api/admin/inquiries", requireAdmin, async (req, res) => {
   try {
-    const sheetsData = await fetchFromGoogleSheets();
-    const inquiries = sheetsData || await readLocalInquiries();
+    let inquiries = null;
+    if (hasSupabase()) {
+      inquiries = await fetchFromSupabase();
+    }
+    if (!inquiries) {
+      const sheetsData = await fetchFromGoogleSheets();
+      inquiries = sheetsData || await readLocalInquiries();
+    }
     res.json({
       success: true,
-      inquiries: inquiries.sort((left, right) => new Date(right.created_at || 0) - new Date(left.created_at || 0))
+      inquiries: (inquiries || []).sort((left, right) => new Date(right.created_at || 0) - new Date(left.created_at || 0))
     });
   } catch (error) {
     console.error("Unable to read inquiries:", error.message);
@@ -200,7 +212,10 @@ app.post("/api/inquiries", async (req, res) => {
 
     inquiries.push(inquiry);
     await writeLocalInquiries(inquiries);
-    await syncToGoogleSheets(inquiry);
+    await Promise.allSettled([
+      saveToSupabase(inquiry),
+      syncToGoogleSheets(inquiry)
+    ]);
 
     if (mailTransporter && process.env.CONTACT_EMAIL && process.env.SMTP_USER) {
       try {

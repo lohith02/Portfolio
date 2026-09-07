@@ -1,4 +1,8 @@
-const apiRoot = window.location.origin;
+const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+const apiRoot = isLocal && window.location.port !== '4173'
+  ? 'http://localhost:4173'
+  : (window.PORTFOLIO_API_URL || window.location.origin);
+
 const loginForm = document.querySelector('#admin-login-form');
 const statusElement = document.querySelector('#admin-status');
 const inquiryList = document.querySelector('#inquiry-list');
@@ -17,7 +21,7 @@ if (loginForm) {
       const response = await fetch(`${apiRoot}/api/admin/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        credentials: 'same-origin',
+        credentials: isLocal && window.location.port !== '4173' ? 'include' : 'same-origin',
         body: JSON.stringify(payload)
       });
       const text = await response.text();
@@ -25,7 +29,7 @@ if (loginForm) {
       try {
         result = JSON.parse(text);
       } catch (e) {
-        throw new Error(`Server error (${response.status}): ${text.slice(0, 80)}`);
+        throw new Error(`Server error (${response.status}): ${text.slice(0, 100)}`);
       }
       if (!response.ok) throw new Error(result.message || 'Unable to sign in');
       window.location.href = '/admin.html';
@@ -56,7 +60,9 @@ function renderInquiry(inquiry) {
 }
 
 if (inquiryList) {
-  fetch(`${apiRoot}/api/admin/inquiries`, { credentials: 'same-origin' })
+  fetch(`${apiRoot}/api/admin/inquiries`, {
+    credentials: isLocal && window.location.port !== '4173' ? 'include' : 'same-origin'
+  })
     .then(async (response) => {
       if (response.status === 401) {
         window.location.href = '/admin-login.html';
@@ -67,7 +73,7 @@ if (inquiryList) {
       try {
         result = JSON.parse(text);
       } catch (e) {
-        throw new Error(`Server response error (${response.status}): ${text.slice(0, 80)}`);
+        throw new Error(`Server response error (${response.status}): ${text.slice(0, 100)}`);
       }
       if (!response.ok) throw new Error(result.message || 'Unable to load inquiries');
       return result;
@@ -82,6 +88,9 @@ if (inquiryList) {
 }
 
 document.querySelector('#admin-logout')?.addEventListener('click', async () => {
-  await fetch(`${apiRoot}/api/admin/logout`, { method: 'POST', credentials: 'same-origin' });
+  await fetch(`${apiRoot}/api/admin/logout`, {
+    method: 'POST',
+    credentials: isLocal && window.location.port !== '4173' ? 'include' : 'same-origin'
+  });
   window.location.href = '/admin-login.html';
 });

@@ -9,8 +9,11 @@ if (inquiryForm) {
 
     const data = new FormData(inquiryForm);
     const payload = Object.fromEntries(data.entries());
-    const isLocalTestMode = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-    const apiUrl = window.PORTFOLIO_API_URL || window.location.origin;
+    const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    const apiUrl = isLocal && window.location.port !== '4173'
+      ? 'http://localhost:4173'
+      : (window.PORTFOLIO_API_URL || window.location.origin);
+
     const submitButton = inquiryForm.querySelector('button[type="submit"]');
 
     if (submitButton) submitButton.disabled = true;
@@ -36,7 +39,7 @@ if (inquiryForm) {
       inquiryForm.reset();
       if (formStatus) {
         let successText = 'Thank you! Your inquiry has been sent successfully. I will get back to you soon.';
-        if (isLocalTestMode) {
+        if (isLocal) {
           successText += ' (Local test mode)';
         }
         formStatus.textContent = successText;
