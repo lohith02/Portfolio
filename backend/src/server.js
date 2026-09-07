@@ -37,13 +37,14 @@ const mailTransporter = process.env.SMTP_HOST
 const {
   saveToSupabase,
   fetchFromSupabase,
-  hasSupabase
+  hasSupabase,
+  generateAdminToken,
+  verifyAdminSession
 } = require("../../api/_lib.js");
 
 const adminUsername = process.env.ADMIN_USERNAME || "PreethamShetty";
 const adminPassword = process.env.ADMIN_PASSWORD || "Sinchana$06";
 const sessionSecret = process.env.ADMIN_SESSION_SECRET || "portfolio_secret_secure_key_2026";
-const adminSessions = new Map();
 
 async function readLocalInquiries() {
   try {
@@ -100,16 +101,8 @@ function safeEqual(left, right) {
   return leftBuffer.length === rightBuffer.length && crypto.timingSafeEqual(leftBuffer, rightBuffer);
 }
 
-function createAdminToken() {
-  const nonce = crypto.randomBytes(32).toString("hex");
-  return `${nonce}.${crypto.createHmac("sha256", sessionSecret).update(nonce).digest("hex")}`;
-}
-
 function requireAdmin(req, res, next) {
-  const token = req.headers.cookie?.match(/portfolio_admin=([^;]+)/)?.[1];
-  const createdAt = token && adminSessions.get(token);
-  if (!token || !createdAt || Date.now() - createdAt > 8 * 60 * 60 * 1000) {
-    if (token) adminSessions.delete(token);
+  if (!verifyAdminSession(req)) {
     return res.status(401).json({ success: false, message: "Admin authentication required" });
   }
   next();
@@ -125,14 +118,6 @@ app.use(cors({
 }));
 app.use(express.json({ limit: "10kb" }));
 
-app.get("/admin.html", (req, res) => {
-  const token = req.headers.cookie?.match(/portfolio_admin=([^;]+)/)?.[1];
-  if (!token || !adminSessions.has(token)) {
-    return res.sendFile(path.join(frontendDir, "admin-login.html"));
-  }
-  res.sendFile(path.join(frontendDir, "admin.html"));
-});
-
 app.use(express.static(frontendDir));
 
 app.post("/api/admin/login", (req, res) => {
@@ -141,18 +126,16 @@ app.post("/api/admin/login", (req, res) => {
     return res.status(401).json({ success: false, message: "Invalid admin credentials" });
   }
 
-  const token = createAdminToken();
-  adminSessions.set(token, Date.now());
+  const token = generateAdminToken(sessionSecret);
+  const isHttps = Boolean(req.secure || req.headers?.["x-forwarded-proto"] === "https" || process.env.NODE_ENV === "production");
   res.setHeader(
     "Set-Cookie",
-    `portfolio_admin=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=28800${process.env.NODE_ENV === "production" ? "; Secure" : ""}`
+    `portfolio_admin=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=28800${isHttps ? "; Secure" : ""}`
   );
-  res.json({ success: true });
+  res.json({ success: true, token });
 });
 
-app.post("/api/admin/logout", requireAdmin, (req, res) => {
-  const token = req.headers.cookie?.match(/portfolio_admin=([^;]+)/)?.[1];
-  if (token) adminSessions.delete(token);
+app.post("/api/admin/logout", (req, res) => {
   res.setHeader("Set-Cookie", "portfolio_admin=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0");
   res.json({ success: true });
 });

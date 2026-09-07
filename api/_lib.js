@@ -44,10 +44,20 @@ function generateAdminToken(sessionSecret) {
   return `${payload}.${hmac}`;
 }
 
+function extractAdminToken(req) {
+  const authHeader = req.headers?.authorization || req.headers?.Authorization;
+  if (authHeader && typeof authHeader === "string") {
+    const match = authHeader.match(/^Bearer\s+(.+)$/i);
+    if (match && match[1]) return match[1].trim();
+  }
+  const cookies = parseCookies(req.headers?.cookie);
+  if (cookies.portfolio_admin) return cookies.portfolio_admin.trim();
+  return null;
+}
+
 function verifyAdminSession(req) {
-  const sessionSecret = process.env.ADMIN_SESSION_SECRET || "default_session_secret_portfolio_key";
-  const cookies = parseCookies(req.headers.cookie);
-  const token = cookies.portfolio_admin;
+  const sessionSecret = process.env.ADMIN_SESSION_SECRET || "portfolio_secret_secure_key_2026";
+  const token = extractAdminToken(req);
   if (!token || typeof token !== "string") return false;
 
   const parts = token.split(".");

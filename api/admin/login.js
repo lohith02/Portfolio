@@ -27,10 +27,11 @@ module.exports = async function handler(req, res) {
   }
 
   const token = generateAdminToken(sessionSecret);
+  const isHttps = Boolean(req.secure || req.headers?.["x-forwarded-proto"] === "https");
 
   res.setHeader(
     "Set-Cookie",
-    `portfolio_admin=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=28800; Secure`
+    `portfolio_admin=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=28800${isHttps ? "; Secure" : ""}`
   );
-  return res.status(200).json({ success: true });
+  return res.status(200).json({ success: true, token });
 };
