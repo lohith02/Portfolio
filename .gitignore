@@ -4,3 +4,8 @@ backend/.env
 .env
 .vscode/
 backend/data/
+dist/
+*.json.key
+cortana-*.json
+*service_account*.json
+*serviceaccount*.json

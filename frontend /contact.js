@@ -23,7 +23,14 @@ if (inquiryForm) {
         body: JSON.stringify(payload)
       });
 
-      const result = await response.json();
+      const text = await response.text();
+      let result;
+      try {
+        result = JSON.parse(text);
+      } catch (e) {
+        throw new Error(`Server returned error (${response.status}). Please try again later.`);
+      }
+
       if (!response.ok) throw new Error(result.message || 'Unable to send inquiry');
 
       inquiryForm.reset();
@@ -38,9 +45,12 @@ if (inquiryForm) {
       }
     } catch (error) {
       const message = error instanceof TypeError && error.message === 'Failed to fetch'
-        ? 'Unable to connect to the inquiry server. Please start the backend and try again.'
+        ? 'Unable to connect to the inquiry server. Please check your connection and try again.'
         : error.message;
-      if (formStatus) formStatus.textContent = message;
+      if (formStatus) {
+        formStatus.textContent = message;
+        formStatus.style.color = '#e53e3e';
+      }
     } finally {
       if (submitButton) submitButton.disabled = false;
     }

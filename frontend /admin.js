@@ -20,7 +20,13 @@ if (loginForm) {
         credentials: 'same-origin',
         body: JSON.stringify(payload)
       });
-      const result = await response.json();
+      const text = await response.text();
+      let result;
+      try {
+        result = JSON.parse(text);
+      } catch (e) {
+        throw new Error(`Server error (${response.status}): ${text.slice(0, 80)}`);
+      }
       if (!response.ok) throw new Error(result.message || 'Unable to sign in');
       window.location.href = '/admin.html';
     } catch (error) {
@@ -37,14 +43,15 @@ function renderInquiry(inquiry) {
     <div class="inquiry-meta"><span class="service"></span><span class="date"></span><span class="location"></span><span class="budget"></span><span class="email"></span></div>
     <p class="details"></p>
   `;
-  card.querySelector('h2').textContent = inquiry.name;
-  card.querySelector('time').textContent = new Date(inquiry.created_at).toLocaleString();
-  card.querySelector('.service').textContent = inquiry.service;
-  card.querySelector('.date').textContent = inquiry.event_date || 'Date not specified';
+  card.querySelector('h2').textContent = inquiry.name || 'Anonymous';
+  const dateVal = inquiry.created_at ? new Date(inquiry.created_at).toLocaleString() : 'Date not recorded';
+  card.querySelector('time').textContent = dateVal;
+  card.querySelector('.service').textContent = inquiry.service || 'Service not specified';
+  card.querySelector('.date').textContent = inquiry.event_date || 'Shoot date not specified';
   card.querySelector('.location').textContent = inquiry.location || 'Location not specified';
-  card.querySelector('.budget').textContent = inquiry.budget || 'Budget not specified';
-  card.querySelector('.email').textContent = inquiry.email;
-  card.querySelector('.details').textContent = inquiry.details;
+  card.querySelector('.budget').textContent = inquiry.budget ? `Budget: ${inquiry.budget}` : 'Budget not specified';
+  card.querySelector('.email').textContent = inquiry.email || '';
+  card.querySelector('.details').textContent = inquiry.details || '';
   return card;
 }
 
@@ -52,22 +59,29 @@ if (inquiryList) {
   fetch(`${apiRoot}/api/admin/inquiries`, { credentials: 'same-origin' })
     .then(async (response) => {
       if (response.status === 401) {
-        window.location.href = '/admin.html';
+        window.location.href = '/admin-login.html';
         return null;
       }
-      const result = await response.json();
+      const text = await response.text();
+      let result;
+      try {
+        result = JSON.parse(text);
+      } catch (e) {
+        throw new Error(`Server response error (${response.status}): ${text.slice(0, 80)}`);
+      }
       if (!response.ok) throw new Error(result.message || 'Unable to load inquiries');
       return result;
     })
     .then((result) => {
       if (!result) return;
-      inquiryList.replaceChildren(...result.inquiries.map(renderInquiry));
-      setStatus(result.inquiries.length ? `${result.inquiries.length} inquiries` : 'No inquiries yet.');
+      const inquiries = Array.isArray(result.inquiries) ? result.inquiries : [];
+      inquiryList.replaceChildren(...inquiries.map(renderInquiry));
+      setStatus(inquiries.length ? `${inquiries.length} inquiries found` : 'No inquiries yet.');
     })
     .catch((error) => setStatus(error.message));
 }
 
 document.querySelector('#admin-logout')?.addEventListener('click', async () => {
   await fetch(`${apiRoot}/api/admin/logout`, { method: 'POST', credentials: 'same-origin' });
-  window.location.href = '/admin.html';
+  window.location.href = '/admin-login.html';
 });

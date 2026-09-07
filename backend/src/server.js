@@ -10,7 +10,9 @@ require("dotenv").config();
 
 const app = express();
 const PORT = process.env.PORT || 4173;
-const frontendDir = path.resolve(__dirname, "../../frontend ");
+const frontendDir = fs.existsSync(path.resolve(__dirname, "../../frontend "))
+  ? path.resolve(__dirname, "../../frontend ")
+  : path.resolve(__dirname, "../../frontend");
 const dataDir = path.resolve(__dirname, "../data");
 const inquiriesFile = path.join(dataDir, "inquiries.json");
 
@@ -22,14 +24,14 @@ const allowedOrigins = (process.env.FRONTEND_ORIGIN || "")
 
 const mailTransporter = process.env.SMTP_HOST
   ? nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: Number(process.env.SMTP_PORT || 587),
-      secure: process.env.SMTP_SECURE === "true",
-      auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASSWORD
-      }
-    })
+    host: process.env.SMTP_HOST,
+    port: Number(process.env.SMTP_PORT || 587),
+    secure: process.env.SMTP_SECURE === "true",
+    auth: {
+      user: process.env.SMTP_USER,
+      pass: process.env.SMTP_PASSWORD
+    }
+  })
   : null;
 
 const adminUsername = process.env.ADMIN_USERNAME || "admin";
