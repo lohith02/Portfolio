@@ -1,28 +1,56 @@
-# Vercel deployment
+# Vercel Deployment & Inquiries Storage Guide
 
-The frontend is now deployable as a static Vercel site. `vercel.json` copies the existing `frontend ` directory into `dist` because the directory name contains a trailing space.
+## 1. What was causing the "File not found" / JSON Error
+On Vercel, the admin page previously showed:
+`Unexpected token 'F', "File not f"... is not valid JSON`
 
-## Photo storage
+This occurred because:
+1. **Legacy Vercel Configuration**: `vercel.json` used legacy `"routes"` with `"outputDirectory": "dist"`. On Vercel, this caused requests to `/api/admin/inquiries` and `/api/inquiries` to look for non-existent static files in `dist/` rather than invoking Serverless Functions. Vercel responded with `404 "File not found"`.
+2. **JSON Parsing on Error Text**: `response.json()` crashed when trying to parse the plain text `"File not found"`.
+3. **Dedicated Endpoints**: We now have dedicated Vercel Serverless Functions:
+   - `api/inquiries.js` &rarr; `POST /api/inquiries` (Client submits shoot request)
+   - `api/admin/inquiries.js` &rarr; `GET /api/admin/inquiries` (Admin fetches inquiries)
+   - `api/admin/login.js` &rarr; `POST /api/admin/login` (Admin signs in with HMAC session)
+   - `api/admin/logout.js` &rarr; `POST /api/admin/logout` (Admin logs out)
+   - `api/index.js` &rarr; master API fallback
 
-The gallery is one page: `frontend /gallery.html`. Collections live in `frontend /gallery-data.js`, and each image is represented by a URL and caption. Adding a photo means adding one data entry, not creating another HTML page. The old detail pages can remain as compatibility URLs, but public project links now use the shared gallery.
+---
 
-For production photos, use a CDN or object storage such as Cloudinary, Cloudflare R2, or Vercel Blob. Do not store image binaries in a database.
+## 2. Inquiries Storage: Supabase & Google Sheets
+Your inquiries are now saved directly and persistently to **Supabase** (with optional Google Sheets sync).
 
-## Inquiry storage
+### Environment Variables for Vercel
+Go to **Vercel Dashboard &rarr; Your Project &rarr; Settings &rarr; Environment Variables** and add the following:
 
-Vercel functions are stateless. The current `backend/data/inquiries.json` approach is suitable for local development or a persistent server disk, but it must not be the production store on Vercel. Use a persistent database such as Neon/Postgres, Vercel Postgres, or Supabase Database for inquiries. The admin page should read through a protected server API; it should never connect directly to the database.
+| Key | Recommended / Configured Value | Purpose |
+| :--- | :--- | :--- |
+| `SUPABASE_URL` | `https://ldnmeggusmbgdrsgfgwt.supabase.co` | Supabase Project URL |
+| `SUPABASE_SERVICE_ROLE_KEY` | *(Your Supabase Service Role Key)* | Full read/write access to `inquiries` table |
+| `ADMIN_USERNAME` | `admin` | Your admin username |
+| `ADMIN_PASSWORD` | `admin123` | Your admin password |
+| `ADMIN_SESSION_SECRET` | `portfolio_secret_secure_key_2026` | Key used to sign stateless auth cookies |
+| `CONTACT_EMAIL` | `bilimaggalohith2005@gmail.com` | Receives instant email notifications |
+| `SMTP_HOST` | `smtp.gmail.com` | Gmail SMTP server |
+| `SMTP_PORT` | `587` | SMTP port |
+| `SMTP_SECURE` | `false` | TLS |
+| `SMTP_USER` | `bilimaggalohith2005@gmail.com` | Your Gmail address |
+| `SMTP_PASSWORD` | `knzpcepmkxssstta` | Your Gmail App Password |
+| `GOOGLE_SHEETS_WEBHOOK_URL` | *(Optional Apps Script Webhook URL)* | Optional duplicate sync to Google Sheets |
 
-Before deploying the inquiry API to Vercel, configure:
+---
 
-- `DATABASE_URL`
-- `ADMIN_USERNAME`
-- `ADMIN_PASSWORD`
-- `ADMIN_SESSION_SECRET`
-- `CONTACT_EMAIL`
-- `SMTP_HOST`
-- `SMTP_PORT`
-- `SMTP_SECURE`
-- `SMTP_USER`
-- `SMTP_PASSWORD`
+## 3. How to Deploy to Vercel
 
-The existing Express backend can continue running on Render while the static frontend is moved to Vercel. Moving the API too requires converting the routes to Vercel serverless functions and switching inquiry storage to a persistent database.
+### Option A: If connected via GitHub
+If your Vercel project is linked to your GitHub repository, push your changes:
+```bash
+git push origin main
+```
+Vercel will immediately build and deploy the new Serverless Functions.
+
+### Option B: Deploying directly via Vercel CLI
+From the root of your project directory in terminal:
+```bash
+npx vercel --prod
+```
+Log in when prompted, select your existing Vercel project, and it will deploy instantly.
