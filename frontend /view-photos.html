@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Work Showcase — Clikzz 3D Cylinder Archive</title>
+  <meta name="description" content="3D Cylindrical rotating photo archive showcase by Clikzz." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="main.css" />
+  <style>
+    body {
+      background-color: #0b0b0b;
+      color: #faf7f2;
+      overflow-x: hidden;
+    }
+
+    .cylinder-page-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 74px;
+      padding: 0 4vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 1000;
+      background: rgba(11, 11, 11, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(250, 247, 242, 0.1);
+    }
+
+    .cylinder-logo img {
+      height: 32px;
+      width: auto;
+      object-fit: contain;
+      filter: invert(1) brightness(1.2);
+    }
+
+    .back-to-work-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(250, 247, 242, 0.1);
+      color: #faf7f2;
+      border: 1px solid rgba(250, 247, 242, 0.2);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .back-to-work-btn:hover {
+      background: #c5a059;
+      border-color: #c5a059;
+      color: #000000;
+      transform: translateY(-2px);
+    }
+
+    .cylinder-hero-intro {
+      padding-top: 130px;
+      padding-bottom: 20px;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+      padding-left: 4vw;
+      padding-right: 4vw;
+    }
+
+    .cylinder-tag {
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      color: #c5a059;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .cylinder-title {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 400;
+      line-height: 0.95;
+      margin-bottom: 16px;
+    }
+
+    .cylinder-sub {
+      font-size: 14px;
+      color: #999999;
+      line-height: 1.6;
+    }
+
+    /* 3D CYLINDER STAGE */
+    .cylinder-stage-viewport {
+      position: relative;
+      width: 100vw;
+      height: 75vh;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+      overflow: hidden;
+      margin-top: 20px;
+    }
+
+    .cylinder-ring-3d {
+      position: relative;
+      width: 320px;
+      height: 420px;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .cylinder-card {
+      position: absolute;
+      inset: 0;
+      width: 300px;
+      height: 380px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #141414;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+      cursor: zoom-in;
+      transform-style: preserve-3d;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cylinder-card:hover {
+      border-color: #c5a059;
+      box-shadow: 0 25px 60px rgba(197, 160, 89, 0.35);
+    }
+
+    .cylinder-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.1) brightness(0.95);
+      transition: transform 0.6s var(--ease), filter 0.4s ease;
+    }
+
+    .cylinder-card:hover img {
+      transform: scale(1.08);
+      filter: saturate(1.25) brightness(1.02);
+    }
+
+    .cylinder-card-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 24px 18px 16px;
+      background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.9) 100%);
+      color: #ffffff;
+      pointer-events: none;
+    }
+
+    .cylinder-card-info h4 {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .cylinder-card-info p {
+      font-size: 10px;
+      color: rgba(250, 247, 242, 0.75);
+    }
+
+    .cylinder-instructions {
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: #888888;
+      padding: 30px 4vw 80px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="cylinder-page-header">
+    <a href="index.html" class="cylinder-logo">
+      <img src="assets/clikzz-logo.png" alt="Clikzz" />
+    </a>
+    <a href="work.html" class="back-to-work-btn">&larr; RETURN TO FOLDERS</a>
+  </header>
+
+  <main>
+    <section class="cylinder-hero-intro">
+      <p class="cylinder-tag" id="folderCategoryTag">CURATED COLLECTION</p>
+      <h1 class="cylinder-title" id="folderTitleHeading">3D Cylindrical Photo Gallery</h1>
+      <p class="cylinder-sub">
+        Scroll up or down to rotate through all photos continuously in 3D cylindrical space. Click any photograph to view in full resolution.
+      </p>
+    </section>
+
+    <!-- 3D CYLINDER INTERACTIVE STAGE -->
+    <div class="cylinder-stage-viewport">
+      <div class="cylinder-ring-3d" id="cylinderRing">
+        <!-- Photo cards will be injected dynamically or styled here -->
+      </div>
+    </div>
+
+    <div class="cylinder-instructions">
+      &uarr; SCROLL UP / DOWN TO ROTATE CYLINDER &bull; CLICK PHOTO TO ENLARGE &darr;
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    // Cylindrical Rotation Logic
+    document.addEventListener("DOMContentLoaded", () => {
+      const ring = document.getElementById("cylinderRing");
+      if (!ring) return;
+
+      // Extract requested folder from URL hash or query
+      const hash = window.location.hash.replace("#", "") || "invincia";
+      
+      const collections = {
+        invincia: {
+          tag: "EVENT 01 / LIVE MUSIC & FESTIVAL",
+          title: "INVINCIA 2026 — Full Archive",
+          photos: [
+            { src: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=90", title: "Mainstage Euphoria", sub: "The opening night wave" },
+            { src: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=90", title: "Stage Frequency", sub: "Lasers slicing through smoke" },
+            { src: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=1200&q=90", title: "Solo in Spotlight", sub: "Raw acoustic vibrations" },
+            { src: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1200&q=90", title: "Open Air Gathering", sub: "Dusk transitions into night" },
+            { src: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1200&q=90", title: "Pulse of the Pit", sub: "Subwoofers rattling" },
+            { src: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=90", title: "Midnight Finale", sub: "Golden foil rain" },
+            { src: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1200&q=90", title: "Neon Atmosphere", sub: "Crowd hands in air" },
+            { src: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1200&q=90", title: "Soundwave Pulse", sub: "Maindeck lights" }
+          ]
+        },
+        portraits: {
+          tag: "EDITORIAL 02 / PEOPLE & PORTRAITS",
+          title: "Editorial Portraits — Full Archive",
+          photos: [
+            { src: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1200&q=90", title: "Silent Gaze", sub: "Natural window light" },
+            { src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=90", title: "Urban Expression", sub: "Downtown golden hour" },
+            { src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=90", title: "Thoughtful Pause", sub: "Monochrome study" },
+            { src: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1200&q=90", title: "Chiaroscuro Light", sub: "Deep shadow contrasts" },
+            { src: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1200&q=90", title: "Warm Glow", sub: "Sunset studio session" },
+            { src: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=90", title: "Unguarded Frame", sub: "Spontaneous smile" }
+          ]
+        },
+        automotive: {
+          tag: "MACHINES 03 / MOTION & FORM",
+          title: "Automotive Motion — Full Archive",
+          photos: [
+            { src: "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1200&q=90", title: "Sculpted Steel", sub: "Aerodynamic perfection" },
+            { src: "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1200&q=90", title: "Night Track", sub: "Headlight reflections" },
+            { src: "https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=1200&q=90", title: "Rolling Shot", sub: "Highway motion blur" },
+            { src: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=90", title: "Vintage Curvature", sub: "Chrome details" },
+            { src: "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=90", title: "Supercar Form", sub: "Carbon fiber accents" }
+          ]
+        },
+        night: {
+          tag: "NIGHT 04 / CITY AFTER DARK",
+          title: "The City After Dark — Full Archive",
+          photos: [
+            { src: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=90", title: "Empty Highway", sub: "Taillight streaks" },
+            { src: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1200&q=90", title: "Neon Rain", sub: "Puddle reflections" },
+            { src: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=90", title: "Late Night Drive", sub: "Cockpit glow" },
+            { src: "https://images.unsplash.com/photo-1477959858617-67f30ac72604?auto=format&fit=crop&w=1200&q=90", title: "Midnight Skyline", sub: "Tungsten city lights" }
+          ]
+        }
+      };
+
+      const selected = collections[hash] || collections.invincia;
+      document.getElementById("folderCategoryTag").textContent = selected.tag;
+      document.getElementById("folderTitleHeading").textContent = selected.title;
+
+      // Render cards in 3D Cylinder geometry
+      const photos = selected.photos;
+      const count = photos.length;
+      const radius = 480; // Cylinder radius (px)
+
+      ring.innerHTML = "";
+
+      photos.forEach((photo, idx) => {
+        const card = document.createElement("div");
+        card.className = "cylinder-card photo-card-popup";
+        card.setAttribute("tabindex", "0");
+        
+        const angleDeg = (idx / count) * 360;
+        card.style.transform = `rotateY(${angleDeg}deg) translateZ(${radius}px)`;
+
+        card.innerHTML = `
+          <div class="photo-card-inner">
+            <img src="${photo.src}" alt="${photo.title}" loading="lazy" />
+            <div class="cylinder-card-info">
+              <h4>${photo.title}</h4>
+              <p>${photo.sub}</p>
+            </div>
+          </div>
+        `;
+
+        ring.appendChild(card);
+      });
+
+      // Rotation physics driven by scroll and drag
+      let currentRotation = 0;
+      let targetRotation = 0;
+
+      window.addEventListener("wheel", (e) => {
+        // Rotate cylinder as user scrolls
+        targetRotation += e.deltaY * 0.15;
+      }, { passive: true });
+
+      // Touch / Drag Support
+      let isDragging = false;
+      let startX = 0;
+
+      window.addEventListener("mousedown", (e) => {
+        isDragging = true;
+        startX = e.clientX;
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+        const deltaX = e.clientX - startX;
+        targetRotation += deltaX * 0.2;
+        startX = e.clientX;
+      });
+
+      window.addEventListener("mouseup", () => { isDragging = false; });
+
+      // Smooth render loop
+      function renderCylinder() {
+        currentRotation += (targetRotation - currentRotation) * 0.08;
+        ring.style.transform = `rotateY(${currentRotation}deg)`;
+        requestAnimationFrame(renderCylinder);
+      }
+
+      renderCylinder();
+    });
+  </script>
+</body>
+</html>

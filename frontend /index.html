@@ -22,7 +22,9 @@
 
   <!-- ================= HEADER ================= -->
   <header class="site-header">
-    <a href="index.html" class="logo">LOHITH M</a>
+    <a href="index.html" class="logo header-logo-link">
+      <img src="assets/clikzz-logo.png" alt="Clikzz Logo" class="header-logo-img" />
+    </a>
 
     <nav class="desktop-nav">
       <a href="index.html" class="nav-active">HOME</a>
@@ -50,7 +52,7 @@
   </div>
 
   <main>
-    <!-- ================= HERO WITH 3D GRAPHIC & CENTERED TITLE ================= -->
+    <!-- ================= HERO WITH CLIKZZ LOGO ================= -->
     <section id="home" class="hero">
       <div class="hero-bg-accent"></div>
 
@@ -59,20 +61,13 @@
         <div class="hero-3d-ring ring-1"></div>
         <div class="hero-3d-ring ring-2"></div>
         <div class="hero-3d-ring ring-3"></div>
-        <div class="hero-3d-cube">
-          <div class="cube-face front"></div>
-          <div class="cube-face back"></div>
-          <div class="cube-face right"></div>
-          <div class="cube-face left"></div>
-          <div class="cube-face top"></div>
-          <div class="cube-face bottom"></div>
-        </div>
       </div>
 
-      <!-- Centered Portfolio Content -->
+      <!-- Centered Portfolio Content with Clikzz Logo -->
       <div class="hero-content">
-        <p class="hero-kicker">CINEMATOGRAPHY &bull; EDITORIAL PHOTOGRAPHY</p>
-        <h1 class="hero-title-main">LOHITH M</h1>
+        <div class="hero-logo-wrapper" id="heroLogoWrap">
+          <img src="assets/clikzz-logo.png" alt="Clikzz" class="hero-clikzz-logo" id="heroLogoImg" />
+        </div>
         <p class="hero-subtext">
           Frames sculpted with light, honest human moments, speed, and nighttime silence.
         </p>
@@ -84,7 +79,7 @@
           EXPLORE WORK
           <span class="arrow">&darr;</span>
         </a>
-        <span>LOHITH M</span>
+        <span>CLIKZZ &bull; LOHITH M</span>
       </div>
     </section>
 
@@ -98,94 +93,102 @@
         </p>
       </div>
 
-      <div class="folder-stack">
+      <div class="folder-stack-sticky">
         <!-- 16:9 FOLDER 01: EVENT WORKS -->
-        <a href="work.html#event-invincia" class="folder-card-16-9 scroll-popup" id="folder-events">
-          <span class="folder-badge">01 / EVENT ARCHIVE</span>
-          <div class="folder-card-media">
-            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1920&q=90"
-              alt="INVINCIA 2026 Event Works" loading="lazy" />
-          </div>
-          <div class="folder-card-overlay"></div>
-          <div class="folder-card-info">
-            <div>
-              <p class="folder-meta-sub">Live Atmosphere &bull; Festival &bull; Concert</p>
-              <h3 class="folder-title-large">Every crowd has a story.</h3>
-              <p class="folder-desc-text">
-                Movement, stage energy, neon lights, and the intimate human expressions tucked inside vibrant crowds.
-              </p>
+        <div class="folder-card-sticky-wrap">
+          <a href="work.html#event-invincia" class="folder-card-16-9 scroll-popup" id="folder-events">
+            <span class="folder-badge">01 / EVENT ARCHIVE</span>
+            <div class="folder-card-media">
+              <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1920&q=90"
+                alt="INVINCIA 2026 Event Works" loading="lazy" />
             </div>
-            <span class="folder-open-action">
-              OPEN FOLDER &rarr;
-            </span>
-          </div>
-        </a>
+            <div class="folder-card-overlay"></div>
+            <div class="folder-card-info">
+              <div>
+                <p class="folder-meta-sub">Live Atmosphere &bull; Festival &bull; Concert</p>
+                <h3 class="folder-title-large">Every crowd has a story.</h3>
+                <p class="folder-desc-text">
+                  Movement, stage energy, neon lights, and the intimate human expressions tucked inside vibrant crowds.
+                </p>
+              </div>
+              <span class="folder-open-action">
+                OPEN FOLDER &rarr;
+              </span>
+            </div>
+          </a>
+        </div>
 
         <!-- 16:9 FOLDER 02: PORTRAITS -->
-        <a href="work.html#event-portraits" class="folder-card-16-9 scroll-popup" id="folder-portraits">
-          <span class="folder-badge">02 / EDITORIAL &bull; PEOPLE</span>
-          <div class="folder-card-media">
-            <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1920&q=90"
-              alt="Portraits and People" loading="lazy" />
-          </div>
-          <div class="folder-card-overlay"></div>
-          <div class="folder-card-info">
-            <div>
-              <p class="folder-meta-sub">Honest Stillness &bull; Natural Light</p>
-              <h3 class="folder-title-large">People caught between moments.</h3>
-              <p class="folder-desc-text">
-                Portraits made with room for stillness, vulnerability, and an unguarded point of view.
-              </p>
+        <div class="folder-card-sticky-wrap">
+          <a href="work.html#event-portraits" class="folder-card-16-9 scroll-popup" id="folder-portraits">
+            <span class="folder-badge">02 / EDITORIAL &bull; PEOPLE</span>
+            <div class="folder-card-media">
+              <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1920&q=90"
+                alt="Portraits and People" loading="lazy" />
             </div>
-            <span class="folder-open-action">
-              OPEN FOLDER &rarr;
-            </span>
-          </div>
-        </a>
+            <div class="folder-card-overlay"></div>
+            <div class="folder-card-info">
+              <div>
+                <p class="folder-meta-sub">Honest Stillness &bull; Natural Light</p>
+                <h3 class="folder-title-large">People caught between moments.</h3>
+                <p class="folder-desc-text">
+                  Portraits made with room for stillness, vulnerability, and an unguarded point of view.
+                </p>
+              </div>
+              <span class="folder-open-action">
+                OPEN FOLDER &rarr;
+              </span>
+            </div>
+          </a>
+        </div>
 
         <!-- 16:9 FOLDER 03: AUTOMOTIVE -->
-        <a href="work.html#event-automotive" class="folder-card-16-9 scroll-popup" id="folder-automotive">
-          <span class="folder-badge">03 / MACHINES &bull; MOTION</span>
-          <div class="folder-card-media">
-            <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1920&q=90"
-              alt="Automotive & Machines" loading="lazy" />
-          </div>
-          <div class="folder-card-overlay"></div>
-          <div class="folder-card-info">
-            <div>
-              <p class="folder-meta-sub">Sculpted Lines &bull; Speed &bull; Precision</p>
-              <h3 class="folder-title-large">Steel, speed, and form.</h3>
-              <p class="folder-desc-text">
-                Engineering turned into art. Highlighting curvature, reflection, and the quiet power of moving machines.
-              </p>
+        <div class="folder-card-sticky-wrap">
+          <a href="work.html#event-automotive" class="folder-card-16-9 scroll-popup" id="folder-automotive">
+            <span class="folder-badge">03 / MACHINES &bull; MOTION</span>
+            <div class="folder-card-media">
+              <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1920&q=90"
+                alt="Automotive & Machines" loading="lazy" />
             </div>
-            <span class="folder-open-action">
-              OPEN FOLDER &rarr;
-            </span>
-          </div>
-        </a>
+            <div class="folder-card-overlay"></div>
+            <div class="folder-card-info">
+              <div>
+                <p class="folder-meta-sub">Sculpted Lines &bull; Speed &bull; Precision</p>
+                <h3 class="folder-title-large">Steel, speed, and form.</h3>
+                <p class="folder-desc-text">
+                  Engineering turned into art. Highlighting curvature, reflection, and the quiet power of moving machines.
+                </p>
+              </div>
+              <span class="folder-open-action">
+                OPEN FOLDER &rarr;
+              </span>
+            </div>
+          </a>
+        </div>
 
         <!-- 16:9 FOLDER 04: NIGHT DRIVES -->
-        <a href="work.html#event-night" class="folder-card-16-9 scroll-popup" id="folder-night">
-          <span class="folder-badge">04 / PERSONAL &bull; NIGHT</span>
-          <div class="folder-card-media">
-            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1920&q=90"
-              alt="Night Drives & Streets" loading="lazy" />
-          </div>
-          <div class="folder-card-overlay"></div>
-          <div class="folder-card-info">
-            <div>
-              <p class="folder-meta-sub">City Lights &bull; Empty Highways</p>
-              <h3 class="folder-title-large">The city after dark.</h3>
-              <p class="folder-desc-text">
-                Late night journeys, blurred taillights, desolate avenues, and ambient tungsten warmth.
-              </p>
+        <div class="folder-card-sticky-wrap">
+          <a href="work.html#event-night" class="folder-card-16-9 scroll-popup" id="folder-night">
+            <span class="folder-badge">04 / PERSONAL &bull; NIGHT</span>
+            <div class="folder-card-media">
+              <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1920&q=90"
+                alt="Night Drives & Streets" loading="lazy" />
             </div>
-            <span class="folder-open-action">
-              OPEN FOLDER &rarr;
-            </span>
-          </div>
-        </a>
+            <div class="folder-card-overlay"></div>
+            <div class="folder-card-info">
+              <div>
+                <p class="folder-meta-sub">City Lights &bull; Empty Highways</p>
+                <h3 class="folder-title-large">The city after dark.</h3>
+                <p class="folder-desc-text">
+                  Late night journeys, blurred taillights, desolate avenues, and ambient tungsten warmth.
+                </p>
+              </div>
+              <span class="folder-open-action">
+                OPEN FOLDER &rarr;
+              </span>
+            </div>
+          </a>
+        </div>
       </div>
     </section>
 

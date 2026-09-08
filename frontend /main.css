@@ -1164,6 +1164,84 @@ body.lightbox-open {
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
 }
 
+.folder-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.cylinder-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--text-black);
+  border: 1px solid var(--line-strong);
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.cylinder-link-btn:hover {
+  background: var(--text-black);
+  color: #ffffff;
+  border-color: var(--text-black);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* Header & Hero Image Logo Styling */
+.header-logo-link {
+  display: inline-flex;
+  align-items: center;
+}
+
+.header-logo-img {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Hero Logo Container & Image */
+.hero-logo-wrapper {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 20px;
+  transition: transform 0.5s var(--ease), opacity 0.5s ease;
+  will-change: transform, opacity;
+}
+
+.hero-clikzz-logo {
+  max-width: min(80vw, 540px);
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.08));
+}
+
+/* Sticky Overlapping Folder Cards for Homepage */
+.folder-stack-sticky {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.folder-card-sticky-wrap {
+  position: sticky;
+  top: 90px;
+  margin-bottom: 50vh; /* Space to allow smooth overlaying scroll */
+  will-change: transform;
+}
+
 /* 4-Column Interactive Photos Grid */
 .folder-photos-interactive-grid {
   display: grid;

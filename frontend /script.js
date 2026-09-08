@@ -23,37 +23,26 @@ document.querySelectorAll(".mobile-menu a").forEach((link) => {
   });
 });
 
-/* ================= 3D HERO INTERACTIVITY ================= */
-const heroSection = document.querySelector(".hero");
-const heroTitle = document.querySelector(".portfolio-title-3d");
-const heroScene = document.querySelector(".hero-3d-scene");
+/* ================= HERO LOGO SCROLL & SETTLE AT TOP-LEFT ================= */
+const heroLogoWrap = document.getElementById("heroLogoWrap");
+const heroLogoImg = document.getElementById("heroLogoImg");
 
-if (heroSection && window.matchMedia("(pointer: fine)").matches) {
-  heroSection.addEventListener("mousemove", (e) => {
-    const rect = heroSection.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
+window.addEventListener("scroll", () => {
+  const scrollY = window.scrollY;
+  const threshold = 280;
 
-    const rotX = (y / rect.height) * -22;
-    const rotY = (x / rect.width) * 22;
-
-    if (heroTitle) {
-      heroTitle.style.transform = `perspective(1000px) rotateX(${rotX * 0.6}deg) rotateY(${rotY * 0.6}deg) translateZ(30px)`;
+  if (heroLogoWrap) {
+    if (scrollY < threshold) {
+      const progress = scrollY / threshold;
+      const scale = 1 - (progress * 0.65); // Scale down toward top-left
+      const opacity = 1 - (progress * 0.8);
+      heroLogoWrap.style.transform = `scale(${scale}) translateY(-${scrollY * 0.4}px)`;
+      heroLogoWrap.style.opacity = opacity;
+    } else {
+      heroLogoWrap.style.opacity = "0";
     }
-    if (heroScene) {
-      heroScene.style.transform = `rotateX(${rotX + 15}deg) rotateY(${rotY - 20}deg) translateY(-10px)`;
-    }
-  });
-
-  heroSection.addEventListener("mouseleave", () => {
-    if (heroTitle) {
-      heroTitle.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)";
-    }
-    if (heroScene) {
-      heroScene.style.transform = "rotateX(15deg) rotateY(-20deg) translateY(-10px)";
-    }
-  });
-}
+  }
+});
 
 /* ================= SCROLL POPUP OBSERVER (ONE BY ONE) ================= */
 const popupElements = document.querySelectorAll(".scroll-popup, .gallery-photo, .folder-card-16-9");
