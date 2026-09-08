@@ -94,10 +94,11 @@ if (tiltCards.length && window.matchMedia("(pointer: fine)").matches) {
       const centerX = rect.width / 2;
       const centerY = rect.height / 2;
       
-      const rotateX = ((centerY - y) / centerY) * 14; // max 14deg tilt
-      const rotateY = ((x - centerX) / centerX) * 14;
+      const rotateX = ((centerY - y) / centerY) * 10; // max 10deg tilt
+      const rotateY = ((x - centerX) / centerX) * 10;
 
-      card.style.transform = `perspective(800px) translateY(-20px) scale(1.08) translateZ(40px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      // Keep translateY at a gentle -8px so it never gets clipped at the top
+      card.style.transform = `perspective(800px) translateY(-8px) scale(1.04) translateZ(20px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
     });
 
     card.addEventListener("mouseleave", () => {
@@ -106,31 +107,35 @@ if (tiltCards.length && window.matchMedia("(pointer: fine)").matches) {
   });
 }
 
-/* ================= FULLSCREEN LIGHTBOX VIEWER ================= */
 /* ================= FOLDER EXPAND / COLLAPSE (VIEW ALL PHOTOS) ================= */
 function initFolderToggles() {
-  const toggleBtns = document.querySelectorAll(".folder-toggle-btn");
-  toggleBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const block = btn.closest(".event-folder-block");
-      if (!block) return;
-      const drawer = block.querySelector(".folder-expanded-drawer");
-      if (!drawer) return;
+  // Use document click delegation to guarantee clicks work under all timing/rendering conditions
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".folder-toggle-btn");
+    if (!btn) return;
+    
+    e.preventDefault();
+    const block = btn.closest(".event-folder-block");
+    if (!block) return;
+    const drawer = block.querySelector(".folder-expanded-drawer");
+    if (!drawer) return;
 
-      const isExpanded = drawer.classList.toggle("is-open");
-      btn.setAttribute("aria-expanded", isExpanded ? "true" : "false");
+    const isCurrentlyOpen = drawer.classList.contains("is-open");
+    if (isCurrentlyOpen) {
+      drawer.classList.remove("is-open");
+      btn.setAttribute("aria-expanded", "false");
       const btnText = btn.querySelector(".btn-text");
-      if (btnText) {
-        btnText.textContent = isExpanded ? "CLOSE FOLDER" : "VIEW ALL PHOTOS";
-      }
+      if (btnText) btnText.textContent = "VIEW ALL PHOTOS";
+    } else {
+      drawer.classList.add("is-open");
+      btn.setAttribute("aria-expanded", "true");
+      const btnText = btn.querySelector(".btn-text");
+      if (btnText) btnText.textContent = "CLOSE FOLDER";
 
-      if (isExpanded) {
-        // Smoothly scroll drawer into view if needed
-        setTimeout(() => {
-          drawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }, 150);
-      }
-    });
+      setTimeout(() => {
+        drawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 100);
+    }
   });
 }
 

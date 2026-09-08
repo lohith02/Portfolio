@@ -1188,7 +1188,8 @@ body.lightbox-open {
   position: relative;
   width: 100%;
   overflow: hidden;
-  padding: 16px 0 24px;
+  padding: 42px 0 42px; /* Generous vertical headroom so 3D popup & tilt never clip at top or bottom */
+  margin: -10px 0;
   /* Soft fade on edges */
   mask-image: linear-gradient(
     to right,
@@ -1211,6 +1212,7 @@ body.lightbox-open {
   width: max-content;
   animation: scrollRightMarquee 38s linear infinite;
   will-change: transform;
+  padding: 10px 0;
 }
 
 /* Pause gliding on hover so clients can comfortably inspect and click */
@@ -1248,6 +1250,8 @@ body.lightbox-open {
   transition: all 0.3s ease;
   white-space: nowrap;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  user-select: none;
 }
 
 .folder-toggle-btn:hover {
@@ -1285,21 +1289,30 @@ body.lightbox-open {
 
 /* Expandable Drawer Container */
 .folder-expanded-drawer {
-  max-height: 0;
+  display: none;
   opacity: 0;
-  overflow: hidden;
-  transition: max-height 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 0.45s ease,
-              margin 0.4s ease;
   margin-top: 0;
+  transition: opacity 0.4s ease;
 }
 
 .folder-expanded-drawer.is-open {
-  max-height: 2500px;
+  display: block;
   opacity: 1;
   margin-top: 36px;
   padding-top: 28px;
   border-top: 1px dashed var(--line-cream);
+  animation: fadeInDrawer 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInDrawer {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .folder-grid-header {
@@ -1369,10 +1382,10 @@ body.lightbox-open {
 .photo-card-popup:hover,
 .photo-card-popup:focus-visible {
   z-index: 20;
-  transform: translateY(-16px) scale(1.06) translateZ(30px);
+  transform: translateY(-8px) scale(1.03) translateZ(15px);
   box-shadow: 
-    0 24px 50px rgba(0, 0, 0, 0.22),
-    0 4px 12px rgba(197, 160, 89, 0.2);
+    0 16px 36px rgba(0, 0, 0, 0.20),
+    0 3px 10px rgba(197, 160, 89, 0.2);
   border-color: rgba(197, 160, 89, 0.4);
 }
 
