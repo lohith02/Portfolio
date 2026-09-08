@@ -107,6 +107,34 @@ if (tiltCards.length && window.matchMedia("(pointer: fine)").matches) {
 }
 
 /* ================= FULLSCREEN LIGHTBOX VIEWER ================= */
+/* ================= FOLDER EXPAND / COLLAPSE (VIEW ALL PHOTOS) ================= */
+function initFolderToggles() {
+  const toggleBtns = document.querySelectorAll(".folder-toggle-btn");
+  toggleBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const block = btn.closest(".event-folder-block");
+      if (!block) return;
+      const drawer = block.querySelector(".folder-expanded-drawer");
+      if (!drawer) return;
+
+      const isExpanded = drawer.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", isExpanded ? "true" : "false");
+      const btnText = btn.querySelector(".btn-text");
+      if (btnText) {
+        btnText.textContent = isExpanded ? "CLOSE FOLDER" : "VIEW ALL PHOTOS";
+      }
+
+      if (isExpanded) {
+        // Smoothly scroll drawer into view if needed
+        setTimeout(() => {
+          drawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }, 150);
+      }
+    });
+  });
+}
+
+/* ================= FULLSCREEN LIGHTBOX VIEWER ================= */
 function initLightbox() {
   const triggerImages = document.querySelectorAll(".gallery-photo img, .folder-card-media img, .photo-card-popup img");
   if (!triggerImages.length) return;
@@ -154,10 +182,24 @@ function initLightbox() {
     // If it's a link to another page (like the 16:9 folder), let the link work normally
     if (img.closest("a.folder-card-16-9")) return;
 
+    img.style.cursor = "zoom-in";
     img.addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();
       openPhoto(idx);
+    });
+  });
+
+  // Make sure photo cards themselves are clickable too
+  document.querySelectorAll(".photo-card-popup").forEach((card) => {
+    const img = card.querySelector("img");
+    if (!img) return;
+    card.style.cursor = "zoom-in";
+    card.addEventListener("click", (e) => {
+      if (e.target.tagName.toLowerCase() === "img") return; // img listener will catch it
+      e.preventDefault();
+      const idx = imageList.indexOf(img);
+      if (idx !== -1) openPhoto(idx);
     });
   });
 
@@ -177,5 +219,11 @@ function initLightbox() {
   });
 }
 
-document.addEventListener("DOMContentLoaded", initLightbox);
+document.addEventListener("DOMContentLoaded", () => {
+  initFolderToggles();
+  initLightbox();
+});
+
+initFolderToggles();
 initLightbox();
+
