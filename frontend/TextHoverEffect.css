@@ -1,0 +1,55 @@
+.text-hover-effect-container {
+  width: min(94vw, 1400px);
+  height: clamp(220px, 42vw, 520px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.text-hover-effect-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  user-select: none;
+  cursor: crosshair;
+}
+
+.text-hover-effect-svg text {
+  fill: transparent;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 68px;
+  font-weight: 700;
+}
+
+.text-hover-bg {
+  stroke: #e5e5e5;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.text-hover-motion {
+  stroke: #d4d4d8;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: text-hover-draw 4s ease-in-out forwards;
+}
+
+.text-hover-gradient {
+  pointer-events: none;
+}
+
+@keyframes text-hover-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-hover-motion {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

@@ -1,4 +1,5 @@
 const crypto = require("crypto");
+
 const {
   setCorsHeaders,
   parseRequestBody,
@@ -12,28 +13,63 @@ const {
 
 module.exports = async function handler(req, res) {
   setCorsHeaders(res);
+
+  // Handle CORS preflight request
   if (req.method === "OPTIONS") {
     return res.status(200).end();
   }
 
-  // GET: If admin is logged in, returns inquiries; otherwise return health check
+  // GET: Admin can retrieve inquiries
+  // Otherwise return a health check
   if (req.method === "GET") {
     if (verifyAdminSession(req)) {
-      const inquiries = await getAllInquiries();
-      return res.status(200).json({ success: true, inquiries });
+      try {
+        const inquiries = await getAllInquiries();
+
+        return res.status(200).json({
+          success: true,
+          inquiries
+        });
+      } catch (error) {
+        console.error("Error fetching inquiries:", error.message);
+
+        return res.status(500).json({
+          success: false,
+          message: "Unable to load inquiries"
+        });
+      }
     }
-    return res.status(200).json({ success: true, status: "Inquiries service is active" });
+
+    return res.status(200).json({
+      success: true,
+      status: "Inquiries service is active"
+    });
   }
 
   // POST: Client submits new inquiry
   if (req.method === "POST") {
     const body = parseRequestBody(req);
-    const { name, email, service, date, location, budget, details } = body;
+
+    const {
+      name,
+      email,
+      service,
+      date,
+      location,
+      budget,
+      details
+    } = body;
 
     const fields = [name, email, service, details];
-    const validEmail = typeof email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+
+    const validEmail =
+      typeof email === "string" &&
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+
     if (
-      fields.some((field) => typeof field !== "string" || !field.trim()) ||
+      fields.some(
+        (field) => typeof field !== "string" || !field.trim()
+      ) ||
       !validEmail ||
       name.length > 120 ||
       email.length > 254 ||
@@ -58,27 +94,33 @@ module.exports = async function handler(req, res) {
       created_at: new Date().toISOString()
     };
 
+    // Temporary fallback storage
     memoryInquiries.push(inquiry);
 
-    // Save to Supabase and sync to Google Sheets asynchronously/persistently
+    // Save to Supabase and Google Sheets
     await Promise.allSettled([
       saveToSupabase(inquiry),
       syncToGoogleSheets(inquiry)
     ]);
 
-    // Send email notification if SMTP is configured
+    // Send email notification
     const transporter = getMailTransporter();
-    if (transporter && process.env.CONTACT_EMAIL && process.env.SMTP_USER) {
+
+    if (
+      transporter &&
+      process.env.CONTACT_EMAIL &&
+      process.env.SMTP_USER
+    ) {
       try {
         await transporter.sendMail({
           from: `Portfolio Inquiries <${process.env.SMTP_USER}>`,
           to: process.env.CONTACT_EMAIL,
           replyTo: email.trim(),
-          subject: `New ${service} inquiry from ${name.trim()}`,
+          subject: `New ${service.trim()} inquiry from ${name.trim()}`,
           text: [
             `Name: ${name.trim()}`,
             `Email: ${email.trim()}`,
-            `Service: ${service}`,
+            `Service: ${service.trim()}`,
             `Shoot date: ${date || "Not specified"}`,
             `Location: ${location || "Not specified"}`,
             `Budget: ${budget || "Not specified"}`,
@@ -87,13 +129,22 @@ module.exports = async function handler(req, res) {
             details.trim()
           ].join("\n")
         });
-      } catch (err) {
-        console.error("Email notification failed:", err.message);
+      } catch (error) {
+        console.error(
+          "Email notification failed:",
+          error.message
+        );
       }
     }
 
-    return res.status(201).json({ success: true, inquiry });
+    return res.status(201).json({
+      success: true,
+      inquiry
+    });
   }
 
-  return res.status(405).json({ success: false, message: "Method not allowed" });
+  return res.status(405).json({
+    success: false,
+    message: "Method not allowed"
+  });
 };

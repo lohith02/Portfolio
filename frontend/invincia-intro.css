@@ -1,0 +1,402 @@
+.invincia-intro {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  inset: 0;
+  overflow: clip;
+  color: #ebded8;
+  font-family: var(--sans, "Inter", sans-serif);
+  --intro-black: #050505;
+  --intro-ui: #ebded8;
+}
+
+html[data-invincia-intro] {
+  overflow: hidden;
+}
+
+html[data-invincia-intro] body > main,
+html[data-invincia-intro] body > .gallery-page-header,
+html[data-invincia-intro] body > footer {
+  animation: none !important;
+}
+
+html[data-invincia-intro] .invincia-intro {
+  display: grid;
+  place-items: center;
+}
+
+html[data-invincia-intro] main {
+  transform: translateY(15vh);
+  transition: transform 1.05s cubic-bezier(0.5, 0, 0.5, 1);
+}
+
+html[data-invincia-entering] main {
+  transform: translateY(0);
+}
+
+.invincia-intro-curtain {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: var(--intro-black);
+  transition: transform 1.05s cubic-bezier(0.5, 0, 0.5, 1);
+}
+
+.invincia-intro-curtain--top {
+  top: 0;
+}
+
+.invincia-intro-curtain--bottom {
+  bottom: 0;
+}
+
+.invincia-intro-content {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: transform 1.05s cubic-bezier(0.5, 0, 0.5, 1), opacity 0.7s ease;
+}
+
+.invincia-intro-lockup {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  font-size: clamp(2rem, min(17vw, 40svh), 18rem);
+  line-height: 0.92;
+}
+
+html[data-intro-collection="kal-utsav"] .invincia-intro-lockup,
+html[data-intro-collection="portraits"] .invincia-intro-lockup {
+  font-size: clamp(2rem, min(14vw, 34svh), 15rem);
+}
+
+html[data-intro-collection="automotive"] .invincia-intro-lockup {
+  font-size: clamp(2rem, min(12.5vw, 32svh), 13.5rem);
+}
+
+.invincia-intro-word {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  margin: 0;
+  color: inherit;
+  font-size: 1em;
+  font-weight: 800;
+  letter-spacing: -0.075em;
+  visibility: hidden;
+  transform: scaleX(1.15);
+  pointer-events: none;
+}
+
+.invincia-intro-word > span {
+  display: block;
+  overflow: clip;
+}
+
+.invincia-intro-word > span > span {
+  display: block;
+  padding: 0.055em 0.028em 0.095em 0;
+}
+
+.invincia-intro-art {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  font-size: 0.84em;
+  pointer-events: none;
+}
+
+.invincia-intro-layer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1em;
+  aspect-ratio: 1;
+  transform: translate(calc(-50% + var(--layer-x)), calc(-50% + var(--layer-y)));
+}
+
+.invincia-intro-face {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  padding: 7px;
+  border: 1px solid #c9c1bc;
+  background: #e8e2dd;
+  opacity: 0;
+  visibility: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
+}
+
+.invincia-intro-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 27%;
+}
+
+html[data-invincia-intro] .invincia-intro-word {
+  visibility: visible;
+}
+
+html[data-invincia-intro] .invincia-intro-word > span > span {
+  animation: invincia-word-in 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--letter-index, 0) * 70ms);
+}
+
+.invincia-intro-word > span:nth-child(1) > span { --letter-index: 0; }
+.invincia-intro-word > span:nth-child(2) > span { --letter-index: 1; }
+.invincia-intro-word > span:nth-child(3) > span { --letter-index: 2; }
+.invincia-intro-word > span:nth-child(4) > span { --letter-index: 3; }
+.invincia-intro-word > span:nth-child(5) > span { --letter-index: 4; }
+.invincia-intro-word > span:nth-child(6) > span { --letter-index: 5; }
+.invincia-intro-word > span:nth-child(7) > span { --letter-index: 6; }
+.invincia-intro-word > span:nth-child(8) > span { --letter-index: 7; }
+
+html[data-invincia-intro] .invincia-intro-face {
+  animation: invincia-image-in 40ms steps(1) both;
+  animation-delay: calc(160ms + var(--layer-index) * 125ms);
+}
+
+.invincia-intro-cue {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--intro-ui);
+  font: inherit;
+  font-size: 0.77rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.invincia-intro-cue {
+  bottom: max(20px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.invincia-intro-cue:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.invincia-intro-cue:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+html[data-invincia-entering] .invincia-intro-curtain--top {
+  transform: translateY(-100%);
+}
+
+html[data-invincia-entering] .invincia-intro-curtain--bottom {
+  transform: translateY(100%);
+}
+
+html[data-invincia-entering] .invincia-intro-content {
+  transform: translateY(-15vh);
+  opacity: 0;
+}
+
+.collection-photos-container.is-invincia-collection {
+  max-width: 1280px;
+  margin-top: clamp(40px, 6vw, 80px);
+}
+
+.collection-photos-grid.is-invincia-collection {
+  display: grid;
+  height: auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 290px;
+  grid-auto-flow: dense;
+  gap: 16px;
+  overflow: visible;
+  border-radius: 0;
+  background: transparent;
+  perspective: none;
+  isolation: auto;
+}
+
+.collection-photos-grid.is-invincia-collection::after {
+  display: none;
+}
+
+.collection-photos-grid.is-invincia-collection .collection-photo-item {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  overflow: hidden;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: none;
+  filter: none;
+  transform: none;
+  transition: none;
+  cursor: pointer;
+}
+
+.collection-photos-grid.is-invincia-collection .collection-photo-item.is-wide-span {
+  grid-column: span 2;
+}
+
+.collection-photos-grid.is-invincia-collection .collection-photo-item:hover {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.collection-photos-grid.is-invincia-collection .collection-photo-media {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  background: #e0d0c8;
+}
+
+.collection-photos-grid.is-invincia-collection .collection-photo-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.collection-photos-grid.is-invincia-collection.is-portraits-collection .collection-photo-media img {
+  object-position: center 22%;
+}
+
+.collection-photos-grid.is-invincia-collection .collection-photo-item:hover .collection-photo-media img {
+  transform: scale(1.04);
+}
+
+.collection-photos-grid.is-invincia-collection .collection-photo-meta {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.72), transparent 65%);
+  color: #ffffff;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+
+.collection-photos-grid.is-invincia-collection .collection-photo-item:hover .collection-photo-meta {
+  opacity: 1;
+}
+
+.collection-photos-grid.is-invincia-collection .collection-photo-meta h4 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 600;
+  transform: translateY(16px);
+  transition: transform 300ms ease-in-out;
+}
+
+.collection-photos-grid.is-invincia-collection .collection-photo-meta span {
+  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
+  transform: translateY(16px);
+  transition: transform 300ms ease-in-out;
+}
+
+.collection-photos-grid.is-invincia-collection .collection-photo-item:hover .collection-photo-meta h4,
+.collection-photos-grid.is-invincia-collection .collection-photo-item:hover .collection-photo-meta span {
+  transform: translateY(0);
+}
+
+.collection-photos-grid.is-invincia-collection .collection-photo-item:nth-child(-n + 4) {
+  opacity: 1;
+}
+
+html[data-invincia-intro] .collection-photos-grid.is-invincia-collection .collection-photo-item:nth-child(-n + 4) {
+  opacity: 0.2;
+  transform: translateY(38px);
+}
+
+html[data-invincia-entering] .collection-photos-grid.is-invincia-collection .collection-photo-item:nth-child(-n + 4) {
+  opacity: 1;
+  transform: translateY(0);
+  transition: transform 0.56s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.56s ease;
+  transition-delay: calc(300ms + var(--photo-stagger, 0ms));
+}
+
+html[data-invincia-intro] .collection-photos-grid.is-invincia-collection .collection-photo-item:nth-child(-n + 4) .collection-photo-media img {
+  clip-path: inset(0 100% 0 0);
+}
+
+html[data-invincia-entering] .collection-photos-grid.is-invincia-collection .collection-photo-item:nth-child(-n + 4) .collection-photo-media img {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.51s cubic-bezier(0.5, 0, 0.5, 1);
+  transition-delay: calc(450ms + var(--photo-stagger, 0ms));
+}
+
+.collection-photos-container.is-invincia-collection .collection-shelf-nav {
+  display: none;
+}
+
+@keyframes invincia-word-in {
+  from { transform: translateY(115%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes invincia-image-in {
+  from { opacity: 0; visibility: hidden; transform: scale(0.96); }
+  to { opacity: 1; visibility: visible; transform: scale(1); }
+}
+
+@media (max-width: 1024px) {
+  .collection-photos-grid.is-invincia-collection {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 260px;
+  }
+}
+
+@media (max-width: 780px) {
+  .collection-photos-grid.is-invincia-collection {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 240px;
+  }
+}
+
+@media (max-width: 520px) {
+  .collection-photos-grid.is-invincia-collection {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 260px;
+  }
+  .collection-photos-grid.is-invincia-collection .collection-photo-item.is-wide-span {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 420px) {
+  .invincia-intro-lockup {
+    font-size: clamp(2rem, min(17vw, 40svh), 4.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invincia-intro,
+  .invincia-intro * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

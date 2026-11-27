@@ -16,7 +16,7 @@ module.exports = async function handler(req, res) {
   }
 
   const adminUsername = process.env.ADMIN_USERNAME || "PreethamShetty";
-  const adminPassword = process.env.ADMIN_PASSWORD || "Sinchana$06";
+  const adminPassword = process.env.ADMIN_PASSWORD || "Sinchana$006";
   const sessionSecret = process.env.ADMIN_SESSION_SECRET || "default_session_secret_portfolio_key";
 
   const body = parseRequestBody(req);

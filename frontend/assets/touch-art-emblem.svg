@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 190" width="190" height="190" fill="none">
+  <!-- Solid Cream Balance Sphere -->
+  <circle cx="68" cy="34" r="26" fill="#F4EFE6" />
+  
+  <!-- Tilted Semicircle Wireframe Bowl / Cradle -->
+  <path d="M 22 58 L 169 122 A 80.4 80.4 0 0 1 22 58 Z" 
+        stroke="rgba(255, 255, 255, 0.38)" 
+        stroke-width="2" 
+        stroke-linecap="round" 
+        stroke-linejoin="round" />
+</svg>

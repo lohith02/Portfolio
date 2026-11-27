@@ -1,0 +1,35 @@
+body > .admin-header,
+body > .floating-dock,
+body > .mobile-menu,
+body > main,
+body > footer,
+body > .footer {
+  animation: page-rise-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.75s both;
+}
+
+@keyframes page-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+    visibility: hidden;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body > .admin-header,
+  body > .floating-dock,
+  body > .mobile-menu,
+  body > main,
+  body > footer,
+  body > .footer {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+  }
+}

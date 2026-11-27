@@ -1,0 +1,107 @@
+.tech-text {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.tech-text-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ================================================================
+   EDITORIAL TECHTEXT SHOWCASE BANNER STYLING
+   ================================================================ */
+.tech-brand-banner {
+  background: #09090B;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 80px 5vw 70px;
+  position: relative;
+  overflow: hidden;
+}
+
+.tech-brand-banner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  max-width: 90vw;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(235, 221, 195, 0.45), transparent);
+}
+
+.tech-brand-banner-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.tech-brand-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed rgba(235, 221, 195, 0.18);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(235, 221, 195, 0.7);
+}
+
+.tech-meta-tag {
+  color: #EBDDC3;
+  font-weight: 600;
+}
+
+.tech-meta-hint {
+  color: #71717A;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tech-meta-coord {
+  color: #A1A1AA;
+}
+
+.tech-text-stage {
+  width: 100%;
+  height: clamp(280px, 35vw, 420px);
+  position: relative;
+  margin: 0 auto;
+}
+
+.tech-brand-subcaption {
+  margin-top: 24px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: #71717A;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+  .tech-brand-banner {
+    padding: 60px 4vw 50px;
+  }
+  .tech-brand-meta-bar {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+  }
+  .tech-text-stage {
+    height: clamp(220px, 45vw, 320px);
+  }
+}

@@ -10,9 +10,7 @@ require("dotenv").config();
 
 const app = express();
 const PORT = process.env.PORT || 4173;
-const frontendDir = fs.existsSync(path.resolve(__dirname, "../../frontend "))
-  ? path.resolve(__dirname, "../../frontend ")
-  : path.resolve(__dirname, "../../frontend");
+const frontendDir = path.resolve(__dirname, "../../frontend");
 const dataDir = path.resolve(__dirname, "../data");
 const inquiriesFile = path.join(dataDir, "inquiries.json");
 
@@ -43,7 +41,7 @@ const {
 } = require("../../api/_lib.js");
 
 const adminUsername = process.env.ADMIN_USERNAME || "PreethamShetty";
-const adminPassword = process.env.ADMIN_PASSWORD || "Sinchana$06";
+const adminPassword = process.env.ADMIN_PASSWORD || "Sinchana$006";
 const sessionSecret = process.env.ADMIN_SESSION_SECRET || "portfolio_secret_secure_key_2026";
 
 async function readLocalInquiries() {
@@ -117,8 +115,8 @@ app.use(cors({
   credentials: true
 }));
 app.use(express.json({ limit: "10kb" }));
-
 app.use(express.static(frontendDir));
+app.use("/vendor/three", express.static(path.resolve(__dirname, "../../node_modules/three/build")));
 
 app.post("/api/admin/login", (req, res) => {
   const { username, password } = req.body || {};

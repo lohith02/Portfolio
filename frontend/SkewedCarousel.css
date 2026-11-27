@@ -1,0 +1,341 @@
+/* ================================================================
+   SkewedCarousel.css — React Bits Pro Skewed Carousel
+   Cards that tilt as they slide across a 3D perspective track
+   ================================================================ */
+
+.skewed-carousel-container {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 20px 0 40px;
+  perspective: 1400px;
+  perspective-origin: 50% 50%;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.skewed-carousel-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 40px 0 50px;
+  cursor: grab;
+}
+
+.skewed-carousel-viewport:active {
+  cursor: grabbing;
+}
+
+.skewed-carousel-track {
+  display: flex;
+  align-items: center;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  gap: 36px;
+}
+
+.skewed-carousel-track.is-dragging {
+  transition: none !important;
+}
+
+.skewed-carousel-card {
+  position: relative;
+  flex: 0 0 clamp(320px, 50vw, 680px);
+  aspect-ratio: 16 / 10;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--bg-cream-card, #ECEBE6);
+  border: 1px solid rgba(26, 26, 26, 0.12);
+  box-shadow: 0 14px 40px rgba(26, 26, 26, 0.08);
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+  text-decoration: none;
+  color: var(--text-black, #1A1A1A);
+  display: flex;
+  flex-direction: column;
+}
+
+.skewed-carousel-card:hover {
+  border-color: rgba(176, 141, 87, 0.5);
+  box-shadow: 0 26px 65px rgba(26, 26, 26, 0.16);
+}
+
+.skewed-carousel-card.is-active {
+  border-color: rgba(176, 141, 87, 0.45);
+  box-shadow: 0 22px 55px rgba(26, 26, 26, 0.12);
+}
+
+.skewed-card-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #111111;
+  z-index: 1;
+}
+
+.skewed-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+  filter: saturate(1.05);
+}
+
+.skewed-carousel-card:hover .skewed-card-media img {
+  transform: scale(1.06);
+}
+
+.skewed-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 10, 0.35) 0%,
+    rgba(10, 10, 10, 0.1) 30%,
+    rgba(10, 10, 10, 0.85) 75%,
+    rgba(10, 10, 10, 0.95) 100%
+  );
+  z-index: 2;
+  transition: opacity 0.4s ease;
+}
+
+.skewed-card-badge {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 3;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(26, 26, 26, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.skewed-card-content {
+  position: relative;
+  z-index: 3;
+  margin-top: auto;
+  padding: 32px 36px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.skewed-card-text-block {
+  max-width: 75%;
+}
+
+.skewed-card-meta {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--accent-gold, #B08D57);
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.skewed-card-title {
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(1.4rem, 2.4vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: #ffffff;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+
+.skewed-card-desc {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.55;
+  max-width: 440px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.skewed-card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  background: #ffffff;
+  color: #1A1A1A;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.skewed-carousel-card:hover .skewed-card-btn {
+  background: var(--accent-gold, #B08D57);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Navigation Controls & Pagination */
+.skewed-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: clamp(320px, 50vw, 680px);
+  margin: 20px auto 0;
+  padding: 0 10px;
+}
+
+.skewed-nav-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1px solid rgba(26, 26, 26, 0.14);
+  background: var(--bg-cream-card, #ECEBE6);
+  color: var(--text-black, #1A1A1A);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  outline: none;
+  font-size: 18px;
+}
+
+.skewed-nav-btn:hover:not(:disabled) {
+  background: var(--text-black, #1A1A1A);
+  color: #ffffff;
+  border-color: var(--text-black, #1A1A1A);
+  transform: scale(1.06);
+}
+
+.skewed-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.skewed-pagination-dots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.skewed-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(26, 26, 26, 0.2);
+  border: none;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  padding: 0;
+}
+
+.skewed-dot.is-active {
+  width: 32px;
+  background: var(--accent-gold, #B08D57);
+}
+
+@media (max-width: 768px) {
+  .skewed-carousel-card {
+    flex: 0 0 88vw;
+    aspect-ratio: 4 / 3;
+  }
+  .skewed-card-content {
+    padding: 22px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .skewed-card-text-block {
+    max-width: 100%;
+  }
+  .skewed-card-desc {
+    display: none;
+  }
+  .skewed-carousel-controls {
+    max-width: 88vw;
+  }
+}
+
+/* ================================================================
+   HOMEPAGE DARK THEME SKEWED CAROUSEL OVERRIDES (WARM IVORY / CHAMPAGNE)
+   ================================================================ */
+.home-page .skewed-carousel-card {
+  background: #151518;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.55);
+  color: #FFFFFF;
+}
+
+.home-page .skewed-carousel-card:hover {
+  border-color: rgba(235, 221, 195, 0.5);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75), 0 0 25px rgba(235, 221, 195, 0.14);
+}
+
+.home-page .skewed-carousel-card.is-active {
+  border-color: rgba(235, 221, 195, 0.35);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
+}
+
+.home-page .skewed-card-badge {
+  background: rgba(18, 18, 20, 0.88);
+  border: 1px solid rgba(235, 221, 195, 0.22);
+  color: #EBDDC3;
+}
+
+.home-page .skewed-card-meta {
+  color: #EBDDC3;
+}
+
+.home-page .skewed-card-btn {
+  background: #EBDDC3;
+  color: #121214;
+  font-weight: 600;
+  border-radius: 999px;
+  transition: all 0.3s ease;
+}
+
+.home-page .skewed-carousel-card:hover .skewed-card-btn {
+  background: #FFFFFF;
+  color: #0C0C0E;
+}
+
+.home-page .skewed-nav-btn {
+  background: #18181B;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.home-page .skewed-nav-btn:hover:not(:disabled) {
+  background: #EBDDC3;
+  border-color: #EBDDC3;
+  color: #121214;
+  transform: scale(1.08);
+}
+
+.home-page .skewed-dot {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.home-page .skewed-dot.is-active {
+  background: #EBDDC3;
+}

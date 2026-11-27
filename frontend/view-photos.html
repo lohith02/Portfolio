@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Collection Archive — Clikzz</title>
+  <meta name="description" content="Dedicated photo archive collection by Clikzz & Lohith M." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="main.css?v=clkzzz_uniform_20261127" />
+  <link rel="stylesheet" href="page-transition.css?v=entry_transition_20261120" />
+  <link rel="stylesheet" href="GooeyNav.css?v=compact_nav_v2" />
+  <link rel="stylesheet" href="lightbox.css" />
+  <link rel="stylesheet" href="invincia-intro.css" />
+  <script>
+    (function () {
+      var hash = location.hash;
+      var map = {
+        "#invincia": "invincia",
+        "#kal-utsav": "kal-utsav",
+        "#night": "kal-utsav",
+        "#portraits": "portraits",
+        "#automotive": "automotive",
+        "": "automotive"
+      };
+      if (Object.prototype.hasOwnProperty.call(map, hash) && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.dataset.invinciaIntro = "true";
+        document.documentElement.dataset.introCollection = map[hash];
+      }
+    })();
+  </script>
+    <style>
+    :root {
+      --bg-alabaster: #FAF8F5;
+      --surface-white: #FFFFFF;
+      --text-carbon: #18181B;
+      --text-slate: #52525B;
+      --accent-amber: #D97706;
+      --overlay-charcoal: #09090B;
+      --border-gray: #E4E4E7;
+    }
+
+    body {
+      background-color: var(--bg-alabaster, #FAF8F5);
+      color: var(--text-carbon, #18181B);
+      overflow-x: hidden;
+    }
+
+    .gallery-page-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 74px;
+      padding: 0 4vw 0 clamp(16px, 2vw, 28px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 1000;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-gray, #E4E4E7);
+    }
+
+    .gallery-page-header .desktop-nav {
+      flex: 1;
+    }
+
+    .gallery-page-header .gooey-nav {
+      margin-left: auto;
+    }
+
+    .gallery-logo-brand {
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: clamp(30px, 2.6vw, 36px);
+      color: var(--text-carbon, #18181B);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .back-to-work-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--text-carbon, #18181B);
+      color: var(--bg-alabaster, #FAF8F5);
+      border: 1px solid var(--text-carbon, #18181B);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .back-to-work-btn:hover {
+      background: var(--accent-amber, #D97706);
+      border-color: var(--accent-amber, #D97706);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .collection-hero-intro {
+      padding-top: 140px;
+      padding-bottom: 30px;
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto;
+      padding-left: 4vw;
+      padding-right: 4vw;
+    }
+
+    .collection-tag {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: var(--accent-amber, #D97706);
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .collection-title {
+      font-family: var(--sans);
+      font-size: clamp(2.8rem, 6vw, 5.2rem);
+      font-weight: 600;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      color: var(--text-carbon, #18181B);
+    }
+
+    .collection-sub {
+      font-size: 14px;
+      color: var(--text-slate, #52525B);
+      line-height: 1.6;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    /* Clean Full Gallery Grid */
+    .collection-photos-container {
+      max-width: 1180px;
+      margin: 40px auto 120px;
+      padding: 0 4vw;
+      position: relative;
+    }
+
+    .collection-photos-grid {
+      position: relative;
+      height: 520px;
+      overflow: hidden;
+      perspective: 1200px;
+      border-radius: 28px;
+      background: #f1f0ed;
+      isolation: isolate;
+    }
+
+    .collection-photos-grid::after {
+      content: "";
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      bottom: 38px;
+      height: 70px;
+      border-radius: 50%;
+      background: rgba(24, 24, 27, 0.09);
+      filter: blur(24px);
+      z-index: -1;
+    }
+
+    /* Reference-style fan shelf */
+    .collection-photo-item {
+      --shelf-x: 0px;
+      --shelf-r: 0deg;
+      --shelf-scale: 1;
+      position: absolute;
+      left: 50%;
+      bottom: 54px;
+      width: clamp(210px, 28vw, 300px);
+      aspect-ratio: 4 / 5;
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-gray, #E4E4E7);
+      box-shadow: 0 24px 50px rgba(24, 24, 27, 0.16);
+      cursor: zoom-in;
+      transform: translateX(calc(-50% + var(--shelf-x))) translateY(var(--shelf-y, 0px)) rotate(var(--shelf-r)) scale(var(--shelf-scale));
+      transform-origin: 50% 100%;
+      transition: transform 0.65s cubic-bezier(.22, 1, .36, 1), opacity 0.45s ease, filter 0.45s ease;
+      will-change: transform;
+      z-index: var(--shelf-z, 1);
+      filter: saturate(.72);
+    }
+
+    .collection-photo-item:hover {
+      border-color: rgba(217, 119, 6, .55);
+    }
+
+    .collection-photo-media {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--surface-white, #FFFFFF);
+    }
+
+    .collection-photo-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.12) contrast(1.03);
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: high-quality;
+      transition: transform 0.8s var(--ease), filter 0.4s ease;
+    }
+
+    .collection-photo-item:hover .collection-photo-media img {
+      transform: scale(1.05);
+      filter: saturate(1.18) contrast(1.05);
+    }
+
+    .collection-photo-item.is-active {
+      cursor: zoom-in;
+      filter: none;
+      box-shadow: 0 30px 70px rgba(24, 24, 27, 0.22);
+    }
+
+    .collection-photo-meta {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 34px 18px 16px;
+      display: block;
+      background: linear-gradient(transparent, rgba(9, 9, 11, .88));
+      border: 0;
+      color: #fff;
+      opacity: 0;
+      transition: opacity .35s ease;
+    }
+
+    .collection-photo-meta h4 {
+      font-family: var(--sans);
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      margin: 0 0 4px;
+    }
+
+    .collection-photo-meta span {
+      display: block;
+      font-size: 10px;
+      line-height: 1.35;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,.72);
+    }
+
+    .collection-photo-item.is-active .collection-photo-meta { opacity: 1; }
+
+    .collection-shelf-nav {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      z-index: 30;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+    }
+
+    .collection-shelf-arrow {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border-gray);
+      border-radius: 50%;
+      background: #fff;
+      color: var(--text-carbon);
+      cursor: pointer;
+      font-size: 18px;
+      box-shadow: 0 8px 20px rgba(24,24,27,.08);
+    }
+
+    /* Folder Switcher Navigation Pills */
+    .collection-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .collection-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text-slate, #52525B);
+      background: var(--surface-white, #FFFFFF);
+      border: 1px solid var(--border-gray, #E4E4E7);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .collection-pill:hover {
+      color: var(--text-carbon, #18181B);
+      background: var(--bg-alabaster, #FAF8F5);
+      border-color: var(--text-slate, #52525B);
+      transform: translateY(-2px);
+    }
+
+    .collection-pill.is-active {
+      color: #FFFFFF !important;
+      background: var(--accent-amber, #D97706) !important;
+      border-color: var(--accent-amber, #D97706) !important;
+      box-shadow: 0 4px 18px rgba(217, 119, 6, 0.35);
+    }
+
+    /* Dark Lightbox Overlay (#09090B) */
+    .lightbox {
+      background: rgba(9, 9, 11, 0.96) !important;
+    }
+
+    @media (max-width: 768px) {
+      .collection-photos-grid {
+        height: 430px;
+        border-radius: 20px;
+      }
+      .collection-hero-intro {
+        padding-top: 110px;
+      }
+      .collection-photo-item {
+        width: min(58vw, 250px);
+        bottom: 48px;
+      }
+      .collection-shelf-nav {
+        bottom: 14px;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="gallery-page-header">
+    <a href="index.html" class="gallery-logo-brand" aria-label="CLKZZZ Home">
+      <span class="logo-wordmark static-header-logo">CLKZZZ</span>
+    </a>
+    <a href="work.html" class="back-to-work-btn">&larr; RETURN TO WORK</a>
+    <nav class="desktop-nav">
+      <div class="gooey-nav gooey-nav--md gooey-nav--framed" data-theme="dark" data-animation-time="1050" data-time-variance="380" data-gooeyness="0.68" data-wobble="0.35" data-spread="48" aria-label="Main Navigation">
+        <span class="gooey-nav__rim"></span>
+        <div class="gooey-nav__stage">
+          <canvas class="gooey-nav__canvas" aria-hidden="true"></canvas>
+          <span class="gooey-nav__fallback" aria-hidden="true"></span>
+          <ul class="gooey-nav__list">
+            <li class="gooey-nav__item" data-gooey-index="0"><a href="index.html" class="gooey-nav__link"><span class="gooey-nav__label">Home</span></a></li>
+            <li class="gooey-nav__item" data-gooey-index="1" data-active><a href="work.html" class="gooey-nav__link" aria-current="page"><span class="gooey-nav__label">Work</span></a></li>
+            <li class="gooey-nav__item" data-gooey-index="2"><a href="videos.html" class="gooey-nav__link"><span class="gooey-nav__label">Videos</span></a></li>
+            <li class="gooey-nav__item" data-gooey-index="3"><a href="contact.html" class="gooey-nav__link"><span class="gooey-nav__label">Contact</span></a></li>
+          </ul>
+          <ul class="gooey-nav__list gooey-nav__list--active" aria-hidden="true">
+            <li class="gooey-nav__item"><span class="gooey-nav__link"><span class="gooey-nav__label">Home</span></span></li>
+            <li class="gooey-nav__item"><span class="gooey-nav__link"><span class="gooey-nav__label">Work</span></span></li>
+            <li class="gooey-nav__item"><span class="gooey-nav__link"><span class="gooey-nav__label">Videos</span></span></li>
+            <li class="gooey-nav__item"><span class="gooey-nav__link"><span class="gooey-nav__label">Contact</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <button class="menu-toggle" aria-label="Open navigation">
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu">
+    <nav>
+      <a href="index.html">HOME</a>
+      <a href="work.html" class="nav-active" aria-current="page">WORK</a>
+      <a href="videos.html">VIDEOS</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </div>
+
+  <section class="invincia-intro" aria-label="INVINCIA 2026 collection introduction">
+    <div class="invincia-intro-curtain invincia-intro-curtain--top" aria-hidden="true"></div>
+    <div class="invincia-intro-curtain invincia-intro-curtain--bottom" aria-hidden="true"></div>
+    <div class="invincia-intro-content">
+      <div class="invincia-intro-lockup">
+        <h1 class="invincia-intro-word" aria-label="INVINCIA">
+          <span><span>I</span></span><span><span>N</span></span><span><span>V</span></span><span><span>I</span></span>
+          <span><span>N</span></span><span><span>C</span></span><span><span>I</span></span><span><span>A</span></span>
+        </h1>
+        <div class="invincia-intro-art" aria-hidden="true">
+          <span class="invincia-intro-layer" style="--layer-x: -0.16em; --layer-y: -0.06em; --layer-index: 0; z-index: 1"><span class="invincia-intro-face"><img src="assets/invincia/invincia-1.jpg" alt="" /></span></span>
+          <span class="invincia-intro-layer" style="--layer-x: -0.1em; --layer-y: -0.02em; --layer-index: 1; z-index: 2"><span class="invincia-intro-face"><img src="assets/invincia/invincia-3.jpg" alt="" /></span></span>
+          <span class="invincia-intro-layer" style="--layer-x: 0.04em; --layer-y: 0.05em; --layer-index: 2; z-index: 3"><span class="invincia-intro-face"><img src="assets/invincia/invincia-9.jpg" alt="" /></span></span>
+          <span class="invincia-intro-layer" style="--layer-x: 0.1em; --layer-y: 0.06em; --layer-index: 3; z-index: 4"><span class="invincia-intro-face"><img src="assets/invincia/invincia-15.jpg" alt="" /></span></span>
+          <span class="invincia-intro-layer" style="--layer-x: -0.02em; --layer-y: -0.03em; --layer-index: 4; z-index: 5"><span class="invincia-intro-face"><img src="assets/invincia/invincia-21.jpg" alt="" /></span></span>
+          <span class="invincia-intro-layer" style="--layer-x: 0em; --layer-y: 0em; --layer-index: 5; z-index: 6"><span class="invincia-intro-face"><img src="assets/invincia/invincia-29.jpg" alt="" /></span></span>
+        </div>
+      </div>
+      <button class="invincia-intro-cue" type="button">Scroll to enter <span aria-hidden="true">&darr;</span></button>
+    </div>
+  </section>
+
+  <main>
+    <section class="collection-hero-intro">
+      <span class="collection-tag" id="folderCategoryTag">MACHINES 03 / MOTION &amp; FORM</span>
+      <h1 class="collection-title" id="folderTitleHeading">Automotive Dynamics</h1>
+      <p class="collection-sub" id="folderDesc">
+        Aerodynamic silhouettes, engineered metal curves, race tracks, and moving metal reflections.
+      </p>
+
+      <!-- Folder Switcher Navigation -->
+      <div class="collection-filter-bar">
+        <a href="#automotive" class="collection-pill is-active" data-col="automotive">AUTOMOTIVE DYNAMICS</a>
+        <a href="#invincia" class="collection-pill" data-col="invincia">INVINCIA 2026</a>
+        <a href="#portraits" class="collection-pill" data-col="portraits">PORTRAITS</a>
+        <a href="#kal-utsav" class="collection-pill" data-col="kal-utsav">KAL-UTSAV</a>
+      </div>
+    </section>
+
+    <!-- Clean Editorial Grid of Photos -->
+    <div class="collection-photos-container">
+      <div class="collection-photos-grid is-automotive-collection" id="photosGrid">
+        <div class="collection-photo-item">
+          <div class="collection-photo-media">
+            <img src="assets/automotive/automotive-1.jpg?v=master" alt="Lucifer Stance" loading="lazy" />
+          </div>
+          <div class="collection-photo-meta">
+            <h4>Lucifer Stance</h4>
+            <span>Widebody split-tone Honda with raised dihedral butterfly doors</span>
+          </div>
+        </div>
+        <div class="collection-photo-item">
+          <div class="collection-photo-media">
+            <img src="assets/automotive/automotive-2.jpg?v=master" alt="Tarmac Standoff" loading="lazy" />
+          </div>
+          <div class="collection-photo-meta">
+            <h4>Tarmac Standoff</h4>
+            <span>Tuned VW Polo GTI alongside widebody Honda in open-air car meet</span>
+          </div>
+        </div>
+        <div class="collection-photo-item">
+          <div class="collection-photo-media">
+            <img src="assets/automotive/automotive-3.jpg?v=master" alt="Cockpit Cockade" loading="lazy" />
+          </div>
+          <div class="collection-photo-meta">
+            <h4>Cockpit Cockade</h4>
+            <span>Custom quick-release steering wheel over slammed hood contour</span>
+          </div>
+        </div>
+        <div class="collection-photo-item">
+          <div class="collection-photo-media">
+            <img src="assets/automotive/automotive-4.jpg?v=master" alt="Autobot Chrome" loading="lazy" />
+          </div>
+          <div class="collection-photo-meta">
+            <h4>Autobot Chrome</h4>
+            <span>Metallic Autobot crest on deep metallic cobalt blue paintwork</span>
+          </div>
+        </div>
+      </div>
+      <div class="collection-shelf-nav" aria-label="Browse photos">
+        <button class="collection-shelf-arrow" type="button" data-shelf-prev aria-label="Previous photo">&#8592;</button>
+        <button class="collection-shelf-arrow" type="button" data-shelf-next aria-label="Next photo">&#8594;</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= REDESIGNED EDITORIAL FOOTER (CYBERAGENT STYLE) ================= -->
+  <footer class="cyber-footer">
+    <div class="cyber-footer-inner">
+      <a href="index.html" class="cyber-footer-logo" aria-label="CLKZZZ Home">
+        <span class="cyber-logo-text">CLKZZZ</span>
+        <span class="cyber-logo-badge">&reg;</span>
+      </a>
+
+      <div class="cyber-footer-action-row">
+        <a href="https://www.instagram.com/_clkzzz___/" target="_blank" rel="noopener" class="cyber-icon-circle" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" class="cyber-icon-svg" fill="currentColor">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </a>
+
+        <a href="mailto:bilimaggalohith2005@gmail.com" class="cyber-icon-circle" aria-label="Email">
+          <svg viewBox="0 0 24 24" class="cyber-icon-svg" fill="currentColor">
+            <path d="M0 3v18h24v-18h-24zm21.518 2l-9.518 7.713-9.518-7.713h19.036zm-19.518 14v-11.817l10 8.104 10-8.104v11.817h-20z"/>
+          </svg>
+        </a>
+
+        <a href="#top" class="cyber-pill-btn" aria-label="Back to Top">
+          <span>Back to Top &uarr;</span>
+        </a>
+      </div>
+
+      <div class="cyber-footer-copyright">
+        <span>Copyright &copy; 2026 CLKZZZ, Inc. All Rights Reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="invincia-intro.js"></script>
+  <script src="gooey-nav.js"></script>
+  <script src="script.js"></script>
+  <script>
+    function initGallery() {
+      const grid = document.getElementById("photosGrid");
+      if (!grid) return;
+      let activePhotoIndex = 0;
+
+      const collections = {
+        invincia: {
+          tag: "EVENT 01 / LIVE MUSIC & FESTIVAL",
+          title: "INVINCIA 2026",
+          sub: "High-energy stage presence, neon atmosphere, roaring crowds, and celebrity guest moments.",
+          photos: [
+            { src: "assets/invincia/invincia-1.jpg", title: "Heartfelt Connection", sub: "Sreeleela sharing a warm heart gesture with the crowd" },
+            { src: "assets/invincia/invincia-2.jpg", title: "Candid Grace", sub: "Spontaneous smile and stage elegance under spotlight" },
+            { src: "assets/invincia/invincia-3.jpg", title: "Radiant Presence", sub: "Celebrity guest presence energizing the arena" },
+            { src: "assets/invincia/invincia-4.jpg", title: "Neon Frequency", sub: "Dynamic motion blur zoom through magenta festival lights" },
+            { src: "assets/invincia/invincia-5.jpg", title: "Motion Elegance", sub: "Dynamic shutter drag capturing stage presence and laughter" },
+            { src: "assets/invincia/invincia-6.jpg", title: "Velvet Blur", sub: "Artistic motion blur under vibrant purple stage lighting" },
+            { src: "assets/invincia/invincia-7.jpg", title: "Arena Echoes", sub: "Sreeleela interacting with the audience in the night air" },
+            { src: "assets/invincia/invincia-8.jpg", title: "Luminescent Smile", sub: "Razor-sharp stage portrait against Presidency University backdrop" },
+            { src: "assets/invincia/invincia-9.jpg", title: "Midnight Frequency", sub: "DJ silhouetted against a sharp vertical crimson laser column" },
+            { src: "assets/invincia/invincia-10.jpg", title: "Light Speed Beat", sub: "Kinetic motion drag slicing through the sound booth darkness" },
+            { src: "assets/invincia/invincia-11.jpg", title: "Pillars of Sound", sub: "Grand DJ deck setup flanked by glowing amber light towers" },
+            { src: "assets/invincia/invincia-12.jpg", title: "Deck Monitor", sub: "Cueing up the next track under warm analog stage glow" },
+            { src: "assets/invincia/invincia-13.jpg", title: "Rhythm & Headphone", sub: "Moody spotlight framing the DJ in deep concentration" },
+            { src: "assets/invincia/invincia-14.jpg", title: "Silhouette in White", sub: "Monochrome stage silhouette against blazing high-contrast backlight" },
+            { src: "assets/invincia/invincia-15.jpg", title: "Blue Reverberation", sub: "Live vocal performance trailing through atmospheric blue haze" },
+            { src: "assets/invincia/invincia-16.jpg", title: "Scarlet Velocity", sub: "Long exposure light streaks cutting across the stage darkness" },
+            { src: "assets/invincia/invincia-17.jpg", title: "Euphoric Echo", sub: "Ethereal double-motion capture of vocal ecstasy on the mainstage" },
+            { src: "assets/invincia/invincia-18.jpg", title: "Monochrome Reverie", sub: "Grayscale ethereal double-exposure silhouette with microphone" },
+            { src: "assets/invincia/invincia-19.jpg", title: "Blue Surge", sub: "Dynamic horizontal shutter drag of vocalist in electric blue light against stage truss" },
+            { src: "assets/invincia/invincia-20.jpg", title: "Truss & Trails", sub: "Vertical motion blur trails: singer lost in performance by the light tower" },
+            { src: "assets/invincia/invincia-21.jpg", title: "Raw Cadence", sub: "Intense high-definition close-up: raw vocal passion, microphone, and stage mist particles" },
+            { src: "assets/invincia/invincia-22.jpg", title: "Crimson Haze", sub: "Atmospheric red haze enveloping the vocalist's stage silhouette" },
+            { src: "assets/invincia/invincia-23.jpg", title: "Geometric Pulse", sub: "Illuminated neon frames and LED pillars flanking the mainstage performance" },
+            { src: "assets/invincia/invincia-24.jpg", title: "Monolith Projections", sub: "Dramatic stadium light beams radiating over towering visual screens" },
+            { src: "assets/invincia/invincia-25.jpg", title: "Arena Rapture", sub: "Electrifying full-arena view: monochrome giant screens commanding the crowd" },
+            { src: "assets/invincia/invincia-26.jpg", title: "Monochrome Ascension", sub: "Silhouette of vocalist reaching toward the overhead beam amidst cloud visuals" },
+            { src: "assets/invincia/invincia-27.jpg", title: "Cryo Surge", sub: "Towering smoke columns erupting from the stage floor in warm concert illumination" },
+            { src: "assets/invincia/invincia-28.jpg", title: "Emerald Atmosphere", sub: "Atmospheric teal lighting casting deep shadows through rising stage fog" },
+            { src: "assets/invincia/invincia-29.jpg", title: "Smoke & Spotlight", sub: "Ultra-sharp master portrait: live vocal power amidst plumes of smoke and radiant beams" },
+            { src: "assets/invincia/invincia-banner-raw.jpg", title: "INVINCIA Campaign Artwork", sub: "Original event banner artwork" },
+            { src: "assets/invincia/invincia-banner.jpg", title: "INVINCIA Stage Banner", sub: "Event artwork in JPEG format" },
+            { src: "assets/invincia/invincia-banner.png", title: "INVINCIA Stage Banner", sub: "Event artwork in PNG format" }
+          ]
+        },
+        portraits: {
+          tag: "EDITORIAL 02 / PEOPLE & PORTRAITS",
+          title: "Portraits in Stillness",
+          sub: "Natural light, expressive gaze, candid human connection, and unguarded composure.",
+          photos: [
+            { src: "assets/portraits/media_1794279770790_7010941b.jpg?v=master", title: "Intimate Gaze", sub: "Natural light portrait with traditional jewelry" },
+            { src: "assets/portraits/media_1794279770784_37dfbba0.jpg?v=master", title: "Stage Composure", sub: "Full-length candid elegance in handwoven attire" },
+            { src: "assets/portraits/media_1794279770791_413df043.jpg?v=master", title: "Quiet Strength", sub: "Warm candid smile in patterned blue kurta" },
+            { src: "assets/portraits/media_1794279770792_ce5bb7a3.jpg?v=master", title: "Stillness & Grace", sub: "Expressive gaze and classical bandhani drape" },
+            { src: "assets/portraits/media_1794379185838_5f9a7a76.jpg?v=master", title: "Radiant Smile", sub: "Spontaneous laughter under warm spotlight" },
+            { src: "assets/portraits/media_1794379185837_ebe77117.jpg?v=master", title: "Poise in Motion", sub: "Stage lighting and traditional drape" },
+            { src: "assets/portraits/media_1794379185844_f298f6b0.jpg?v=master", title: "Calm & Composed", sub: "Classic green bandhani portrait" },
+            { src: "assets/portraits/media_1794379185845_3d017088.jpg?v=master", title: "Serene Silence", sub: "Introspective quiet moment under soft light" },
+            { src: "assets/portraits/media_1794388620883_cf949b64.jpg?v=master", title: "Expressive Rhythm", sub: "Graceful gesture and candid gaze under stage spotlight" },
+            { src: "assets/portraits/media_1794388620883_71ab444f.jpg?v=master", title: "Gentle Glance", sub: "Warm eye contact and subtle poise in peach drape" },
+            { src: "assets/portraits/media_1794388620884_43e4b08c.jpg?v=master", title: "Laughter in Bloom", sub: "Uninhibited joyous smile capturing pure celebratory spirit" },
+            { src: "assets/portraits/media_1794388620889_8277b879.jpg?v=master", title: "Heritage Elegance", sub: "Ornate traditional lehenga, maang tikka, and poised drape" }
+          ]
+        },
+        automotive: {
+          tag: "MACHINES 03 / MOTION & FORM",
+          title: "Automotive Dynamics",
+          sub: "Aerodynamic silhouettes, engineered metal curves, race tracks, and moving metal reflections.",
+          photos: [
+            { src: "assets/automotive/automotive-1.jpg?v=master", title: "Lucifer Stance", sub: "Widebody split-tone Honda with raised dihedral butterfly doors" },
+            { src: "assets/automotive/automotive-2.jpg?v=master", title: "Tarmac Standoff", sub: "Tuned VW Polo GTI alongside widebody Honda in open-air car meet" },
+            { src: "assets/automotive/automotive-3.jpg?v=master", title: "Cockpit Cockade", sub: "Custom quick-release steering wheel over slammed hood contour" },
+            { src: "assets/automotive/automotive-4.jpg?v=master", title: "Autobot Chrome", sub: "Metallic Autobot crest on deep metallic cobalt blue paintwork" }
+          ]
+        },
+        "kal-utsav": {
+          tag: "EVENT 04 / CULTURAL & FESTIVAL",
+          title: "KAL-Utsav",
+          sub: "Vibrant cultural tapestries, traditional folk dances, spirited Garba rhythms, and kaleidoscopic festivities.",
+          photos: [
+            { src: "assets/kal-utsav/kal-utsav-1.jpg", title: "Colors of Heritage", sub: "Grand stage celebration and folk unity" },
+            { src: "assets/kal-utsav/kal-utsav-2.jpg", title: "Kasavu Grace", sub: "Traditional Kerala stage ensemble" },
+            { src: "assets/kal-utsav/kal-utsav-3.jpg", title: "Rhythms of the North", sub: "Uttarakhand & Punjab folk performance" },
+            { src: "assets/kal-utsav/kal-utsav-4.jpg", title: "Dandiya Raas", sub: "Dynamic twirls and rhythmic sticks" },
+            { src: "assets/kal-utsav/kal-utsav-5.jpg", title: "Festival Glow", sub: "Candid smiles in vibrant attire" },
+            { src: "assets/kal-utsav/kal-utsav-6.jpg", title: "Dandiya Raas Beats", sub: "Rajasthan & Gujarat festive choreography" },
+            { src: "assets/kal-utsav/kal-utsav-7.jpg", title: "Rhythm in Trance", sub: "Expressive Dandiya performance in sync" },
+            { src: "assets/kal-utsav/kal-utsav-8.jpg", title: "Kathakali Expression", sub: "Classical Kerala mudra & facial paccha art" },
+            { src: "assets/kal-utsav/kal-utsav-9.jpg", title: "Radha Krishna Persona", sub: "Mythological portrayal with flute & mukut" },
+            { src: "assets/kal-utsav/kal-utsav-10.jpg", title: "Festival Patrons", sub: "Honored guests and celebration gathering" },
+            { src: "assets/kal-utsav/kal-utsav-11.jpg", title: "Crowd Euphoria", sub: "High-spirited festive energy and peace signs" },
+            { src: "assets/kal-utsav/kal-utsav-12.jpg", title: "Moments in the Crowd", sub: "Vibrant ethnic elegance in the festival throng" },
+            { src: "assets/kal-utsav/kal-utsav-13.jpg", title: "Barricade Joy", sub: "Thumbs up and festival glow by the stage" },
+            { src: "assets/kal-utsav/kal-utsav-14.jpg", title: "Cultural Duet", sub: "Traditional weaves, gajra, and shared smiles" },
+            { src: "assets/kal-utsav/kal-utsav-15.jpg", title: "Evening Festival Lights", sub: "Warm bokeh and cheerful crowd smiles" },
+            { src: "assets/kal-utsav/kal-utsav-16.jpg", title: "The Arena Audience", sub: "Captivated onlookers under festoon lights" },
+            { src: "assets/kal-utsav/kal-utsav-17.jpg", title: "Confetti Coronation", sub: "Epic stage presence in a storm of colors" },
+            { src: "assets/kal-utsav/kal-utsav-18.jpg", title: "Yakshagana Intensity", sub: "Dramatic theatrical expression and ornate crown" },
+            { src: "assets/kal-utsav/kal-utsav-19.jpg", title: "Namaskara Cadence", sub: "Synchronized folk devotion and traditional ensemble" },
+            { src: "assets/kal-utsav/kal-utsav-20.jpg", title: "Rhythm & Spin", sub: "Expressive classical mudra in crimson silk" },
+            { src: "assets/kal-utsav/kal-utsav-21.jpg", title: "Petals & Pixels", sub: "Capturing the flower shower on camera" },
+            { src: "assets/kal-utsav/kal-utsav-22.jpg", title: "Pili Vesha Ferocity", sub: "Traditional coastal Karnataka tiger dance performer" },
+            { src: "assets/kal-utsav/kal-utsav-23.jpg", title: "Radiant Joy", sub: "Celebratory classical dance on the main stage" },
+            { src: "assets/kal-utsav/kal-utsav-24.jpg", title: "Sacred Flower Offering", sub: "Grand ritual folk dance with floral shrine" },
+            { src: "assets/kal-utsav/kal-utsav-25.jpg", title: "Pink Horizon", sub: "Audience framing the festival stage under glowing magenta lights" },
+            { src: "assets/kal-utsav/kal-utsav-26.jpg", title: "Framed in Bokeh", sub: "Capturing the live performance through rings of festival light" },
+            { src: "assets/kal-utsav/kal-utsav-27.jpg", title: "Stage Herald", sub: "Yakshagana entrance against the KAL-UTSAV backdrop" },
+            { src: "assets/kal-utsav/kal-utsav-28.jpg", title: "Mandala Fire Dance", sub: "Fierce expression and ornate regalia in a flurry of confetti" },
+            { src: "assets/kal-utsav/kal-utsav-29.jpg", title: "Durga Mahishasuramardini", sub: "Dramatic West Bengal & Odisha folk performance portraying triumph over evil" }
+          ]
+        }
+      };
+
+      // Backwards-compatibility alias for hash links
+      collections.night = collections["kal-utsav"];
+
+      function updateShelf() {
+        const cards = Array.from(grid.querySelectorAll(".collection-photo-item"));
+        if (!cards.length) return;
+        if (activePhotoIndex >= cards.length) activePhotoIndex = 0;
+
+        if (grid.classList.contains("is-invincia-collection")) {
+          cards.forEach((card) => {
+            card.style.removeProperty("--shelf-x");
+            card.style.removeProperty("--shelf-y");
+            card.style.removeProperty("--shelf-r");
+            card.style.removeProperty("--shelf-scale");
+            card.style.removeProperty("--shelf-z");
+            card.style.removeProperty("opacity");
+            card.classList.remove("is-active");
+          });
+          return;
+        }
+
+        cards.forEach((card, index) => {
+          const offset = index - activePhotoIndex;
+          const absOffset = Math.abs(offset);
+          const spacing = window.innerWidth <= 768 ? 116 : 190;
+          const x = offset * spacing;
+          const y = absOffset === 0 ? -10 : 22 + absOffset * 8;
+          const rotation = Math.max(-24, Math.min(24, offset * 10));
+          const scale = absOffset === 0 ? 1.04 : Math.max(.82, 1 - absOffset * .07);
+
+          card.style.setProperty("--shelf-x", `${x}px`);
+          card.style.setProperty("--shelf-y", `${y}px`);
+          card.style.setProperty("--shelf-r", `${rotation}deg`);
+          card.style.setProperty("--shelf-scale", scale.toFixed(3));
+          card.style.setProperty("--shelf-z", String(20 - absOffset));
+          card.style.opacity = absOffset > 3 ? "0" : String(Math.max(.42, 1 - absOffset * .15));
+          card.classList.toggle("is-active", absOffset === 0);
+        });
+      }
+
+      function goShelfStep(direction) {
+        const cards = grid.querySelectorAll(".collection-photo-item");
+        if (!cards.length) return;
+        activePhotoIndex = (activePhotoIndex + direction + cards.length) % cards.length;
+        updateShelf();
+      }
+
+      function loadCollection(slug) {
+        const selected = collections[slug] || collections.invincia;
+        const isEditorialGrid = slug === "invincia" || slug === "kal-utsav" || slug === "night" || slug === "portraits" || slug === "automotive";
+        grid.classList.toggle("is-invincia-collection", isEditorialGrid);
+        grid.parentElement.classList.toggle("is-invincia-collection", isEditorialGrid);
+        activePhotoIndex = 0;
+        document.getElementById("folderCategoryTag").textContent = selected.tag;
+        document.getElementById("folderTitleHeading").textContent = selected.title;
+        document.getElementById("folderDesc").textContent = selected.sub;
+
+        // Update active pill
+        document.querySelectorAll(".collection-pill").forEach(p => {
+          if (p.getAttribute("data-col") === slug) {
+            p.classList.add("is-active");
+          } else {
+            p.classList.remove("is-active");
+          }
+        });
+
+        // Set portrait / landscape aspect ratio mode
+        if (slug === "portraits") {
+          grid.classList.add("is-portraits-collection");
+          grid.classList.remove("is-automotive-collection");
+        } else if (slug === "automotive") {
+          grid.classList.add("is-automotive-collection");
+          grid.classList.remove("is-portraits-collection");
+        } else {
+          grid.classList.remove("is-portraits-collection");
+          grid.classList.remove("is-automotive-collection");
+        }
+
+        // Render clean photo cards
+        grid.innerHTML = "";
+        selected.photos.forEach((photo, idx) => {
+          const item = document.createElement("div");
+          const isWideSpan = idx % 7 === 1 || idx % 7 === 4;
+          item.className = isWideSpan ? "collection-photo-item is-wide-span" : "collection-photo-item";
+          item.style.setProperty("--photo-stagger", `${grid.children.length * 75}ms`);
+          item.addEventListener("click", () => {
+            const cardIndex = Array.from(grid.querySelectorAll(".collection-photo-item")).indexOf(item);
+            if (!grid.classList.contains("is-invincia-collection") && cardIndex !== activePhotoIndex) {
+              activePhotoIndex = cardIndex;
+              updateShelf();
+              return;
+            }
+            if (window.__portfolioLightbox && typeof window.__portfolioLightbox.openPhoto === "function") {
+              window.__portfolioLightbox.openPhoto(item.querySelector("img"));
+            }
+          });
+          item.innerHTML = `
+            <div class="collection-photo-media">
+              <img src="${photo.src}" alt="${photo.title}" loading="lazy" />
+            </div>
+            <div class="collection-photo-meta">
+              <h4>${photo.title}</h4>
+              <span>${photo.sub}</span>
+            </div>
+          `;
+          grid.appendChild(item);
+        });
+
+        updateShelf();
+
+        // Trigger kinetic word fade-in one by one for collection header
+        if (!document.documentElement.hasAttribute("data-invincia-intro") && typeof window.triggerWordEntrance === "function") {
+          window.triggerWordEntrance(document.querySelector(".collection-hero-intro"));
+        }
+
+        // Re-bind lightbox
+        if (typeof initLightbox === "function") {
+          initLightbox();
+        }
+      }
+
+      // Read hash from URL
+      function handleHash() {
+        const raw = window.location.hash.replace("#", "").trim();
+        const hash = raw && collections[raw] ? raw : "automotive";
+        loadCollection(hash);
+      }
+
+      // Add click listeners to pills to guarantee instant response
+      document.querySelectorAll(".collection-pill").forEach(pill => {
+        pill.addEventListener("click", (e) => {
+          const targetSlug = pill.getAttribute("data-col");
+          if (targetSlug && collections[targetSlug]) {
+            loadCollection(targetSlug);
+          }
+        });
+      });
+
+      document.querySelector("[data-shelf-prev]")?.addEventListener("click", () => goShelfStep(-1));
+      document.querySelector("[data-shelf-next]")?.addEventListener("click", () => goShelfStep(1));
+      window.addEventListener("resize", updateShelf);
+
+      window.addEventListener("hashchange", handleHash);
+      handleHash();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initGallery);
+    } else {
+      initGallery();
+    }
+  </script>
+    <script src="lightbox.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        if (typeof initLightbox === 'function') initLightbox();
+      });
+    </script>
+  </body>
+</html>
