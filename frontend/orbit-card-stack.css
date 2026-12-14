@@ -11,17 +11,6 @@
     #0c0c0d;
 }
 
-.home-orbit-archive::before {
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  right: 12%;
-  width: 1px;
-  height: 100%;
-  background: linear-gradient(transparent, rgba(255, 255, 255, 0.08), transparent);
-  content: "";
-}
-
 .home-orbit-archive__inner {
   width: min(100%, 1240px);
   margin: 0 auto;
@@ -109,24 +98,34 @@
 .orbit-card-stack__stage {
   position: relative;
   width: min(100%, 1120px);
-  height: clamp(440px, 48vw, 570px);
+  height: clamp(460px, 50vw, 590px);
   margin: clamp(26px, 5vw, 64px) auto 0;
-  perspective: 1300px;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.orbit-card-stack__stage.is-dragging {
+  cursor: grabbing;
 }
 
 .orbit-card-stack__card {
   position: absolute;
-  top: 50%;
+  top: 47%;
   left: 50%;
   display: flex;
-  width: clamp(230px, 25vw, 310px);
-  height: clamp(350px, 36vw, 420px);
+  width: clamp(250px, 28vw, 330px);
+  height: clamp(360px, 38vw, 430px);
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
   padding: clamp(20px, 2.5vw, 28px);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 22px;
+  border-radius: 18px;
   color: #f4f1eb;
   background: linear-gradient(155deg, var(--orbit-card-bg), #111113 78%);
   background:
@@ -135,15 +134,20 @@
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
   cursor: pointer;
   text-align: left;
+  transform-style: preserve-3d;
   transform:
-    translate3d(calc(-50% + var(--orbit-x, 0px)), calc(-50% + var(--orbit-y, 0px) - var(--orbit-lifted, 0px)), 0)
-    rotate(var(--orbit-angle, 0deg))
+    translate3d(calc(-50% + var(--orbit-x, 0px)), -50%, var(--orbit-z, 0px))
+    rotateY(var(--orbit-ry, 0deg))
     scale(var(--orbit-scale, 1));
+  filter: blur(var(--orbit-blur, 0px));
+  opacity: var(--orbit-opacity, 1);
   transition:
-    transform 700ms cubic-bezier(0.2, 0.75, 0.22, 1),
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 480ms ease,
+    opacity 480ms ease,
     border-color 350ms ease,
     box-shadow 350ms ease;
-  will-change: transform;
+  will-change: transform, filter, opacity;
 }
 
 .orbit-card-stack__card::after {
@@ -163,9 +167,79 @@
   box-shadow: 0 32px 86px rgba(0, 0, 0, 0.55), 0 0 28px color-mix(in srgb, var(--orbit-accent) 12%, transparent);
 }
 
-.orbit-card-stack__card:hover,
-.orbit-card-stack__card:focus-visible {
-  --orbit-lifted: var(--orbit-lift);
+.orbit-card-stack__card.is-active:hover,
+.orbit-card-stack__card.is-active:focus-visible {
+  --orbit-scale: 1.03;
+}
+
+.orbit-carousel__arrow {
+  position: absolute;
+  top: 47%;
+  transform: translateY(-50%);
+  z-index: 120;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0c0c0d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  transition: transform 200ms ease, background-color 200ms ease;
+}
+
+.orbit-carousel__arrow:hover {
+  transform: translateY(-50%) scale(1.07);
+  background: #f4f1eb;
+}
+
+.orbit-carousel__arrow--prev {
+  left: 16px;
+}
+
+.orbit-carousel__arrow--next {
+  right: 16px;
+}
+
+.orbit-carousel__dots-wrap {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 120;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.orbit-carousel__dots-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  pointer-events: auto;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+}
+
+.orbit-carousel__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(12, 12, 13, 0.25);
+  cursor: pointer;
+  transition: width 220ms ease, background-color 220ms ease;
+}
+
+.orbit-carousel__dot.is-active {
+  width: 20px;
+  background: #0c0c0d;
 }
 
 .orbit-card-stack__card-top {

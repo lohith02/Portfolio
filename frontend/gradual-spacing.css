@@ -1,0 +1,37 @@
+/* GradualSpacing character transition (duration: 0.5s, delayMultiple: 40ms, x: -20px -> 0) */
+.gs-target {
+  /* Keep existing font family, size, color, and layout untouched */
+}
+
+.gs-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.gs-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(0.5s + var(--gs-i, 0) * 40ms);
+  will-change: opacity, transform;
+}
+
+.gs-target:not(.is-gs-visible) .gs-char {
+  transition-delay: 0s;
+}
+
+.gs-target.is-gs-visible .gs-char {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-char {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
