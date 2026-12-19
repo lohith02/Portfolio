@@ -2,17 +2,18 @@ const crypto = require("crypto");
 
 const {
   setCorsHeaders,
+  checkRateLimit,
   parseRequestBody,
   saveToSupabase,
   syncToGoogleSheets,
   getMailTransporter,
-  memoryInquiries,
+  pushMemoryInquiry,
   getAllInquiries,
   verifyAdminSession
 } = require("./_lib.js");
 
 module.exports = async function handler(req, res) {
-  setCorsHeaders(res);
+  setCorsHeaders(res, req);
 
   // Handle CORS preflight request
   if (req.method === "OPTIONS") {
@@ -48,11 +49,18 @@ module.exports = async function handler(req, res) {
 
   // POST: Client submits new inquiry
   if (req.method === "POST") {
+    if (!checkRateLimit(req, "api_inquiries", 10, 60 * 60 * 1000)) {
+      return res.status(429).json({
+        success: false,
+        message: "Too many inquiries sent. Please try again later."
+      });
+    }
     const body = parseRequestBody(req);
 
     const {
       name,
       email,
+      phone,
       service,
       date,
       location,
@@ -66,6 +74,11 @@ module.exports = async function handler(req, res) {
       typeof email === "string" &&
       /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 
+    const safePhone = typeof phone === "string" ? phone.trim() : "";
+    const safeLocation = typeof location === "string" ? location.trim() : "";
+    const safeDate = typeof date === "string" ? date.trim() : "";
+    const safeBudget = typeof budget === "string" ? budget.trim() : "";
+
     if (
       fields.some(
         (field) => typeof field !== "string" || !field.trim()
@@ -73,7 +86,11 @@ module.exports = async function handler(req, res) {
       !validEmail ||
       name.length > 120 ||
       email.length > 254 ||
+      safePhone.length > 30 ||
       service.length > 80 ||
+      safeDate.length > 40 ||
+      safeLocation.length > 160 ||
+      safeBudget.length > 60 ||
       details.length > 5000
     ) {
       return res.status(400).json({
@@ -86,16 +103,17 @@ module.exports = async function handler(req, res) {
       id: crypto.randomUUID(),
       name: name.trim(),
       email: email.trim(),
+      phone: safePhone || "Not specified",
       service: service.trim(),
-      event_date: date || "Not specified",
-      location: location?.trim() || "Not specified",
-      budget: budget?.trim() || "Not specified",
+      event_date: safeDate || "Not specified",
+      location: safeLocation || "Not specified",
+      budget: safeBudget || "Not specified",
       details: details.trim(),
       created_at: new Date().toISOString()
     };
 
-    // Temporary fallback storage
-    memoryInquiries.push(inquiry);
+    // Bounded fallback storage
+    pushMemoryInquiry(inquiry);
 
     // Save to Supabase and Google Sheets
     await Promise.allSettled([
@@ -118,15 +136,16 @@ module.exports = async function handler(req, res) {
           replyTo: email.trim(),
           subject: `New ${service.trim()} inquiry from ${name.trim()}`,
           text: [
-            `Name: ${name.trim()}`,
-            `Email: ${email.trim()}`,
-            `Service: ${service.trim()}`,
-            `Shoot date: ${date || "Not specified"}`,
-            `Location: ${location || "Not specified"}`,
-            `Budget: ${budget || "Not specified"}`,
+            `Name: ${inquiry.name}`,
+            `Email: ${inquiry.email}`,
+            `Phone: ${inquiry.phone}`,
+            `Service: ${inquiry.service}`,
+            `Shoot date: ${inquiry.event_date}`,
+            `Location: ${inquiry.location}`,
+            `Budget: ${inquiry.budget}`,
             "",
             "Project details:",
-            details.trim()
+            inquiry.details
           ].join("\n")
         });
       } catch (error) {
@@ -139,7 +158,7 @@ module.exports = async function handler(req, res) {
 
     return res.status(201).json({
       success: true,
-      inquiry
+      inquiry: { id: inquiry.id, created_at: inquiry.created_at }
     });
   }
 

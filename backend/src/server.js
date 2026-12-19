@@ -13,8 +13,32 @@ const PORT = process.env.PORT || 4173;
 const frontendDir = path.resolve(__dirname, "../../frontend");
 const dataDir = path.resolve(__dirname, "../data");
 const inquiriesFile = path.join(dataDir, "inquiries.json");
+const securityLogFile = path.join(dataDir, "security.log");
 
-if (process.env.NODE_ENV === "production") app.set("trust proxy", 1);
+function logSecurityEvent(eventType, req, details = {}) {
+  const forwarded = req?.headers?.["x-forwarded-for"];
+  const ip = (typeof forwarded === "string" ? forwarded.split(",")[0].trim() : "")
+    || req?.ip
+    || req?.socket?.remoteAddress
+    || "unknown";
+  const entry = {
+    timestamp: new Date().toISOString(),
+    event: eventType,
+    ip,
+    method: req?.method || "",
+    path: req?.originalUrl || req?.url || "",
+    origin: req?.headers?.origin || "",
+    ...details
+  };
+  console.warn("[SECURITY]", JSON.stringify(entry));
+  fs.promises.mkdir(dataDir, { recursive: true })
+    .then(() => fs.promises.appendFile(securityLogFile, `${JSON.stringify(entry)}\n`, "utf8"))
+    .catch(() => {});
+}
+
+if (process.env.TRUST_PROXY === "true" || process.env.VERCEL === "1" || process.env.RENDER === "true") {
+  app.set("trust proxy", 1);
+}
 const allowedOrigins = (process.env.FRONTEND_ORIGIN || "")
   .split(",")
   .map((origin) => origin.trim())
@@ -28,7 +52,8 @@ const mailTransporter = process.env.SMTP_HOST
     auth: {
       user: process.env.SMTP_USER,
       pass: process.env.SMTP_PASSWORD
-    }
+    },
+    ...(process.env.NODE_ENV !== "production" ? { tls: { rejectUnauthorized: false } } : {})
   })
   : null;
 
@@ -40,9 +65,9 @@ const {
   verifyAdminSession
 } = require("../../api/_lib.js");
 
-const adminUsername = process.env.ADMIN_USERNAME || "PreethamShetty";
-const adminPassword = process.env.ADMIN_PASSWORD || "Sinchana$006";
-const sessionSecret = process.env.ADMIN_SESSION_SECRET || "portfolio_secret_secure_key_2026";
+const adminUsername = process.env.ADMIN_USERNAME || "";
+const adminPassword = process.env.ADMIN_PASSWORD || "";
+const sessionSecret = process.env.ADMIN_SESSION_SECRET || "";
 
 async function readLocalInquiries() {
   try {
@@ -106,21 +131,115 @@ function requireAdmin(req, res, next) {
   next();
 }
 
+function isAllowedOrigin(origin) {
+  if (!origin) return true;
+  if (allowedOrigins.includes(origin)) return true;
+  if (process.env.NODE_ENV !== "production") {
+    return /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
+  }
+  return false;
+}
+
+function requireSameOrigin(req, res, next) {
+  const origin = req.headers.origin;
+  const referer = req.headers.referer;
+  if (origin) {
+    if (!isAllowedOrigin(origin)) {
+      logSecurityEvent("csrf_blocked_origin", req);
+      return res.status(403).json({ success: false, message: "Forbidden origin" });
+    }
+    return next();
+  }
+  if (referer) {
+    try {
+      const refOrigin = new URL(referer).origin;
+      if (!isAllowedOrigin(refOrigin)) {
+        logSecurityEvent("csrf_blocked_referer", req);
+        return res.status(403).json({ success: false, message: "Forbidden referer" });
+      }
+    } catch {
+      logSecurityEvent("csrf_invalid_referer", req);
+      return res.status(403).json({ success: false, message: "Invalid referer" });
+    }
+  }
+  return next();
+}
+
+const apiLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 120,
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: (req, res) => {
+    logSecurityEvent("rate_limit_api", req);
+    res.status(429).json({ success: false, message: "Too many requests. Please try again later." });
+  }
+});
+
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 8,
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: (req, res) => {
+    logSecurityEvent("rate_limit_login", req);
+    res.status(429).json({ success: false, message: "Too many login attempts. Please wait 15 minutes." });
+  }
+});
+
+const inquiryLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: (req, res) => {
+    logSecurityEvent("rate_limit_inquiry", req);
+    res.status(429).json({ success: false, message: "Too many inquiries sent. Please try again later." });
+  }
+});
+
 app.disable("x-powered-by");
 app.use(helmet({
-  contentSecurityPolicy: false
+  frameguard: { action: "deny" },
+  referrerPolicy: { policy: "strict-origin-when-cross-origin" },
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'"],
+      styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+      fontSrc: ["'self'", "https://fonts.gstatic.com", "data:"],
+      imgSrc: ["'self'", "data:", "blob:"],
+      mediaSrc: ["'self'", "data:", "blob:"],
+      frameSrc: ["'self'", "https://drive.google.com"],
+      connectSrc: ["'self'", ...(process.env.NODE_ENV !== "production" ? ["http://localhost:*", "http://127.0.0.1:*"] : [])],
+      objectSrc: ["'none'"],
+      frameAncestors: ["'none'"],
+      baseUri: ["'self'"],
+      formAction: ["'self'"]
+    }
+  }
 }));
 app.use(cors({
-  origin: true,
+  origin(origin, callback) {
+    if (isAllowedOrigin(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error("Origin not allowed by CORS"));
+  },
   credentials: true
 }));
+app.use("/api/", apiLimiter);
 app.use(express.json({ limit: "10kb" }));
 app.use(express.static(frontendDir));
 app.use("/vendor/three", express.static(path.resolve(__dirname, "../../node_modules/three/build")));
 
-app.post("/api/admin/login", (req, res) => {
+app.post("/api/admin/login", requireSameOrigin, loginLimiter, (req, res) => {
+  if (!adminUsername || !adminPassword || !sessionSecret) {
+    return res.status(503).json({ success: false, message: "Admin authentication is not configured" });
+  }
   const { username, password } = req.body || {};
   if (!safeEqual(username, adminUsername) || !safeEqual(password, adminPassword)) {
+    logSecurityEvent("admin_login_failed", req, { username: String(username || "").slice(0, 60) });
     return res.status(401).json({ success: false, message: "Invalid admin credentials" });
   }
 
@@ -130,10 +249,10 @@ app.post("/api/admin/login", (req, res) => {
     "Set-Cookie",
     `portfolio_admin=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=28800${isHttps ? "; Secure" : ""}`
   );
-  res.json({ success: true, token });
+  res.json({ success: true });
 });
 
-app.post("/api/admin/logout", (req, res) => {
+app.post("/api/admin/logout", requireSameOrigin, (req, res) => {
   res.setHeader("Set-Cookie", "portfolio_admin=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0");
   res.json({ success: true });
 });
@@ -158,8 +277,8 @@ app.get("/api/admin/inquiries", requireAdmin, async (req, res) => {
   }
 });
 
-app.post("/api/inquiries", async (req, res) => {
-  const { name, email, service, date, location, budget, details } = req.body || {};
+app.post("/api/inquiries", inquiryLimiter, async (req, res) => {
+  const { name, email, phone, service, date, location, budget, details } = req.body || {};
 
   const fields = [name, email, service, details];
   const validEmail = typeof email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
@@ -168,7 +287,9 @@ app.post("/api/inquiries", async (req, res) => {
     !validEmail ||
     name.length > 120 ||
     email.length > 254 ||
+    (phone && String(phone).length > 30) ||
     service.length > 80 ||
+    (location && String(location).length > 160) ||
     details.length > 5000
   ) {
     return res.status(400).json({
@@ -183,6 +304,7 @@ app.post("/api/inquiries", async (req, res) => {
       id: crypto.randomUUID(),
       name: name.trim(),
       email: email.trim(),
+      phone: phone?.trim() || "Not specified",
       service: service.trim(),
       event_date: date || "Not specified",
       location: location?.trim() || "Not specified",
@@ -199,23 +321,48 @@ app.post("/api/inquiries", async (req, res) => {
     ]);
 
     if (mailTransporter && process.env.CONTACT_EMAIL && process.env.SMTP_USER) {
+      const escapeHtml = (str) => String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
       try {
         await mailTransporter.sendMail({
-          from: `Portfolio Inquiries <${process.env.SMTP_USER}>`,
+          from: `CLKZZZ Portfolio Inquiries <${process.env.SMTP_USER}>`,
           to: process.env.CONTACT_EMAIL,
-          replyTo: email.trim(),
-          subject: `New ${service} inquiry from ${name.trim()}`,
+          replyTo: inquiry.email,
+          subject: `New Shoot Inquiry: ${inquiry.service} — ${inquiry.name}`,
           text: [
-            `Name: ${name.trim()}`,
-            `Email: ${email.trim()}`,
-            `Service: ${service}`,
-            `Shoot date: ${date || "Not specified"}`,
-            `Location: ${location || "Not specified"}`,
-            `Budget: ${budget || "Not specified"}`,
+            `Name: ${inquiry.name}`,
+            `Email: ${inquiry.email}`,
+            `Phone: ${inquiry.phone}`,
+            `Service: ${inquiry.service}`,
+            `City / Venue: ${inquiry.location}`,
+            `Shoot Date: ${inquiry.event_date}`,
             "",
-            "Project details:",
-            details.trim()
-          ].join("\n")
+            "Project Brief:",
+            inquiry.details
+          ].join("\n"),
+          html: `
+            <div style="font-family:Inter,Arial,sans-serif;max-width:600px;margin:0 auto;background:#0b0b0d;color:#f7f5f0;border-radius:12px;overflow:hidden;border:1px solid #27272a;">
+              <div style="padding:24px 28px;border-bottom:1px solid #27272a;">
+                <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#d7a665;margin-bottom:6px;">CLKZZZ PORTFOLIO &bull; NEW SHOOT INQUIRY</div>
+                <h2 style="margin:0;font-size:20px;font-weight:600;color:#ffffff;">${escapeHtml(inquiry.service)}</h2>
+              </div>
+              <div style="padding:24px 28px;">
+                <table style="width:100%;border-collapse:collapse;font-size:14px;">
+                  <tr><td style="padding:8px 0;color:#a1a1aa;width:130px;">Full Name</td><td style="padding:8px 0;color:#ffffff;font-weight:500;">${escapeHtml(inquiry.name)}</td></tr>
+                  <tr><td style="padding:8px 0;color:#a1a1aa;">Email</td><td style="padding:8px 0;"><a href="mailto:${escapeHtml(inquiry.email)}" style="color:#d7a665;text-decoration:none;">${escapeHtml(inquiry.email)}</a></td></tr>
+                  <tr><td style="padding:8px 0;color:#a1a1aa;">Phone</td><td style="padding:8px 0;color:#ffffff;">${escapeHtml(inquiry.phone)}</td></tr>
+                  <tr><td style="padding:8px 0;color:#a1a1aa;">City / Venue</td><td style="padding:8px 0;color:#ffffff;">${escapeHtml(inquiry.location)}</td></tr>
+                </table>
+                <div style="margin-top:20px;padding:16px;background:#151518;border-radius:8px;border:1px solid #27272a;">
+                  <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#a1a1aa;margin-bottom:8px;">Project Brief</div>
+                  <div style="font-size:14px;line-height:1.6;color:#f7f5f0;white-space:pre-wrap;">${escapeHtml(inquiry.details)}</div>
+                </div>
+              </div>
+            </div>
+          `
         });
       } catch (emailError) {
         console.error("Email notification error:", emailError.message);

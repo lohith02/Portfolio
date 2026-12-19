@@ -64,7 +64,7 @@
   const main = document.querySelector("main");
   const header = document.querySelector(".gallery-page-header");
   const mobileMenu = document.querySelector(".mobile-menu");
-  const revealDuration = 1350;
+  const revealDuration = 350;
   let revealComplete = false;
   let enterRequested = false;
   let finished = false;
@@ -77,6 +77,7 @@
     if (finished) return;
     finished = true;
     intro.remove();
+    root.dataset.invinciaDone = "true";
     delete root.dataset.invinciaIntro;
     delete root.dataset.invinciaEntering;
     delete root.dataset.introCollection;
@@ -98,7 +99,7 @@
   function beginCurtain() {
     if (finished || root.hasAttribute("data-invincia-entering")) return;
     root.dataset.invinciaEntering = "true";
-    window.setTimeout(finish, 1350);
+    window.setTimeout(finish, 900);
   }
 
   function onWheel(event) {
@@ -140,7 +141,7 @@
 
   topCurtain?.addEventListener("transitionend", (event) => {
     if (event.propertyName === "transform" && root.hasAttribute("data-invincia-entering")) {
-      window.setTimeout(finish, 250);
+      finish();
     }
   }, { once: true });
 })();

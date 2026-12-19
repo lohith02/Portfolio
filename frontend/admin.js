@@ -33,10 +33,6 @@ if (loginForm) {
       }
       if (!response.ok) throw new Error(result.message || 'Unable to sign in');
 
-      if (result.token) {
-        localStorage.setItem('portfolio_admin_token', result.token);
-      }
-
       setStatus('Signed in. Loading inquiries...');
       window.location.href = '/admin.html';
     } catch (error) {
@@ -66,19 +62,11 @@ function renderInquiry(inquiry) {
 }
 
 if (inquiryList) {
-  const token = localStorage.getItem('portfolio_admin_token');
-  const headers = {};
-  if (token) {
-    headers['Authorization'] = `Bearer ${token}`;
-  }
-
   fetch(`${apiRoot}/api/admin/inquiries`, {
-    headers,
     credentials: isLocal && window.location.port !== '4173' ? 'include' : 'same-origin'
   })
     .then(async (response) => {
       if (response.status === 401) {
-        localStorage.removeItem('portfolio_admin_token');
         window.location.href = '/admin-login.html';
         return null;
       }
@@ -102,14 +90,8 @@ if (inquiryList) {
 }
 
 document.querySelector('#admin-logout')?.addEventListener('click', async () => {
-  const token = localStorage.getItem('portfolio_admin_token');
-  localStorage.removeItem('portfolio_admin_token');
-  const headers = {};
-  if (token) headers['Authorization'] = `Bearer ${token}`;
-
   await fetch(`${apiRoot}/api/admin/logout`, {
     method: 'POST',
-    headers,
     credentials: isLocal && window.location.port !== '4173' ? 'include' : 'same-origin'
   });
   window.location.href = '/admin-login.html';

@@ -80,8 +80,9 @@
   border-radius: 28px;
   background: #151518;
   box-shadow: 0 30px 90px rgba(0, 0, 0, 0.48);
-  transform: scale(var(--archive-card-scale, 1));
+  transform: translate3d(0, 0, 0) scale(var(--archive-card-scale, 1));
   transform-origin: center top;
+  backface-visibility: hidden;
   will-change: transform;
 }
 

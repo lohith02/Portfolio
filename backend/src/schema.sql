@@ -12,6 +12,16 @@ CREATE TABLE IF NOT EXISTS inquiries (
 
 CREATE INDEX IF NOT EXISTS inquiries_created_at_idx ON inquiries (created_at DESC);
 
+ALTER TABLE inquiries ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "No public read or modify on inquiries" ON inquiries;
+DROP POLICY IF EXISTS "Only service role can manage inquiries" ON inquiries;
+CREATE POLICY "Only service role can manage inquiries"
+  ON inquiries FOR ALL
+  TO service_role
+  USING (true)
+  WITH CHECK (true);
+
 INSERT INTO storage.buckets (id, name, public)
 VALUES ('portfolio-media', 'portfolio-media', true)
 ON CONFLICT (id) DO NOTHING;

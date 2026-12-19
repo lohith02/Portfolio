@@ -63,11 +63,13 @@ router.post('/change-password', authenticateToken, (req, res) => {
       return res.status(404).json({ error: 'Admin account not found' });
     }
 
-    if (currentPassword) {
-      const match = bcrypt.compareSync(currentPassword, admin.passwordHash);
-      if (!match) {
-        return res.status(400).json({ error: 'Current password is incorrect' });
-      }
+    if (!currentPassword || typeof currentPassword !== 'string') {
+      return res.status(400).json({ error: 'Current password is required' });
+    }
+
+    const match = bcrypt.compareSync(currentPassword, admin.passwordHash);
+    if (!match) {
+      return res.status(400).json({ error: 'Current password is incorrect' });
     }
 
     const newHash = bcrypt.hashSync(newPassword, 10);

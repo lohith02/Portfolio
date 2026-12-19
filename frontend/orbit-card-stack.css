@@ -124,7 +124,7 @@
   justify-content: space-between;
   overflow: hidden;
   padding: clamp(20px, 2.5vw, 28px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: none;
   border-radius: 18px;
   color: #f4f1eb;
   background: linear-gradient(155deg, var(--orbit-card-bg), #111113 78%);
@@ -150,20 +150,7 @@
   will-change: transform, filter, opacity;
 }
 
-.orbit-card-stack__card::after {
-  position: absolute;
-  right: -52px;
-  bottom: -72px;
-  width: 190px;
-  height: 190px;
-  border: 1px solid color-mix(in srgb, var(--orbit-accent) 42%, transparent);
-  border-radius: 50%;
-  content: "";
-  pointer-events: none;
-}
-
 .orbit-card-stack__card.is-active {
-  border-color: var(--orbit-accent);
   box-shadow: 0 32px 86px rgba(0, 0, 0, 0.55), 0 0 28px color-mix(in srgb, var(--orbit-accent) 12%, transparent);
 }
 
@@ -274,6 +261,21 @@
   opacity: 0.82;
   text-shadow: 0 12px 48px rgba(0, 0, 0, 0.36);
   transform: translate(-54%, -60%);
+  user-select: none;
+}
+
+.orbit-card-stack__cover-img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.52;
+  filter: saturate(1.05) contrast(1.04);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0.92) 44%, rgba(0, 0, 0, 0.14) 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0.92) 44%, rgba(0, 0, 0, 0.14) 100%);
+  pointer-events: none;
   user-select: none;
 }
 

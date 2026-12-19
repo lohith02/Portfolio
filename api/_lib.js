@@ -56,7 +56,8 @@ function extractAdminToken(req) {
 }
 
 function verifyAdminSession(req) {
-  const sessionSecret = process.env.ADMIN_SESSION_SECRET || "portfolio_secret_secure_key_2026";
+  const sessionSecret = process.env.ADMIN_SESSION_SECRET;
+  if (!sessionSecret) return false;
   const token = extractAdminToken(req);
   if (!token || typeof token !== "string") return false;
 
@@ -88,9 +89,48 @@ function parseRequestBody(req) {
   }
 }
 
-function setCorsHeaders(res) {
-  res.setHeader("Access-Control-Allow-Credentials", "true");
-  res.setHeader("Access-Control-Allow-Origin", "*");
+function isAllowedOrigin(origin) {
+  if (!origin) return true;
+  const allowedOrigins = (process.env.FRONTEND_ORIGIN || "")
+    .split(",")
+    .map((o) => o.trim())
+    .filter(Boolean);
+  if (allowedOrigins.includes(origin)) return true;
+  if (process.env.NODE_ENV !== "production") {
+    return /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
+  }
+  return false;
+}
+
+function checkSameOrigin(req) {
+  const origin = req?.headers?.origin;
+  const referer = req?.headers?.referer;
+  if (origin) {
+    return isAllowedOrigin(origin);
+  }
+  if (referer) {
+    try {
+      return isAllowedOrigin(new URL(referer).origin);
+    } catch {
+      return false;
+    }
+  }
+  return true;
+}
+
+function setCorsHeaders(res, req) {
+  const allowedOrigins = (process.env.FRONTEND_ORIGIN || "")
+    .split(",")
+    .map((o) => o.trim())
+    .filter(Boolean);
+  const requestOrigin = req?.headers?.origin;
+  if (requestOrigin && isAllowedOrigin(requestOrigin)) {
+    res.setHeader("Access-Control-Allow-Origin", requestOrigin);
+    res.setHeader("Access-Control-Allow-Credentials", "true");
+    res.setHeader("Vary", "Origin");
+  } else if (allowedOrigins[0]) {
+    res.setHeader("Access-Control-Allow-Origin", allowedOrigins[0]);
+  }
   res.setHeader("Access-Control-Allow-Methods", "GET,OPTIONS,PATCH,DELETE,POST,PUT");
   res.setHeader(
     "Access-Control-Allow-Headers",
@@ -98,8 +138,16 @@ function setCorsHeaders(res) {
   );
 }
 
-// In-memory fallback
+// Bounded in-memory fallback
+const MAX_MEMORY_INQUIRIES = 100;
 let memoryInquiries = [];
+
+function pushMemoryInquiry(inquiry) {
+  memoryInquiries.push(inquiry);
+  if (memoryInquiries.length > MAX_MEMORY_INQUIRIES) {
+    memoryInquiries.splice(0, memoryInquiries.length - MAX_MEMORY_INQUIRIES);
+  }
+}
 
 // ================= STORAGE: SUPABASE =================
 function hasSupabase() {
@@ -223,6 +271,51 @@ async function getAllInquiries() {
   return memoryInquiries;
 }
 
+const rateBuckets = new Map();
+const MAX_RATE_BUCKETS = 10000;
+let lastPruneAt = 0;
+
+function pruneRateBuckets(now) {
+  if (now - lastPruneAt < 60 * 1000 && rateBuckets.size < MAX_RATE_BUCKETS) {
+    return;
+  }
+  lastPruneAt = now;
+  for (const [key, entry] of rateBuckets.entries()) {
+    if (now > entry.resetAt) {
+      rateBuckets.delete(key);
+    }
+  }
+  if (rateBuckets.size >= MAX_RATE_BUCKETS) {
+    const excess = rateBuckets.size - MAX_RATE_BUCKETS + 1;
+    let removed = 0;
+    for (const key of rateBuckets.keys()) {
+      rateBuckets.delete(key);
+      removed += 1;
+      if (removed >= excess) break;
+    }
+  }
+}
+
+function checkRateLimit(req, bucket, max, windowMs) {
+  const forwarded = req?.headers?.["x-forwarded-for"];
+  const ip = (typeof forwarded === "string" ? forwarded.split(",")[0].trim() : "")
+    || req?.socket?.remoteAddress
+    || "unknown";
+  const key = `${bucket}:${ip}`;
+  const now = Date.now();
+  pruneRateBuckets(now);
+  const entry = rateBuckets.get(key);
+  if (!entry || now > entry.resetAt) {
+    rateBuckets.set(key, { count: 1, resetAt: now + windowMs });
+    return true;
+  }
+  if (entry.count >= max) {
+    return false;
+  }
+  entry.count += 1;
+  return true;
+}
+
 module.exports = {
   safeEqual,
   getMailTransporter,
@@ -230,8 +323,12 @@ module.exports = {
   generateAdminToken,
   verifyAdminSession,
   parseRequestBody,
+  isAllowedOrigin,
+  checkSameOrigin,
   setCorsHeaders,
+  checkRateLimit,
   memoryInquiries,
+  pushMemoryInquiry,
   hasSupabase,
   saveToSupabase,
   fetchFromSupabase,
