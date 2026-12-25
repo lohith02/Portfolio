@@ -4668,6 +4668,18 @@ html:has(.home-page) {
   color: #EBDDC3;
 }
 
+@media (max-width: 960px) {
+  .editorial-touch-container {
+    grid-template-columns: 1fr;
+    gap: 44px;
+    max-width: 680px;
+  }
+
+  .editorial-input-row {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 640px) {
   .editorial-touch-container {
     grid-template-columns: 1fr;

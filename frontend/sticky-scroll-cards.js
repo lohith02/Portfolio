@@ -64,6 +64,26 @@
     scheduleRender();
   }
 
+  function scrollToTargetHash(behavior = "smooth") {
+    const hash = window.location.hash;
+    if (!hash || hash.length < 2) return;
+    let target = null;
+    try {
+      target = document.querySelector(hash);
+    } catch (_) {
+      return;
+    }
+    if (!target || !cards.includes(target)) return;
+
+    const index = cards.indexOf(target);
+    const cardHeight = target.offsetHeight;
+    const cardMarginBottom = parseFloat(window.getComputedStyle(target).marginBottom) || 0;
+    const topOffset = Math.max(0, (window.innerHeight - cardHeight) * 0.5);
+    const targetTop = Math.max(0, trackTop + index * (cardHeight + cardMarginBottom) - topOffset);
+
+    window.scrollTo({ top: targetTop, behavior });
+  }
+
   measure();
   updateTargets();
   for (let i = 0; i < cards.length; i++) {
@@ -71,6 +91,17 @@
     cards[i].style.setProperty("--archive-card-scale", currentScales[i].toFixed(5));
   }
 
+  if (window.location.hash) {
+    window.setTimeout(() => {
+      measure();
+      scrollToTargetHash("smooth");
+    }, 850);
+  }
+
+  window.addEventListener("hashchange", () => {
+    measure();
+    scrollToTargetHash("smooth");
+  });
   window.addEventListener("scroll", scheduleRender, { passive: true });
   window.addEventListener("resize", onResize, { passive: true });
   window.addEventListener("load", onResize, { once: true });

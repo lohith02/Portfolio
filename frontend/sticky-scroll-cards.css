@@ -216,6 +216,24 @@
   outline-offset: 6px;
 }
 
+@media (min-width: 1440px) {
+  .sticky-scroll-archive__intro,
+  .sticky-scroll-archive__track {
+    width: min(1380px, 88vw);
+  }
+}
+
+@media (max-width: 1024px) {
+  .sticky-scroll-archive__surface {
+    grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
+  }
+
+  .sticky-scroll-archive__card {
+    height: min(72svh, 680px);
+    min-height: 460px;
+  }
+}
+
 @media (max-width: 760px) {
   .sticky-scroll-archive {
     padding-top: 76px;
@@ -237,7 +255,7 @@
 
   .sticky-scroll-archive__card {
     top: var(--card-top-mobile, 72px);
-    height: min(82vh, 680px);
+    height: min(82svh, 680px);
     min-height: 440px;
     margin-bottom: 16vh;
   }
