@@ -186,7 +186,7 @@ module.exports = async function handler(req, res) {
             "",
             `Thank you for reaching out about ${inquiry.service}. I've received your requirements and will get back to you soon.`,
             "",
-            `For a faster chat, you can also reach me directly on WhatsApp: https://wa.me/916360248510`,
+            `For a faster chat, you can also reach me directly on WhatsApp: https://wa.me/916360248510?text=Hi%20Lohith%2C%20I%20would%20like%20to%20enquire%20about%20a%20shoot.`,
             "",
             `Best,`,
             `Lohith M | CLKZZZ`
@@ -198,7 +198,7 @@ module.exports = async function handler(req, res) {
               <p style="margin:0 0 16px;font-size:14px;line-height:1.65;color:#d4d4d8;">
                 I’ve received your inquiry for <strong style="color:#ffffff;">${escapeHtml(inquiry.service)}</strong> and will get back to you shortly with availability and details.
               </p>
-              <a href="https://wa.me/916360248510" style="display:inline-block;padding:10px 18px;border-radius:999px;background:#25D366;color:#0b0b0d;font-size:12px;font-weight:600;letter-spacing:0.06em;text-decoration:none;text-transform:uppercase;">Chat on WhatsApp</a>
+              <a href="https://wa.me/916360248510?text=Hi%20Lohith%2C%20I%20would%20like%20to%20enquire%20about%20a%20shoot." style="display:inline-block;padding:10px 18px;border-radius:999px;background:#25D366;color:#0b0b0d;font-size:12px;font-weight:600;letter-spacing:0.06em;text-decoration:none;text-transform:uppercase;">Chat on WhatsApp</a>
               <p style="margin:22px 0 0;font-size:12px;color:#71717a;">Lohith M &bull; CLKZZZ</p>
             </div>
           `

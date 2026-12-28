@@ -1,7 +1,13 @@
 /* ================= CLIENT INQUIRY ================= */
 
-const OWNER_EMAIL = 'bilimaggalohith2005@gmail.com';
-const WHATSAPP_NUMBER = '916360248510';
+const CONTACT = window.CLKZZZ_CONTACT || Object.freeze({
+  email: 'bilimaggalohith2005@gmail.com',
+  whatsappNumber: '916360248510',
+  whatsappPrefill: 'Hi Lohith, I would like to enquire about a shoot.',
+  whatsappChatUrl: 'https://wa.me/916360248510?text=Hi%20Lohith%2C%20I%20would%20like%20to%20enquire%20about%20a%20shoot.'
+});
+const OWNER_EMAIL = CONTACT.email;
+const WHATSAPP_NUMBER = CONTACT.whatsappNumber;
 
 const inquiryForm = document.querySelector('#inquiry-form');
 const formStatus = document.querySelector('#form-status');
@@ -33,7 +39,7 @@ if (whatsappBtn && inquiryForm) {
     const location = (data.get('location') || '').toString().trim();
     const details = (data.get('details') || '').toString().trim();
 
-    const lines = ['Hi Lohith, I would like to book a shoot.'];
+    const lines = [CONTACT.whatsappPrefill || 'Hi Lohith, I would like to enquire about a shoot.'];
     if (name) lines.push(`Name: ${name}`);
     if (service) lines.push(`Service: ${service}`);
     if (location) lines.push(`City / Venue: ${location}`);
@@ -93,7 +99,7 @@ if (inquiryForm) {
       inquiryForm.reset();
       if (formStatus) {
         if (emailWarning) {
-          formStatus.innerHTML = `Your inquiry was saved, though email delivery had an issue. For a quick reply, <a href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener" style="color:#d7a665;text-decoration:underline;">message on WhatsApp</a>.`;
+          formStatus.innerHTML = `Your inquiry was saved, though email delivery had an issue. For a quick reply, <a href="${CONTACT.whatsappChatUrl}" target="_blank" rel="noopener" style="color:#d7a665;text-decoration:underline;">message on WhatsApp</a>.`;
           formStatus.style.setProperty('color', '#d7a665', 'important');
         } else {
           formStatus.textContent = 'Thank you! Your inquiry has been sent. I will get back to you soon.';
