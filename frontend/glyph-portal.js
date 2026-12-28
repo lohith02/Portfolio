@@ -67,7 +67,10 @@
       rect.setAttribute("height", String(height));
     }
 
-    fontSize = Math.min(width * 0.2, height * 0.32);
+    const isMobile = width <= 767;
+    fontSize = isMobile
+      ? Math.min(width * 0.132, height * 0.22)
+      : Math.min(width * 0.2, height * 0.32);
     glyph.setAttribute("x", String(width / 2));
     glyph.setAttribute("y", String(height / 2 + fontSize * 0.35));
     glyph.setAttribute("font-size", String(fontSize));

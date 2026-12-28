@@ -126,33 +126,44 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 767px) {
   .home-page .site-header .brand-top-logo,
   .work-page .site-header .brand-top-logo,
   .videos-page .site-header .brand-top-logo,
   .contact-page .site-header .brand-top-logo {
-    top: 16px;
-    left: 16px;
+    top: 18px;
+    left: 18px;
   }
 
   .floating-dock {
-    width: calc(100% - 24px);
-    max-width: 410px;
-    justify-content: space-between;
-    top: auto;
-    bottom: 14px;
-    right: auto;
-    left: 50%;
-    transform: translateX(-50%);
-    gap: 2px;
+    display: none !important;
   }
 
-  .floating-dock-link {
-    flex: 1 1 0;
-    min-width: 0;
-    height: 42px;
-    padding: 0 5px;
-    font-size: 9px;
+  .home-page .site-header .menu-toggle,
+  .work-page .site-header .menu-toggle,
+  .videos-page .site-header .menu-toggle,
+  .contact-page .site-header .menu-toggle {
+    position: fixed !important;
+    top: 16px;
+    right: 16px;
+    z-index: 10002;
+    display: flex !important;
+    pointer-events: auto !important;
+  }
+
+  .home-page .site-header .menu-toggle span {
+    background: #123d2e !important;
+  }
+
+  .home-page .site-header .menu-toggle.is-open span,
+  .work-page .site-header .menu-toggle span,
+  .videos-page .site-header .menu-toggle span,
+  .contact-page .site-header .menu-toggle span {
+    background: #ffffff !important;
+  }
+
+  .mobile-menu {
+    z-index: 10001;
   }
 }
 
