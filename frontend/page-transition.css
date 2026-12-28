@@ -3,7 +3,7 @@ body > .floating-dock,
 body > main,
 body > footer,
 body > .footer {
-  animation: page-rise-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.75s both;
+  animation: page-rise-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
 }
 
 @keyframes page-rise-in {
