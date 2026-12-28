@@ -270,7 +270,40 @@ html[data-invincia-entering] .invincia-intro-content {
   width: 100%;
   height: auto;
   aspect-ratio: auto;
-  background: transparent;
+  min-height: 180px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.collection-photos-grid.is-invincia-collection .collection-photo-item.is-load-error .collection-photo-media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 3 / 2;
+  min-height: 220px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+}
+
+.collection-photos-grid.is-invincia-collection .collection-photo-item.is-load-error .collection-photo-media img {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.collection-photos-grid.is-invincia-collection .collection-photo-item.is-load-error .collection-photo-media::after {
+  content: attr(data-fallback-label);
+  padding: 0 18px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.collection-photos-grid.is-invincia-collection .collection-photo-item.is-load-error .collection-photo-meta {
+  opacity: 1;
 }
 
 .collection-photos-grid.is-invincia-collection .collection-photo-media img {

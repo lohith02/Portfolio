@@ -79,7 +79,34 @@ function initGallery() {
         { src: "assets/portraits/media_1794388620883_cf949b64.jpg?v=master", title: "Expressive Rhythm", sub: "Graceful gesture and candid gaze under stage spotlight" },
         { src: "assets/portraits/media_1794388620883_71ab444f.jpg?v=master", title: "Gentle Glance", sub: "Warm eye contact and subtle poise in peach drape" },
         { src: "assets/portraits/media_1794388620884_43e4b08c.jpg?v=master", title: "Laughter in Bloom", sub: "Uninhibited joyous smile capturing pure celebratory spirit" },
-        { src: "assets/portraits/media_1794388620889_8277b879.jpg?v=master", title: "Heritage Elegance", sub: "Ornate traditional lehenga, maang tikka, and poised drape" }
+        { src: "assets/portraits/media_1794388620889_8277b879.jpg?v=master", title: "Heritage Elegance", sub: "Ornate traditional lehenga, maang tikka, and poised drape" },
+
+        // Series 5: Festival Lights & Night Street (2:3 vertical)
+        { src: "assets/portraits/portrait-night-13.jpg", title: "Festival Lights", sub: "Standing street portrait under cascading golden fairy lights" },
+        { src: "assets/portraits/portrait-night-19.jpg", title: "Lights & Melody", sub: "Quiet phone moment beneath warm cascading street lights" },
+        { src: "assets/portraits/portrait-night-20.jpg", title: "Golden Canopy", sub: "Twilight side profile in front of the illuminated pavilion" },
+        { src: "assets/portraits/portrait-night-21.jpg", title: "Evening Tune", sub: "Candid film grain portrait adjusting earphones under fairy lights" },
+        { src: "assets/portraits/portrait-night-9.jpg", title: "Railing Rest", sub: "Warm night portrait leaning over a yellow street barricade" },
+        { src: "assets/portraits/portrait-night-17.jpg", title: "Streetlight Calm", sub: "Direct night portrait resting against yellow barricade" },
+        { src: "assets/portraits/portrait-night-18.jpg", title: "Amidst the Crowd", sub: "Candid close-up surrounded by evening festivalgoers" },
+
+        // Series 6: Late-Night Shutters & Film Grain (2:3 vertical — 4 rows of 3)
+        { src: "assets/portraits/portrait-night-11.jpg", title: "Shutter Glance", sub: "Standing film grain portrait against weathered metal shutters" },
+        { src: "assets/portraits/portrait-night-12.jpg", title: "Low-Light Still", sub: "Moody flash-lit side glance beneath the evening shadows" },
+        { src: "assets/portraits/portrait-night-1.jpg", title: "After Hours", sub: "Moody flash-lit candid portrait with wired earphones" },
+        { src: "assets/portraits/portrait-night-2.jpg", title: "Quiet Pause", sub: "Side glance against metal shutters in low light" },
+        { src: "assets/portraits/portrait-night-3.jpg", title: "Tilted Frame", sub: "Angled late-night film grain portrait" },
+        { src: "assets/portraits/portrait-night-4.jpg", title: "Still Gaze", sub: "Direct candid expression in gritty night grain" },
+        { src: "assets/portraits/portrait-night-6.jpg", title: "Passing Crowd", sub: "Motion and flash-lit stillness on the evening sidewalk" },
+        { src: "assets/portraits/portrait-night-7.jpg", title: "Late Scroll", sub: "Close-up film grain portrait illuminated by warm street flash" },
+        { src: "assets/portraits/portrait-night-8.jpg", title: "Yellow Curb", sub: "Unposed night portrait seated beside shuttered storefronts" },
+        { src: "assets/portraits/portrait-night-14.jpg", title: "Evening Check-In", sub: "Seated street portrait reading phone beneath closed shutters" },
+        { src: "assets/portraits/portrait-night-15.jpg", title: "Quiet Sidewalk", sub: "Candid side glance with earphones along the yellow curb" },
+        { src: "assets/portraits/portrait-night-16.jpg", title: "Night Stillness", sub: "Unposed flash portrait resting on the evening curb" },
+
+        // Series 7: Alternate Ratio Frames (Landscape 3:2 & Tall 9:16)
+        { src: "assets/portraits/portrait-night-10.jpg", title: "Golden Bokeh", sub: "Soft smile framed by glowing festive street lights" },
+        { src: "assets/portraits/portrait-night-5.jpg", title: "Curbside Quiet", sub: "Seated candid portrait beneath closed shutters at night" }
       ]
     },
     automotive: {
@@ -268,7 +295,7 @@ function initGallery() {
         .replace(/'/g, "&#39;");
       const eagerAttr = idx < 4 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
       item.innerHTML = `
-        <div class="collection-photo-media">
+        <div class="collection-photo-media" data-fallback-label="Image unavailable">
           <img src="${escapeHtml(photo.src)}" alt="${escapeHtml(photo.title)}" ${eagerAttr} decoding="async" />
         </div>
         <div class="collection-photo-meta">
@@ -276,6 +303,12 @@ function initGallery() {
           <span>${escapeHtml(photo.sub)}</span>
         </div>
       `;
+      const imgEl = item.querySelector("img");
+      if (imgEl) {
+        imgEl.addEventListener("error", () => {
+          item.classList.add("is-load-error");
+        }, { once: true });
+      }
       grid.appendChild(item);
     });
 

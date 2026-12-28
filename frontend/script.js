@@ -865,6 +865,22 @@ function initVideoFullscreenControls() {
   document.addEventListener("MSFullscreenChange", handleFullscreenChange);
 }
 
+/* ================= IMAGE FALLBACKS (CSP-SAFE) ================= */
+function initImageFallbacks() {
+  document.querySelectorAll("img[data-fallback-src]").forEach((img) => {
+    if (img.dataset.fallbackBound === "true") return;
+    img.dataset.fallbackBound = "true";
+    img.addEventListener("error", () => {
+      const fallbackSrc = img.getAttribute("data-fallback-src");
+      if (fallbackSrc && img.getAttribute("src") !== fallbackSrc) {
+        img.setAttribute("src", fallbackSrc);
+      } else {
+        img.classList.add("is-load-error");
+      }
+    });
+  });
+}
+
 /* ================= BOOTSTRAP ================= */
 document.addEventListener("DOMContentLoaded", () => {
   initTiltCards();
@@ -874,6 +890,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initBackToTop();
   initShutterClickFx();
   initVideoFullscreenControls();
+  initImageFallbacks();
 });
 
 // Run immediately in case script is deferred or loaded after DOMContentLoaded
@@ -884,6 +901,7 @@ initPageWordFadeIn();
 initBackToTop();
 initShutterClickFx();
 initVideoFullscreenControls();
+initImageFallbacks();
 
 
 
