@@ -320,6 +320,7 @@ app.post("/api/inquiries", inquiryLimiter, async (req, res) => {
       syncToGoogleSheets(inquiry)
     ]);
 
+    let emailSent = false;
     if (mailTransporter && process.env.CONTACT_EMAIL && process.env.SMTP_USER) {
       const escapeHtml = (str) => String(str)
         .replace(/&/g, "&amp;")
@@ -340,7 +341,7 @@ app.post("/api/inquiries", inquiryLimiter, async (req, res) => {
             `City / Venue: ${inquiry.location}`,
             `Shoot Date: ${inquiry.event_date}`,
             "",
-            "Project Brief:",
+            "Requirements:",
             inquiry.details
           ].join("\n"),
           html: `
@@ -357,19 +358,49 @@ app.post("/api/inquiries", inquiryLimiter, async (req, res) => {
                   <tr><td style="padding:8px 0;color:#a1a1aa;">City / Venue</td><td style="padding:8px 0;color:#ffffff;">${escapeHtml(inquiry.location)}</td></tr>
                 </table>
                 <div style="margin-top:20px;padding:16px;background:#151518;border-radius:8px;border:1px solid #27272a;">
-                  <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#a1a1aa;margin-bottom:8px;">Project Brief</div>
+                  <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#a1a1aa;margin-bottom:8px;">Requirements</div>
                   <div style="font-size:14px;line-height:1.6;color:#f7f5f0;white-space:pre-wrap;">${escapeHtml(inquiry.details)}</div>
                 </div>
               </div>
             </div>
           `
         });
+        emailSent = true;
+
+        // Send a short confirmation auto-reply to the client (non-fatal)
+        mailTransporter.sendMail({
+          from: `CLKZZZ — Lohith M <${process.env.SMTP_USER}>`,
+          to: inquiry.email,
+          replyTo: process.env.CONTACT_EMAIL,
+          subject: `We received your inquiry — CLKZZZ`,
+          text: [
+            `Hi ${inquiry.name},`,
+            "",
+            `Thank you for reaching out about ${inquiry.service}. I've received your requirements and will get back to you soon.`,
+            "",
+            `For a faster chat, you can also reach me directly on WhatsApp: https://wa.me/916360248510`,
+            "",
+            `Best,`,
+            `Lohith M | CLKZZZ`
+          ].join("\n"),
+          html: `
+            <div style="font-family:Inter,Arial,sans-serif;max-width:560px;margin:0 auto;background:#0b0b0d;color:#f7f5f0;border-radius:12px;overflow:hidden;border:1px solid #27272a;padding:28px;">
+              <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#d7a665;margin-bottom:10px;">CLKZZZ &bull; INQUIRY RECEIVED</div>
+              <h2 style="margin:0 0 12px;font-size:20px;font-weight:600;color:#ffffff;">Thanks for reaching out, ${escapeHtml(inquiry.name)}.</h2>
+              <p style="margin:0 0 16px;font-size:14px;line-height:1.65;color:#d4d4d8;">
+                I’ve received your inquiry for <strong style="color:#ffffff;">${escapeHtml(inquiry.service)}</strong> and will get back to you shortly with availability and details.
+              </p>
+              <a href="https://wa.me/916360248510" style="display:inline-block;padding:10px 18px;border-radius:999px;background:#25D366;color:#0b0b0d;font-size:12px;font-weight:600;letter-spacing:0.06em;text-decoration:none;text-transform:uppercase;">Chat on WhatsApp</a>
+              <p style="margin:22px 0 0;font-size:12px;color:#71717a;">Lohith M &bull; CLKZZZ</p>
+            </div>
+          `
+        }).catch((replyErr) => console.error("Client auto-reply error:", replyErr.message));
       } catch (emailError) {
         console.error("Email notification error:", emailError.message);
       }
     }
 
-    res.status(201).json({ success: true, inquiry: { id: inquiry.id, created_at: inquiry.created_at } });
+    res.status(201).json({ success: true, emailSent, inquiry: { id: inquiry.id, created_at: inquiry.created_at } });
   } catch (error) {
     console.error("Unable to process inquiry:", error.message);
     res.status(500).json({ success: false, message: "Unable to process inquiry right now" });

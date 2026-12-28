@@ -6,6 +6,24 @@ const WHATSAPP_NUMBER = '916360248510';
 const inquiryForm = document.querySelector('#inquiry-form');
 const formStatus = document.querySelector('#form-status');
 const whatsappBtn = document.querySelector('#whatsapp-inquiry-btn');
+const serviceSelect = document.querySelector('#input-service');
+const requirementsInput = document.querySelector('#input-details');
+
+const SERVICE_PLACEHOLDERS = {
+  'Portrait photography': 'Share number of looks/outfits, indoor or outdoor location, preferred date, and reference style...',
+  'Traditional & ethnic shoots': 'Share outfit/theme details, occasion, preferred date, location, and any styling requirements...',
+  'Events & functions': 'Share event type, date & duration, venue, expected guest count, and key moments to cover...',
+  'Pre-wedding & couple shoots': 'Share preferred locations, outfit changes, shoot date, vibe/concept, and any reference ideas...',
+  'Reels & short videos': 'Share video concept, number of reels, shoot duration, music/style vibe, and delivery deadline...',
+  'Photo editing & retouching': 'Share number of photos, type of editing needed (color grading, retouching, etc.), and deadline...'
+};
+
+if (serviceSelect && requirementsInput) {
+  const defaultPlaceholder = requirementsInput.placeholder;
+  serviceSelect.addEventListener('change', () => {
+    requirementsInput.placeholder = SERVICE_PLACEHOLDERS[serviceSelect.value] || defaultPlaceholder;
+  });
+}
 
 if (whatsappBtn && inquiryForm) {
   whatsappBtn.addEventListener('click', (event) => {
@@ -19,7 +37,7 @@ if (whatsappBtn && inquiryForm) {
     if (name) lines.push(`Name: ${name}`);
     if (service) lines.push(`Service: ${service}`);
     if (location) lines.push(`City / Venue: ${location}`);
-    if (details) lines.push(`Project Brief: ${details}`);
+    if (details) lines.push(`Requirements: ${details}`);
 
     whatsappBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
   });
@@ -51,6 +69,7 @@ if (inquiryForm) {
     }
 
     let sent = false;
+    let emailWarning = false;
 
     // Send via the portfolio backend API (rate-limited, validated, sends formatted HTML email via SMTP)
     try {
@@ -60,7 +79,11 @@ if (inquiryForm) {
         body: JSON.stringify({ name, email, phone, service, location, details })
       });
       if (apiRes.ok) {
+        const result = await apiRes.json().catch(() => ({}));
         sent = true;
+        if (result.emailSent === false) {
+          emailWarning = true;
+        }
       }
     } catch (_) {
       // Backend unreachable; fall through to mailto fallback
@@ -69,8 +92,13 @@ if (inquiryForm) {
     if (sent) {
       inquiryForm.reset();
       if (formStatus) {
-        formStatus.textContent = 'Thank you! Your inquiry has been sent. I will get back to you soon.';
-        formStatus.style.setProperty('color', '#ffffff', 'important');
+        if (emailWarning) {
+          formStatus.innerHTML = `Your inquiry was saved, though email delivery had an issue. For a quick reply, <a href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener" style="color:#d7a665;text-decoration:underline;">message on WhatsApp</a>.`;
+          formStatus.style.setProperty('color', '#d7a665', 'important');
+        } else {
+          formStatus.textContent = 'Thank you! Your inquiry has been sent. I will get back to you soon.';
+          formStatus.style.setProperty('color', '#ffffff', 'important');
+        }
         formStatus.style.fontWeight = '500';
       }
     } else if (formStatus) {
