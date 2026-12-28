@@ -11,11 +11,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="main.css?v=clkzzz_uniform_20261127" />
+  <link rel="stylesheet" href="main.css?v=mobile_menu_fix_20261225" />
   <link rel="stylesheet" href="page-transition.css?v=entry_transition_20261120" />
   <link rel="stylesheet" href="GooeyNav.css?v=compact_nav_v2" />
   <link rel="stylesheet" href="lightbox.css" />
-  <link rel="stylesheet" href="invincia-intro.css" />
+  <link rel="stylesheet" href="invincia-intro.css?v=original_ratio_20261225" />
   <script src="view-photos-boot.js"></script>
     <style>
     :root {
@@ -315,6 +315,13 @@
       background: rgba(9, 9, 11, 0.96) !important;
     }
 
+    .gallery-page-header .menu-toggle span {
+      background: #18181B;
+    }
+    .gallery-page-header .menu-toggle.is-open span {
+      background: #FFFFFF;
+    }
+
     @media (max-width: 768px) {
       .collection-photos-grid {
         height: 430px;
@@ -339,6 +346,11 @@
       <span class="logo-wordmark static-header-logo">CLKZZZ</span>
     </a>
     <a href="work.html" class="back-to-work-btn">&larr; RETURN TO WORK</a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
   </header>
 
   <div class="mobile-menu">

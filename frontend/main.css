@@ -221,48 +221,96 @@ button {
 /* ── Mobile Menu ─────────────────────────────────────────────── */
 .menu-toggle {
   display: none;
+  position: relative;
+  z-index: 1250;
   border: 0;
   background: transparent;
   flex-direction: column;
   justify-content: center;
-  gap: 5px;
-  width: 30px;
-  height: 28px;
+  align-items: center;
+  gap: 6px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  cursor: pointer;
 }
 
 .menu-toggle span {
   display: block;
   width: 24px;
-  height: 1.5px;
-  background: var(--text-black);
-  transition: transform 0.4s var(--ease), opacity 0.4s var(--ease);
+  height: 2px;
+  border-radius: 2px;
+  background: #ffffff;
+  transition: transform 0.35s var(--ease), opacity 0.25s ease, background 0.25s ease;
+}
+
+.menu-toggle.is-open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.menu-toggle.is-open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
 }
 
 .mobile-menu {
   position: fixed;
   inset: 0;
-  z-index: 900;
-  background: var(--bg-cream);
+  z-index: 1200;
+  background: rgba(11, 11, 13, 0.97);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   display: none;
   align-items: center;
   justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.32s ease, visibility 0.32s ease;
 }
 
 .mobile-menu.active {
   display: flex;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .mobile-menu nav {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 28px;
+  gap: 26px;
 }
 
 .mobile-menu a {
   font-family: var(--serif);
-  font-size: 44px;
-  color: var(--text-black);
+  font-size: clamp(32px, 10vw, 46px);
+  letter-spacing: 0.08em;
+  color: #f7f5f0;
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.35s ease, transform 0.35s var(--ease), color 0.25s ease;
+}
+
+.mobile-menu.active a {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mobile-menu.active a:nth-child(1) { transition-delay: 0.06s; }
+.mobile-menu.active a:nth-child(2) { transition-delay: 0.12s; }
+.mobile-menu.active a:nth-child(3) { transition-delay: 0.18s; }
+.mobile-menu.active a:nth-child(4) { transition-delay: 0.24s; }
+
+.mobile-menu a:hover,
+.mobile-menu a.nav-active {
+  color: #d7a665;
 }
 
 /* ================================================================

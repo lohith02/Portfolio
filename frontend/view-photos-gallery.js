@@ -9,27 +9,14 @@ function initGallery() {
       title: "INVINCIA 2026",
       sub: "High-energy stage presence, neon atmosphere, roaring crowds, and celebrity guest moments.",
       photos: [
-        { src: "assets/invincia/invincia-1.jpg", title: "Heartfelt Connection", sub: "Sreeleela sharing a warm heart gesture with the crowd" },
-        { src: "assets/invincia/invincia-2.jpg", title: "Candid Grace", sub: "Spontaneous smile and stage elegance under spotlight" },
-        { src: "assets/invincia/invincia-3.jpg", title: "Radiant Presence", sub: "Celebrity guest presence energizing the arena" },
-        { src: "assets/invincia/invincia-4.jpg", title: "Neon Frequency", sub: "Dynamic motion blur zoom through magenta festival lights" },
-        { src: "assets/invincia/invincia-5.jpg", title: "Motion Elegance", sub: "Dynamic shutter drag capturing stage presence and laughter" },
-        { src: "assets/invincia/invincia-6.jpg", title: "Velvet Blur", sub: "Artistic motion blur under vibrant purple stage lighting" },
-        { src: "assets/invincia/invincia-7.jpg", title: "Arena Echoes", sub: "Sreeleela interacting with the audience in the night air" },
+        // Landscape
         { src: "assets/invincia/invincia-8.jpg", title: "Luminescent Smile", sub: "Razor-sharp stage portrait against Presidency University backdrop" },
-        { src: "assets/invincia/invincia-9.jpg", title: "Midnight Frequency", sub: "DJ silhouetted against a sharp vertical crimson laser column" },
-        { src: "assets/invincia/invincia-10.jpg", title: "Light Speed Beat", sub: "Kinetic motion drag slicing through the sound booth darkness" },
         { src: "assets/invincia/invincia-11.jpg", title: "Pillars of Sound", sub: "Grand DJ deck setup flanked by glowing amber light towers" },
         { src: "assets/invincia/invincia-12.jpg", title: "Deck Monitor", sub: "Cueing up the next track under warm analog stage glow" },
-        { src: "assets/invincia/invincia-13.jpg", title: "Rhythm & Headphone", sub: "Moody spotlight framing the DJ in deep concentration" },
         { src: "assets/invincia/invincia-14.jpg", title: "Silhouette in White", sub: "Monochrome stage silhouette against blazing high-contrast backlight" },
-        { src: "assets/invincia/invincia-15.jpg", title: "Blue Reverberation", sub: "Live vocal performance trailing through atmospheric blue haze" },
-        { src: "assets/invincia/invincia-16.jpg", title: "Scarlet Velocity", sub: "Long exposure light streaks cutting across the stage darkness" },
         { src: "assets/invincia/invincia-17.jpg", title: "Euphoric Echo", sub: "Ethereal double-motion capture of vocal ecstasy on the mainstage" },
         { src: "assets/invincia/invincia-18.jpg", title: "Monochrome Reverie", sub: "Grayscale ethereal double-exposure silhouette with microphone" },
         { src: "assets/invincia/invincia-19.jpg", title: "Blue Surge", sub: "Dynamic horizontal shutter drag of vocalist in electric blue light against stage truss" },
-        { src: "assets/invincia/invincia-20.jpg", title: "Truss & Trails", sub: "Vertical motion blur trails: singer lost in performance by the light tower" },
-        { src: "assets/invincia/invincia-21.jpg", title: "Raw Cadence", sub: "Intense high-definition close-up: raw vocal passion, microphone, and stage mist particles" },
         { src: "assets/invincia/invincia-22.jpg", title: "Crimson Haze", sub: "Atmospheric red haze enveloping the vocalist's stage silhouette" },
         { src: "assets/invincia/invincia-23.jpg", title: "Geometric Pulse", sub: "Illuminated neon frames and LED pillars flanking the mainstage performance" },
         { src: "assets/invincia/invincia-24.jpg", title: "Monolith Projections", sub: "Dramatic stadium light beams radiating over towering visual screens" },
@@ -37,7 +24,23 @@ function initGallery() {
         { src: "assets/invincia/invincia-26.jpg", title: "Monochrome Ascension", sub: "Silhouette of vocalist reaching toward the overhead beam amidst cloud visuals" },
         { src: "assets/invincia/invincia-27.jpg", title: "Cryo Surge", sub: "Towering smoke columns erupting from the stage floor in warm concert illumination" },
         { src: "assets/invincia/invincia-28.jpg", title: "Emerald Atmosphere", sub: "Atmospheric teal lighting casting deep shadows through rising stage fog" },
-        { src: "assets/invincia/invincia-29.jpg", title: "Smoke & Spotlight", sub: "Ultra-sharp master portrait: live vocal power amidst plumes of smoke and radiant beams" }
+        { src: "assets/invincia/invincia-29.jpg", title: "Smoke & Spotlight", sub: "Ultra-sharp master portrait: live vocal power amidst plumes of smoke and radiant beams" },
+
+        // Portrait
+        { src: "assets/invincia/invincia-1.jpg", title: "Heartfelt Connection", sub: "Sreeleela sharing a warm heart gesture with the crowd" },
+        { src: "assets/invincia/invincia-2.jpg", title: "Candid Grace", sub: "Spontaneous smile and stage elegance under spotlight" },
+        { src: "assets/invincia/invincia-3.jpg", title: "Radiant Presence", sub: "Celebrity guest presence energizing the arena" },
+        { src: "assets/invincia/invincia-4.jpg", title: "Neon Frequency", sub: "Dynamic motion blur zoom through magenta festival lights" },
+        { src: "assets/invincia/invincia-5.jpg", title: "Motion Elegance", sub: "Dynamic shutter drag capturing stage presence and laughter" },
+        { src: "assets/invincia/invincia-6.jpg", title: "Velvet Blur", sub: "Artistic motion blur under vibrant purple stage lighting" },
+        { src: "assets/invincia/invincia-7.jpg", title: "Arena Echoes", sub: "Sreeleela interacting with the audience in the night air" },
+        { src: "assets/invincia/invincia-9.jpg", title: "Midnight Frequency", sub: "DJ silhouetted against a sharp vertical crimson laser column" },
+        { src: "assets/invincia/invincia-10.jpg", title: "Light Speed Beat", sub: "Kinetic motion drag slicing through the sound booth darkness" },
+        { src: "assets/invincia/invincia-13.jpg", title: "Rhythm & Headphone", sub: "Moody spotlight framing the DJ in deep concentration" },
+        { src: "assets/invincia/invincia-15.jpg", title: "Blue Reverberation", sub: "Live vocal performance trailing through atmospheric blue haze" },
+        { src: "assets/invincia/invincia-16.jpg", title: "Scarlet Velocity", sub: "Long exposure light streaks cutting across the stage darkness" },
+        { src: "assets/invincia/invincia-20.jpg", title: "Truss & Trails", sub: "Vertical motion blur trails: singer lost in performance by the light tower" },
+        { src: "assets/invincia/invincia-21.jpg", title: "Raw Cadence", sub: "Intense high-definition close-up: raw vocal passion, microphone, and stage mist particles" }
       ]
     },
     portraits: {
@@ -45,7 +48,27 @@ function initGallery() {
       title: "Portraits in Stillness",
       sub: "Natural light, expressive gaze, candid human connection, and unguarded composure.",
       photos: [
-        { src: "assets/portraits/media_1794279770790_7010941b.jpg?v=master", title: "Intimate Gaze", sub: "Natural light portrait with traditional jewelry" },
+        // Series 1: Garden Walkway (Full-length & candid poses)
+        { src: "assets/portraits/portrait-garden-7.jpg", title: "Relaxed Stride", sub: "Full-length natural light portrait in the garden" },
+        { src: "assets/portraits/portrait-garden-12.jpg", title: "Joyful Walk", sub: "Full-length laughing portrait under tree canopy" },
+        { src: "assets/portraits/portrait-garden-11.jpg", title: "Soft Breeze", sub: "Natural smile and candid gesture along the path" },
+        { src: "assets/portraits/portrait-garden-5.jpg", title: "Playful Pout", sub: "Candid outdoor gesture beneath the canopy" },
+        { src: "assets/portraits/portrait-garden-6.jpg", title: "Sunlit Smile", sub: "Warm candid portrait on the shaded walkway" },
+
+        // Series 2: Canopy Close-Ups & Tote Portraits
+        { src: "assets/portraits/portrait-garden-1.jpg", title: "Garden Poise", sub: "Natural light portrait under tree canopy" },
+        { src: "assets/portraits/portrait-garden-13.jpg", title: "Sideways Glance", sub: "Natural light portrait holding shoulder bag beneath the trees" },
+        { src: "assets/portraits/portrait-garden-15.jpg", title: "Peaceful Moment", sub: "Soft closed-eyes portrait under shaded canopy" },
+        { src: "assets/portraits/portrait-garden-9.jpg", title: "Framed in Leaves", sub: "Soft candid glance seen through green foliage" },
+
+        // Series 3: Courtyard Stairs & Architecture
+        { src: "assets/portraits/portrait-garden-14.jpg", title: "Quiet Steps", sub: "Full-length architectural portrait looking down on the stairs" },
+        { src: "assets/portraits/portrait-garden-16.jpg", title: "Stairway Poise", sub: "Full-length composed gaze on the sunlit steps" },
+        { src: "assets/portraits/portrait-garden-17.jpg", title: "Column Pause", sub: "Full-length portrait framed by architectural columns" },
+        { src: "assets/portraits/portrait-garden-18.jpg", title: "Mid-Stride", sub: "Candid walking portrait across the courtyard steps" },
+        { src: "assets/portraits/portrait-garden-20.jpg", title: "Downward Step", sub: "Candid full-length stride along the stone stairs" },
+
+        // Series 4: Traditional & Stage Portraits
         { src: "assets/portraits/media_1794279770784_37dfbba0.jpg?v=master", title: "Stage Composure", sub: "Full-length candid elegance in handwoven attire" },
         { src: "assets/portraits/media_1794279770791_413df043.jpg?v=master", title: "Quiet Strength", sub: "Warm candid smile in patterned blue kurta" },
         { src: "assets/portraits/media_1794279770792_ce5bb7a3.jpg?v=master", title: "Stillness & Grace", sub: "Expressive gaze and classical bandhani drape" },
@@ -64,10 +87,40 @@ function initGallery() {
       title: "Automotive Dynamics",
       sub: "Aerodynamic silhouettes, engineered metal curves, race tracks, and moving metal reflections.",
       photos: [
+        // Landscape 3:2 (5 balanced rows of 3)
         { src: "assets/automotive/automotive-1.jpg?v=master", title: "Lucifer Stance", sub: "Widebody split-tone Honda with raised dihedral butterfly doors" },
         { src: "assets/automotive/automotive-2.jpg?v=master", title: "Tarmac Standoff", sub: "Tuned VW Polo GTI alongside widebody Honda in open-air car meet" },
         { src: "assets/automotive/automotive-3.jpg?v=master", title: "Cockpit Cockade", sub: "Custom quick-release steering wheel over slammed hood contour" },
-        { src: "assets/automotive/automotive-4.jpg?v=master", title: "Autobot Chrome", sub: "Metallic Autobot crest on deep metallic cobalt blue paintwork" }
+        { src: "assets/automotive/automotive-4.jpg?v=master", title: "Autobot Chrome", sub: "Metallic Autobot crest on deep metallic cobalt blue paintwork" },
+        { src: "assets/automotive/automotive-6.jpg", title: "Trackside Crowd", sub: "Enthusiasts lined along the barricade taking in the show" },
+        { src: "assets/automotive/automotive-8.jpg", title: "Night Fury", sub: "Slammed silver Suzuki front end with custom projector headlights" },
+        { src: "assets/automotive/automotive-9.jpg", title: "Midnight Club", sub: "Windshield decal and reflection detail at dusk" },
+        { src: "assets/automotive/automotive-10.jpg", title: "Gear 5 Livery", sub: "Custom anime wrap across deep magenta sedan body" },
+        { src: "assets/automotive/automotive-17.jpg", title: "Z-Custom Glass", sub: "Minimal rear-window decal reflecting clouds at golden hour" },
+        { src: "assets/automotive/automotive-23.jpg", title: "Rider & Crowd", sub: "Moto-vlogger and cosplayer rolling past cheering spectators" },
+        { src: "assets/automotive/automotive-26.jpg", title: "Takashi 07", sub: "Blue-and-black graphic wrap Civic with deep-dish five-spoke wheels" },
+        { src: "assets/automotive/automotive-29.jpg", title: "Mugen K-Series", sub: "Honda red valve cover, Skunk2 Ultra intake, and Z-Customs plaque" },
+        { src: "assets/automotive/automotive-11.jpg", title: "Lucifer Ignited", sub: "Widebody blue build throwing dual exhaust flames" },
+        { src: "assets/automotive/automotive-12.jpg", title: "Lucifer Rear", sub: "Slammed camber, butterfly doors, and custom trunk setup" },
+        { src: "assets/automotive/automotive-25.jpg", title: "FlashTorque Flame", sub: "White wing Civic shooting flames past packed spectator barricade" },
+
+        // Portrait 4:5 → 2:3 (vertical frames)
+        { src: "assets/automotive/automotive-18.jpg", title: "Rays Tuck", sub: "Deep-dish mesh wheel with purple lugs tucked under pink-to-white fade" },
+        { src: "assets/automotive/automotive-13.jpg", title: "Dream Big Close-Up", sub: "Tight frame of custom quarter-window typography" },
+        { src: "assets/automotive/automotive-7.jpg", title: "Mandala & Metallic", sub: "Custom trunk-popped builds with mandala livery and purple pearl paint" },
+        { src: "assets/automotive/automotive-14.jpg", title: "Wrench Shifter", sub: "Custom drop-forged adjustable wrench shift lever" },
+        { src: "assets/automotive/automotive-15.jpg", title: "Prestige Dish", sub: "Deep-dish mesh wheel tucked under gloss black fender" },
+        { src: "assets/automotive/automotive-16.jpg", title: "Lavender Quarter", sub: "Quarter-window decal framed against lilac pearl paintwork" },
+        { src: "assets/automotive/automotive-19.jpg", title: "For Paul", sub: "Tribute decal on rear quarter glass with subtle chrome trim" },
+        { src: "assets/automotive/automotive-20.jpg", title: "Slammed Fade", sub: "Rear quarter profile showing bagged fitment and pearl gradient paint" },
+        { src: "assets/automotive/automotive-21.jpg", title: "Civic Backfire", sub: "Close-up of white wing sedan erupting in bright orange exhaust flame" },
+        { src: "assets/automotive/automotive-22.jpg", title: "Flame Roll", sub: "Wide rear profile of white Civic throwing massive gravel-lit flames" },
+        { src: "assets/automotive/automotive-24.jpg", title: "Mandala Stance", sub: "Hand-drawn bronze mandala wrap paired with white five-spoke wheels" },
+        { src: "assets/automotive/automotive-27.jpg", title: "Lucifer Wing", sub: "Rear profile with GT wing, Batman badge, and dual exhaust tips" },
+        { src: "assets/automotive/automotive-28.jpg", title: "Auto Show Frame", sub: "Original full-resolution Auto Show capture (DSC00517)" },
+
+        // Panoramic Banner
+        { src: "assets/automotive/automotive-5.jpg", title: "Z-Customs Bay", sub: "Exposed purple engine bay and custom strut bar detail" }
       ]
     },
     "kal-utsav": {
@@ -75,33 +128,36 @@ function initGallery() {
       title: "KAL-Utsav",
       sub: "Vibrant cultural tapestries, traditional folk dances, spirited Garba rhythms, and kaleidoscopic festivities.",
       photos: [
+        // Landscape
         { src: "assets/kal-utsav/kal-utsav-1.jpg", title: "Colors of Heritage", sub: "Grand stage celebration and folk unity" },
         { src: "assets/kal-utsav/kal-utsav-2.jpg", title: "Kasavu Grace", sub: "Traditional Kerala stage ensemble" },
-        { src: "assets/kal-utsav/kal-utsav-3.jpg", title: "Rhythms of the North", sub: "Uttarakhand & Punjab folk performance" },
-        { src: "assets/kal-utsav/kal-utsav-4.jpg", title: "Dandiya Raas", sub: "Dynamic twirls and rhythmic sticks" },
         { src: "assets/kal-utsav/kal-utsav-5.jpg", title: "Festival Glow", sub: "Candid smiles in vibrant attire" },
         { src: "assets/kal-utsav/kal-utsav-6.jpg", title: "Dandiya Raas Beats", sub: "Rajasthan & Gujarat festive choreography" },
         { src: "assets/kal-utsav/kal-utsav-7.jpg", title: "Rhythm in Trance", sub: "Expressive Dandiya performance in sync" },
         { src: "assets/kal-utsav/kal-utsav-8.jpg", title: "Kathakali Expression", sub: "Classical Kerala mudra & facial paccha art" },
-        { src: "assets/kal-utsav/kal-utsav-9.jpg", title: "Radha Krishna Persona", sub: "Mythological portrayal with flute & mukut" },
         { src: "assets/kal-utsav/kal-utsav-10.jpg", title: "Festival Patrons", sub: "Honored guests and celebration gathering" },
-        { src: "assets/kal-utsav/kal-utsav-11.jpg", title: "Crowd Euphoria", sub: "High-spirited festive energy and peace signs" },
         { src: "assets/kal-utsav/kal-utsav-12.jpg", title: "Moments in the Crowd", sub: "Vibrant ethnic elegance in the festival throng" },
         { src: "assets/kal-utsav/kal-utsav-13.jpg", title: "Barricade Joy", sub: "Thumbs up and festival glow by the stage" },
-        { src: "assets/kal-utsav/kal-utsav-14.jpg", title: "Cultural Duet", sub: "Traditional weaves, gajra, and shared smiles" },
-        { src: "assets/kal-utsav/kal-utsav-15.jpg", title: "Evening Festival Lights", sub: "Warm bokeh and cheerful crowd smiles" },
         { src: "assets/kal-utsav/kal-utsav-16.jpg", title: "The Arena Audience", sub: "Captivated onlookers under festoon lights" },
-        { src: "assets/kal-utsav/kal-utsav-17.jpg", title: "Confetti Coronation", sub: "Epic stage presence in a storm of colors" },
-        { src: "assets/kal-utsav/kal-utsav-18.jpg", title: "Yakshagana Intensity", sub: "Dramatic theatrical expression and ornate crown" },
         { src: "assets/kal-utsav/kal-utsav-19.jpg", title: "Namaskara Cadence", sub: "Synchronized folk devotion and traditional ensemble" },
+        { src: "assets/kal-utsav/kal-utsav-15.jpg", title: "Evening Festival Lights", sub: "Warm bokeh and cheerful crowd smiles" },
+        { src: "assets/kal-utsav/kal-utsav-17.jpg", title: "Confetti Coronation", sub: "Epic stage presence in a storm of colors" },
+        { src: "assets/kal-utsav/kal-utsav-26.jpg", title: "Framed in Bokeh", sub: "Capturing the live performance through rings of festival light" },
+
+        // Portrait
+        { src: "assets/kal-utsav/kal-utsav-11.jpg", title: "Crowd Euphoria", sub: "High-spirited festive energy and peace signs" },
+        { src: "assets/kal-utsav/kal-utsav-25.jpg", title: "Pink Horizon", sub: "Audience framing the festival stage under glowing magenta lights" },
+        { src: "assets/kal-utsav/kal-utsav-27.jpg", title: "Stage Herald", sub: "Yakshagana entrance against the KAL-UTSAV backdrop" },
+        { src: "assets/kal-utsav/kal-utsav-3.jpg", title: "Rhythms of the North", sub: "Uttarakhand & Punjab folk performance" },
+        { src: "assets/kal-utsav/kal-utsav-4.jpg", title: "Dandiya Raas", sub: "Dynamic twirls and rhythmic sticks" },
+        { src: "assets/kal-utsav/kal-utsav-9.jpg", title: "Radha Krishna Persona", sub: "Mythological portrayal with flute & mukut" },
+        { src: "assets/kal-utsav/kal-utsav-14.jpg", title: "Cultural Duet", sub: "Traditional weaves, gajra, and shared smiles" },
+        { src: "assets/kal-utsav/kal-utsav-18.jpg", title: "Yakshagana Intensity", sub: "Dramatic theatrical expression and ornate crown" },
         { src: "assets/kal-utsav/kal-utsav-20.jpg", title: "Rhythm & Spin", sub: "Expressive classical mudra in crimson silk" },
         { src: "assets/kal-utsav/kal-utsav-21.jpg", title: "Petals & Pixels", sub: "Capturing the flower shower on camera" },
         { src: "assets/kal-utsav/kal-utsav-22.jpg", title: "Pili Vesha Ferocity", sub: "Traditional coastal Karnataka tiger dance performer" },
         { src: "assets/kal-utsav/kal-utsav-23.jpg", title: "Radiant Joy", sub: "Celebratory classical dance on the main stage" },
         { src: "assets/kal-utsav/kal-utsav-24.jpg", title: "Sacred Flower Offering", sub: "Grand ritual folk dance with floral shrine" },
-        { src: "assets/kal-utsav/kal-utsav-25.jpg", title: "Pink Horizon", sub: "Audience framing the festival stage under glowing magenta lights" },
-        { src: "assets/kal-utsav/kal-utsav-26.jpg", title: "Framed in Bokeh", sub: "Capturing the live performance through rings of festival light" },
-        { src: "assets/kal-utsav/kal-utsav-27.jpg", title: "Stage Herald", sub: "Yakshagana entrance against the KAL-UTSAV backdrop" },
         { src: "assets/kal-utsav/kal-utsav-28.jpg", title: "Mandala Fire Dance", sub: "Fierce expression and ornate regalia in a flurry of confetti" },
         { src: "assets/kal-utsav/kal-utsav-29.jpg", title: "Durga Mahishasuramardini", sub: "Dramatic West Bengal & Odisha folk performance portraying triumph over evil" }
       ]

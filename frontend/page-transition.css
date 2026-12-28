@@ -1,6 +1,5 @@
 body > .admin-header,
 body > .floating-dock,
-body > .mobile-menu,
 body > main,
 body > footer,
 body > .footer {
@@ -23,7 +22,6 @@ body > .footer {
 @media (prefers-reduced-motion: reduce) {
   body > .admin-header,
   body > .floating-dock,
-  body > .mobile-menu,
   body > main,
   body > footer,
   body > .footer {

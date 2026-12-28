@@ -224,9 +224,9 @@ html[data-invincia-entering] .invincia-intro-content {
 .collection-photos-grid.is-invincia-collection {
   display: grid;
   height: auto;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-rows: 290px;
-  grid-auto-flow: dense;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  align-items: start;
   gap: 16px;
   overflow: visible;
   border-radius: 0;
@@ -239,12 +239,15 @@ html[data-invincia-entering] .invincia-intro-content {
   display: none;
 }
 
-.collection-photos-grid.is-invincia-collection .collection-photo-item {
+.collection-photos-grid.is-invincia-collection .collection-photo-item,
+.collection-photos-grid.is-invincia-collection .collection-photo-item.is-wide-span {
   position: relative;
+  display: block;
   left: auto;
   bottom: auto;
+  grid-column: span 1;
   width: 100%;
-  height: 100%;
+  height: auto;
   aspect-ratio: auto;
   overflow: hidden;
   border: 0;
@@ -252,14 +255,10 @@ html[data-invincia-entering] .invincia-intro-content {
   background: transparent;
   box-shadow: none;
   filter: none;
-  transform: translateZ(0);
+  transform: none;
   transition: none;
   contain: layout paint;
   cursor: pointer;
-}
-
-.collection-photos-grid.is-invincia-collection .collection-photo-item.is-wide-span {
-  grid-column: span 2;
 }
 
 .collection-photos-grid.is-invincia-collection .collection-photo-item:hover {
@@ -269,29 +268,36 @@ html[data-invincia-entering] .invincia-intro-content {
 
 .collection-photos-grid.is-invincia-collection .collection-photo-media {
   width: 100%;
-  height: 100%;
+  height: auto;
   aspect-ratio: auto;
-  background: #e0d0c8;
+  background: transparent;
 }
 
 .collection-photos-grid.is-invincia-collection .collection-photo-media img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
   filter: none;
   image-rendering: auto;
-  transform: translateZ(0);
-  will-change: transform;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.collection-photos-grid.is-invincia-collection.is-portraits-collection .collection-photo-media img {
-  object-position: center 22%;
+@media (max-width: 900px) {
+  .collection-photos-grid.is-invincia-collection {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .collection-photos-grid.is-invincia-collection {
+    grid-template-columns: 1fr;
+  }
 }
 
 .collection-photos-grid.is-invincia-collection .collection-photo-item:hover .collection-photo-media img {
-  transform: translateZ(0) scale(1.035);
+  transform: scale(1.035);
   filter: none;
 }
 

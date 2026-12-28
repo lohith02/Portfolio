@@ -2,14 +2,28 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const mobileMenu = document.querySelector(".mobile-menu");
 
+function setMobileMenuOpen(open) {
+  if (!menuToggle || !mobileMenu) return;
+  mobileMenu.classList.toggle("active", open);
+  menuToggle.classList.toggle("is-open", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  document.body.style.overflow = open ? "hidden" : "";
+}
+
 menuToggle?.addEventListener("click", () => {
-  mobileMenu?.classList.toggle("active");
+  const isOpen = mobileMenu?.classList.contains("active");
+  setMobileMenuOpen(!isOpen);
 });
 
 document.querySelectorAll(".mobile-menu a").forEach((link) => {
-  link.addEventListener("click", () => {
-    mobileMenu?.classList.remove("active");
-  });
+  link.addEventListener("click", () => setMobileMenuOpen(false));
+});
+
+window.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && mobileMenu?.classList.contains("active")) {
+    setMobileMenuOpen(false);
+  }
 });
 
 /* ================= ABOUT LANYARD POINTER MOTION ================= */
