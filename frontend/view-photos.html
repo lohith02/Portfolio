@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="main.css?v=mobile_menu_fix_20261225" />
   <link rel="stylesheet" href="page-transition.css?v=entry_transition_20261120" />
   <link rel="stylesheet" href="GooeyNav.css?v=compact_nav_v2" />
-  <link rel="stylesheet" href="lightbox.css" />
+  <link rel="stylesheet" href="lightbox.css?v=responsive_20261228" />
   <link rel="stylesheet" href="invincia-intro.css?v=original_ratio_20261225" />
   <script src="view-photos-boot.js"></script>
     <style>
@@ -328,6 +328,30 @@
     }
     .gallery-page-header .menu-toggle.is-open span {
       background: #FFFFFF;
+    }
+
+    @media (max-width: 480px) {
+      .gallery-page-header {
+        height: 64px;
+        padding: 0 4vw;
+        gap: 10px;
+      }
+      .gallery-logo-brand {
+        font-size: 22px;
+      }
+      .back-to-work-btn {
+        padding: 8px 12px;
+        font-size: 9px;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+      }
+      .collection-hero-intro {
+        padding-top: 96px;
+        padding-bottom: 18px;
+      }
+      .collection-photos-container {
+        margin: 24px auto 72px;
+      }
     }
 
     @media (max-width: 768px) {

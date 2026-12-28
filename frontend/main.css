@@ -2899,14 +2899,41 @@ video:-ms-fullscreen,
 @media (max-width: 768px) {
   .video-grid {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 28px;
+    padding: 0 4vw 72px;
   }
 
   .video-meta {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
-    padding: 20px;
+    padding: 18px 20px;
+  }
+
+  .video-meta h2 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .video-placeholder {
+    top: 10px;
+    right: 10px;
+    font-size: 9px;
+    padding: 4px 10px;
+  }
+
+  .cyber-footer {
+    padding: 56px 18px 44px;
+  }
+
+  .cyber-footer-inner {
+    gap: 24px;
+  }
+
+  .cyber-pill-btn {
+    padding: 10px 18px;
+    font-size: 12px;
   }
 }
 

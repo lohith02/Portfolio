@@ -245,8 +245,9 @@
   }
 
   .about-poster-title {
-    top: 13%;
-    font-size: clamp(4.5rem, 20vw, 8.5rem);
+    top: 11%;
+    max-width: 96vw;
+    font-size: clamp(3rem, 16.5vw, 8.5rem);
   }
 
   .about-poster-portrait {
