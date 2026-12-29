@@ -1,16 +1,29 @@
+html {
+  scroll-padding-top: 96px;
+}
+
+#about,
+#about-details,
+#contact,
+#work,
+.videos-intro,
+[id^="folder-"] {
+  scroll-margin-top: 96px;
+}
+
 .floating-dock {
   position: fixed;
-  top: 16px;
-  right: 4vw;
+  top: 12px;
+  right: clamp(16px, 3vw, 40px);
   z-index: 10000;
   display: flex;
   align-items: center;
-  gap: 5px;
-  padding: 7px;
+  gap: 4px;
+  padding: 5px;
   border: 1px solid rgba(24, 24, 27, 0.12);
   border-radius: 999px;
-  background: rgba(250, 248, 245, 0.88);
-  box-shadow: 0 16px 44px rgba(24, 24, 27, 0.16);
+  background: rgba(250, 248, 245, 0.92);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.16);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
@@ -20,8 +33,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 66px;
-  height: 46px;
+  min-width: 62px;
+  height: 40px;
   padding: 0 13px;
   border: 1px solid transparent;
   border-radius: 999px;
@@ -77,12 +90,54 @@
 .videos-page .site-header .brand-top-logo,
 .contact-page .site-header .brand-top-logo {
   position: fixed;
-  top: 22px;
-  left: clamp(18px, 2.5vw, 36px);
+  top: 12px;
+  left: clamp(16px, 2.5vw, 32px);
   z-index: 10001;
   display: inline-flex !important;
   align-items: center;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(24, 24, 27, 0.12);
+  background: rgba(250, 248, 245, 0.88);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   pointer-events: auto;
+  transition: background 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.home-page .site-header .brand-top-logo.is-on-dark,
+.work-page .site-header .brand-top-logo.is-on-dark,
+.videos-page .site-header .brand-top-logo.is-on-dark,
+.contact-page .site-header .brand-top-logo.is-on-dark {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(12, 12, 14, 0.82);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+}
+
+.home-page .site-header .brand-top-logo.is-on-dark .clikzz-nav-wordmark,
+.work-page .site-header .brand-top-logo.is-on-dark .static-header-logo,
+.videos-page .site-header .brand-top-logo.is-on-dark .static-header-logo,
+.contact-page .site-header .brand-top-logo.is-on-dark .static-header-logo {
+  color: #ffffff !important;
+}
+
+.home-page .site-header .brand-top-logo.is-on-light .clikzz-nav-wordmark {
+  color: #123d2e !important;
+}
+
+.videos-page .site-header .brand-top-logo.is-on-light .static-header-logo {
+  color: #18181b !important;
+}
+
+.videos-main,
+.editorial-contact-page {
+  padding-top: max(96px, 10vh);
+}
+
+.editorial-touch-section {
+  position: relative;
+  z-index: 1;
 }
 
 .home-page .site-header .desktop-nav,
@@ -131,8 +186,9 @@
   .work-page .site-header .brand-top-logo,
   .videos-page .site-header .brand-top-logo,
   .contact-page .site-header .brand-top-logo {
-    top: 18px;
-    left: 18px;
+    top: 12px;
+    left: 14px;
+    padding: 7px 12px;
   }
 
   .floating-dock {
@@ -155,11 +211,16 @@
     background: #123d2e !important;
   }
 
+  .home-page .site-header .menu-toggle.is-on-dark span,
   .home-page .site-header .menu-toggle.is-open span,
   .work-page .site-header .menu-toggle span,
-  .videos-page .site-header .menu-toggle span,
+  .videos-page .site-header .menu-toggle.is-on-dark span,
   .contact-page .site-header .menu-toggle span {
     background: #ffffff !important;
+  }
+
+  .videos-page .site-header .menu-toggle.is-on-light span {
+    background: #18181b !important;
   }
 
   .mobile-menu {

@@ -31,7 +31,7 @@
           if (/^\s+$/.test(token)) {
             const spaceSpan = document.createElement("span");
             spaceSpan.className = "gs-char";
-            spaceSpan.style.setProperty("--gs-i", String(counter.index++));
+            spaceSpan.style.setProperty("--gs-i", String(Math.min(counter.index++, 10)));
             spaceSpan.innerHTML = "&nbsp;";
             frag.appendChild(spaceSpan);
           } else {
@@ -40,7 +40,7 @@
             for (const ch of Array.from(token)) {
               const charSpan = document.createElement("span");
               charSpan.className = "gs-char";
-              charSpan.style.setProperty("--gs-i", String(counter.index++));
+              charSpan.style.setProperty("--gs-i", String(Math.min(counter.index++, 10)));
               charSpan.textContent = ch;
               wordSpan.appendChild(charSpan);
             }
@@ -83,15 +83,18 @@
 
   if (reduced) return;
 
-  // Observe standard page/scroll headings
+  // Observe standard page/scroll headings — reveal once and stay legible
   if (scrollTargets.length && "IntersectionObserver" in window) {
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          entry.target.classList.toggle("is-gs-visible", entry.isIntersecting);
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-gs-visible");
+            io.unobserve(entry.target);
+          }
         });
       },
-      { threshold: 0.15, rootMargin: "0px 0px -4% 0px" },
+      { threshold: 0.08, rootMargin: "0px 0px -2% 0px" },
     );
 
     scrollTargets.forEach((el) => io.observe(el));

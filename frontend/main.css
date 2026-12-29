@@ -3806,8 +3806,12 @@ html:has(.home-page) {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
 }
 
-.home-page .clikzz-nav-wordmark {
+.home-page .brand-top-logo:not(.is-on-dark) .clikzz-nav-wordmark {
   color: #123d2e !important;
+}
+
+.home-page .brand-top-logo.is-on-dark .clikzz-nav-wordmark {
+  color: #ffffff !important;
 }
 
 .home-page .desktop-nav a {

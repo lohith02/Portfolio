@@ -11,8 +11,12 @@
   padding-left: clamp(16px, 2vw, 28px);
 }
 
-.home-page .clikzz-nav-wordmark {
+.home-page .brand-top-logo:not(.is-on-dark) .clikzz-nav-wordmark {
   color: #123d2e !important;
+}
+
+.home-page .brand-top-logo.is-on-dark .clikzz-nav-wordmark {
+  color: #ffffff !important;
 }
 
 .glyph-portal__track {
