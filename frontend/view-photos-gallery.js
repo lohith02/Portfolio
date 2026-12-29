@@ -144,7 +144,7 @@ function initGallery() {
         { src: "assets/automotive/automotive-22.jpg", title: "Flame Roll", sub: "Wide rear profile of white Civic throwing massive gravel-lit flames" },
         { src: "assets/automotive/automotive-24.jpg", title: "Mandala Stance", sub: "Hand-drawn bronze mandala wrap paired with white five-spoke wheels" },
         { src: "assets/automotive/automotive-27.jpg", title: "Lucifer Wing", sub: "Rear profile with GT wing, Batman badge, and dual exhaust tips" },
-        { src: "assets/automotive/automotive-28.jpg", title: "Auto Show Frame", sub: "Original full-resolution Auto Show capture (DSC00517)" },
+        { src: "assets/automotive/automotive-28.jpg", title: "Auto Show Feature", sub: "Stance and lighting detail captured at an open-air auto show" },
 
         // Panoramic Banner
         { src: "assets/automotive/automotive-5.jpg", title: "Z-Customs Bay", sub: "Exposed purple engine bay and custom strut bar detail" }
@@ -275,7 +275,16 @@ function initGallery() {
       const item = document.createElement("div");
       const isWideSpan = idx % 7 === 1 || idx % 7 === 4;
       item.className = isWideSpan ? "collection-photo-item is-wide-span" : "collection-photo-item";
+      item.setAttribute("tabindex", "0");
+      item.setAttribute("role", "button");
+      item.setAttribute("aria-label", `${photo.title} — ${photo.sub}`);
       item.style.setProperty("--photo-stagger", `${grid.children.length * 75}ms`);
+      item.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          item.click();
+        }
+      });
       item.addEventListener("click", () => {
         const cardIndex = Array.from(grid.querySelectorAll(".collection-photo-item")).indexOf(item);
         if (!grid.classList.contains("is-invincia-collection") && cardIndex !== activePhotoIndex) {
@@ -319,17 +328,46 @@ function initGallery() {
       window.triggerWordEntrance(document.querySelector(".collection-hero-intro"));
     }
 
+    // Per-gallery SEO & Open Graph tags
+    const seoTitle = `${selected.title} — CLKZZZ Photography Archive`;
+    const seoDesc = `${selected.sub} Photographed by Lohith M (CLKZZZ). Based in India. Available for travel.`;
+    document.title = seoTitle;
+    const setMeta = (selector, val) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute("content", val);
+    };
+    setMeta('meta[name="description"]', seoDesc);
+    setMeta('meta[property="og:title"]', seoTitle);
+    setMeta('meta[property="og:description"]', seoDesc);
+    if (selected.photos[0]?.src) {
+      setMeta('meta[property="og:image"]', selected.photos[0].src.split("?")[0]);
+    }
+
+    window.scrollTo({ top: 0, behavior: "auto" });
+
     // Re-bind lightbox
     if (typeof initLightbox === "function") {
       initLightbox();
     }
   }
 
-  // Read hash from URL
-  function handleHash() {
-    const raw = window.location.hash.replace("#", "").trim();
-    const hash = raw && collections[raw] ? raw : "automotive";
-    loadCollection(hash);
+  function resolveSlug() {
+    const pathMatch = window.location.pathname.match(/^\/work\/([^/]+)\/?$/i);
+    if (pathMatch) {
+      return pathMatch[1].toLowerCase();
+    }
+    const rawHash = window.location.hash.replace("#", "").trim().toLowerCase();
+    return rawHash || "automotive";
+  }
+
+  // Read route path or hash from URL; unknown slugs show 404
+  function handleRoute() {
+    const slug = resolveSlug();
+    if (!collections[slug]) {
+      window.location.replace("/404.html");
+      return;
+    }
+    loadCollection(slug);
   }
 
   // Add click listeners to pills to guarantee instant response
@@ -337,6 +375,12 @@ function initGallery() {
     pill.addEventListener("click", (e) => {
       const targetSlug = pill.getAttribute("data-col");
       if (targetSlug && collections[targetSlug]) {
+        e.preventDefault();
+        if (window.location.pathname.startsWith("/work/")) {
+          window.history.pushState(null, "", `/work/${targetSlug}`);
+        } else {
+          window.location.hash = `#${targetSlug}`;
+        }
         loadCollection(targetSlug);
       }
     });
@@ -346,8 +390,9 @@ function initGallery() {
   document.querySelector("[data-shelf-next]")?.addEventListener("click", () => goShelfStep(1));
   window.addEventListener("resize", updateShelf);
 
-  window.addEventListener("hashchange", handleHash);
-  handleHash();
+  window.addEventListener("hashchange", handleRoute);
+  window.addEventListener("popstate", handleRoute);
+  handleRoute();
 }
 
 if (document.readyState === "loading") {

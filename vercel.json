@@ -42,6 +42,22 @@
     {
       "source": "/admin-login",
       "destination": "/admin-login.html"
+    },
+    {
+      "source": "/work/invincia",
+      "destination": "/view-photos.html"
+    },
+    {
+      "source": "/work/portraits",
+      "destination": "/view-photos.html"
+    },
+    {
+      "source": "/work/automotive",
+      "destination": "/view-photos.html"
+    },
+    {
+      "source": "/work/kal-utsav",
+      "destination": "/view-photos.html"
     }
   ]
 }
