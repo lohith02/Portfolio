@@ -2797,9 +2797,8 @@ footer.marea-footer .tagline {
 
 .video-grid--paired {
   max-width: 1180px;
-  grid-template-columns: minmax(0, 1.65fr) minmax(260px, 340px);
-  align-items: start;
-  justify-content: center;
+  grid-template-columns: minmax(0, 1.72fr) minmax(260px, 0.96fr);
+  align-items: stretch;
   gap: 32px;
 }
 
@@ -2841,58 +2840,21 @@ footer.marea-footer .tagline {
 .video-card.video-card-portrait .video-frame,
 .video-card.is-portrait .video-frame {
   aspect-ratio: 9 / 16;
-  max-height: none;
+  max-height: 600px;
+}
+
+.video-grid--paired .video-frame {
+  flex: 1;
 }
 
 .video-grid--paired .video-card-landscape .video-frame {
   aspect-ratio: 16 / 9;
-  width: 100%;
-  height: auto;
+  min-height: 360px;
 }
 
 .video-grid--paired .video-card-portrait .video-frame {
   aspect-ratio: 9 / 16;
-  width: 100%;
-  height: auto;
-}
-
-.video-poster-btn--placeholder {
-  background:
-    radial-gradient(circle at 22% 18%, rgba(176, 141, 87, 0.22), transparent 46%),
-    radial-gradient(circle at 82% 85%, rgba(255, 255, 255, 0.08), transparent 44%),
-    linear-gradient(155deg, #1a1a1f 0%, #0d0d10 100%);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-end;
-  padding: 24px;
-  text-align: left;
-}
-
-.video-poster-copy {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  max-width: 85%;
-  padding-right: 12px;
-}
-
-.video-poster-kicker {
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  font-weight: 600;
-  text-transform: uppercase;
-  color: #d7a665;
-}
-
-.video-poster-title {
-  font-family: var(--sans);
-  font-size: clamp(18px, 2vw, 26px);
-  font-weight: 600;
-  line-height: 1.15;
-  color: #f4f4f5;
+  max-height: none;
 }
 
 .video-poster-btn {
@@ -3010,36 +2972,13 @@ video:-ms-fullscreen,
 }
 
 .video-meta {
-  padding: 22px 24px;
+  padding: 24px 28px;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-start;
-  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   background: var(--bg-cream-card, #ECEBE6);
   border-top: 1px solid var(--line-cream, rgba(26, 26, 26, 0.08));
-}
-
-.video-meta-kicker {
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  font-weight: 600;
-  color: #8c6a38;
-}
-
-.video-meta-desc {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: #3f3f46;
-}
-
-.video-meta-ratio {
-  margin-top: 2px;
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  font-weight: 600;
-  color: #52525b;
 }
 
 .video-meta span:first-child {

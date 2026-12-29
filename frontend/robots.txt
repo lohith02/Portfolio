@@ -1,7 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /admin
-Disallow: /admin-login
-Disallow: /api/
-
-Sitemap: https://portfolio-lohith22.vercel.app/sitemap.xml

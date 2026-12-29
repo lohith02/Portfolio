@@ -22,7 +22,6 @@
   <link rel="stylesheet" href="GooeyNav.css?v=compact_nav_v2" />
   <link rel="stylesheet" href="TechText.css?v=touch_editorial" />
   <link rel="stylesheet" href="floating-dock.css?v=mobile_320_767_20261228" />
-  <link rel="stylesheet" href="sections-enhancements.css?v=20261229" />
 </head>
 <body id="top" class="contact-page">
   <script src="loader.js"></script>
@@ -64,24 +63,18 @@
 
   <main class="contact-main editorial-contact-page">
     <div class="editorial-touch-container">
-      <!-- Left Column: Simple Garamond Headline with visible contact details -->
+      <!-- Left Column: Simple Garamond Headline with Modern Art Emblem -->
       <div class="editorial-touch-left">
         <div class="touch-static-lockup">
           <div class="touch-title-line">LET’S</div>
           <div class="touch-title-line">GET IN</div>
           <div class="touch-title-line">TOUCH</div>
         </div>
-        <div class="contact-direct-list" aria-label="Direct contact details">
-          <p class="contact-direct-location" data-contact-text="location">Based in India. Available for travel.</p>
-          <a data-contact-link="email" data-contact-text="email" href="mailto:bilimaggalohith2005@gmail.com" class="contact-direct-item">bilimaggalohith2005@gmail.com</a>
-          <a data-contact-link="whatsapp" href="https://wa.me/916360248510?text=Hi%20Lohith%2C%20I%20would%20like%20to%20enquire%20about%20a%20shoot." target="_blank" rel="noopener" class="contact-direct-item">WhatsApp: <span data-contact-text="whatsapp">+91 6360248510</span></a>
-          <a data-contact-link="instagram" href="https://www.instagram.com/_clkzzz___/" target="_blank" rel="noopener" class="contact-direct-item">Instagram: <span data-contact-text="instagram">@_clkzzz___</span></a>
-        </div>
       </div>
 
-      <!-- Right Column: Editorial Minimal Underline Form -->
+      <!-- Right Column: Editorial Minimal Underline Form (Matching Reference Image) -->
       <div class="editorial-contact-form-wrap">
-        <form class="editorial-underline-form" id="inquiry-form" novalidate>
+        <form class="editorial-underline-form" id="inquiry-form">
           <div class="editorial-input-group">
             <label for="input-name">FULL NAME *</label>
             <input id="input-name" name="name" type="text" autocomplete="name" placeholder="Enter your full name" required />
@@ -93,8 +86,8 @@
               <input id="input-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
             </div>
             <div class="editorial-input-group">
-              <label for="input-phone">PHONE / WHATSAPP *</label>
-              <input id="input-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required />
+              <label for="input-phone">PHONE</label>
+              <input id="input-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91" />
             </div>
           </div>
 
@@ -103,42 +96,23 @@
               <label for="input-service">SERVICE NEEDED *</label>
               <select id="input-service" name="service" required>
                 <option value="">Select a service category</option>
-                <option>Portrait Photography</option>
-                <option>Traditional &amp; Ethnic Shoots</option>
-                <option>Events &amp; Functions</option>
-                <option>Pre-wedding &amp; Couple Shoots</option>
-                <option>Automotive Photography</option>
-                <option>Reels &amp; Short Videos</option>
-                <option>Photo Editing &amp; Retouching</option>
+                <option>Portrait photography</option>
+                <option>Traditional &amp; ethnic shoots</option>
+                <option>Events &amp; functions</option>
+                <option>Pre-wedding &amp; couple shoots</option>
+                <option>Reels &amp; short videos</option>
+                <option>Photo editing &amp; retouching</option>
               </select>
             </div>
-            <div class="editorial-input-group">
-              <label for="input-date">PREFERRED DATE</label>
-              <input id="input-date" name="date" type="date" />
-            </div>
-          </div>
-
-          <div class="editorial-input-row">
             <div class="editorial-input-group">
               <label for="input-location">CITY / VENUE</label>
               <input id="input-location" name="location" type="text" placeholder="e.g. Venue or city" />
-            </div>
-            <div class="editorial-input-group">
-              <label for="input-budget">BUDGET RANGE</label>
-              <select id="input-budget" name="budget">
-                <option value="">Select budget range</option>
-                <option>Under ₹7,000</option>
-                <option>₹7,000–₹12,000</option>
-                <option>₹12,000–₹20,000</option>
-                <option>₹20,000+</option>
-                <option>Not sure yet</option>
-              </select>
             </div>
           </div>
 
           <div class="editorial-input-group">
             <label for="input-details">REQUIREMENTS *</label>
-            <textarea id="input-details" name="details" rows="3" placeholder="Share your shoot requirements, preferred date, venue, and any references..." required></textarea>
+            <textarea id="input-details" name="details" rows="3" placeholder="Share your shoot requirements, preferred date, location, and any references..." required></textarea>
           </div>
 
           <div class="editorial-form-action-row">
@@ -148,12 +122,13 @@
               </svg>
               <span>WHATSAPP DIRECT</span>
             </a>
-            <button class="editorial-submit-arrow-btn editorial-submit-labeled-btn" type="submit" id="submit-inquiry-btn">
-              <span class="submit-btn-label">Send Inquiry</span>
-              <span aria-hidden="true">&rarr;</span>
+            <button class="editorial-submit-arrow-btn" type="submit" aria-label="Send Inquiry">
+              <svg width="40" height="20" viewBox="0 0 40 20" fill="none">
+                <path d="M0 10H38M38 10L28 2M38 10L28 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
             </button>
           </div>
-          <p class="form-status" id="form-status" role="status" aria-live="polite" style="text-align:right; font-size: 13px;"></p>
+          <p class="form-status" id="form-status" role="status" style="text-align:right; font-size: 13px;"></p>
         </form>
       </div>
     </div>
@@ -164,6 +139,7 @@
     <div class="cyber-footer-inner">
       <a href="index.html" class="cyber-footer-logo" aria-label="CLKZZZ Home">
         <span class="cyber-logo-text">CLKZZZ</span>
+        <span class="cyber-logo-badge">&reg;</span>
       </a>
 
       <div class="cyber-footer-action-row">
@@ -190,9 +166,8 @@
         </a>
       </div>
 
-      <p class="cyber-footer-services">Portrait Photography &bull; Traditional &amp; Ethnic Shoots &bull; Events &amp; Functions &bull; Pre-wedding &amp; Couple Shoots &bull; Automotive Photography &bull; Reels &amp; Short Videos &bull; Photo Editing &amp; Retouching</p>
       <div class="cyber-footer-copyright">
-        <span data-contact-text="location">Based in India. Available for travel.</span> &bull; <span>&copy; 2026 CLKZZZ. All rights reserved.</span>
+        <span data-contact-text="location">Based in India. Available for travel.</span> &bull; <span>Copyright &copy; 2026 CLKZZZ, Inc. All Rights Reserved.</span>
       </div>
     </div>
   </footer>
