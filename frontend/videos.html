@@ -75,47 +75,69 @@
     <section class="videos-intro">
       <p class="section-label">MOTION / FILMS</p>
       <h1>Stories in<br /><em>motion.</em></h1>
-      <p class="videos-lede">A growing archive of films, event edits and moving images. Replace each source with your own video when it is ready.</p>
+      <p class="videos-lede">A growing archive of films, event edits and moving images.</p>
     </section>
 
-    <section class="video-grid" aria-label="Video portfolio">
-      <!-- FEATURED FILM (GOOGLE DRIVE) -->
-      <article class="video-card video-card-featured">
+    <section class="video-grid video-grid--paired" aria-label="Video portfolio">
+      <!-- VIDEO 01: BIRTHDAY CELEBRATION FILM (16:9 LANDSCAPE) -->
+      <article
+        class="video-card video-card-landscape"
+        data-embed-src="https://drive.google.com/file/d/1JMLiatID-vkFpiUtGi6XSomDysP2IK9Q/preview"
+        data-embed-title="Birthday Celebration Film"
+      >
         <div class="video-frame">
-          <iframe
-            src="https://drive.google.com/file/d/1JMLiatID-vkFpiUtGi6XSomDysP2IK9Q/preview"
-            title="Featured Motion Film"
-            allow="autoplay; fullscreen"
-            allowfullscreen
-            loading="lazy"
-            style="width: 100%; height: 100%; border: 0; display: block;"
-          ></iframe>
-          <span class="video-placeholder">FEATURE FILM</span>
+          <button type="button" class="video-poster-btn" aria-label="Play Birthday Celebration Film">
+            <img
+              src="assets/portfolio-hero-clean.jpg"
+              alt="Birthday Celebration Film poster"
+              class="video-poster-img"
+              loading="eager"
+              decoding="async"
+            />
+            <span class="video-poster-scrim" aria-hidden="true"></span>
+            <span class="video-play-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+          </button>
+          <span class="video-placeholder">EVENT FILM &bull; 16:9</span>
         </div>
         <div class="video-meta">
-          <span>01 / FEATURED FILM</span>
-          <h2>Featured <em>Motion</em></h2>
-          <span>ARCHIVE FILM</span>
+          <span>01 / EVENT FILM</span>
+          <h2>Birthday <em>Celebration</em> Film</h2>
+          <span>16:9 LANDSCAPE</span>
         </div>
       </article>
 
-      <!-- VIDEO 02 (GOOGLE DRIVE) -->
-      <article class="video-card">
+      <!-- VIDEO 02: LITTLE MOMENTS DOCUMENTARY (9:16 VERTICAL) -->
+      <article
+        class="video-card video-card-portrait is-portrait"
+        data-embed-src="https://drive.google.com/file/d/1yKFuvbeE31Nb5e5UNqZYFsymDS-nvrNJ/preview"
+        data-embed-title="Little Moments — Documentary Short"
+      >
         <div class="video-frame">
-          <iframe
-            src="https://drive.google.com/file/d/1yKFuvbeE31Nb5e5UNqZYFsymDS-nvrNJ/preview"
-            title="Motion Reel 02"
-            allow="autoplay; fullscreen"
-            allowfullscreen
-            loading="lazy"
-            style="width: 100%; height: 100%; border: 0; display: block;"
-          ></iframe>
-          <span class="video-placeholder">FILM</span>
+          <button type="button" class="video-poster-btn" aria-label="Play Little Moments — Documentary Short">
+            <img
+              src="assets/documentary/baby-poster.jpg"
+              alt="Little Moments — Documentary Short poster"
+              class="video-poster-img"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="video-poster-scrim" aria-hidden="true"></span>
+            <span class="video-play-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+          </button>
+          <span class="video-placeholder">SHORT FILM &bull; 9:16</span>
         </div>
         <div class="video-meta">
-          <span>02 / MOTION</span>
-          <h2>Motion <em>Reel</em></h2>
-          <span>ARCHIVE FILM</span>
+          <span>02 / DOCUMENTARY SHORT</span>
+          <h2>Little Moments &mdash; <em>Documentary</em></h2>
+          <span>9:16 VERTICAL</span>
         </div>
       </article>
     </section>
@@ -160,6 +182,7 @@
   </footer>
 
   <script src="contact-config.js"></script>
+  <script src="videos.js"></script>
   <script src="gooey-nav.js"></script>
   <script src="floating-dock.js"></script>
   <script src="gradual-spacing.js?v=20261205"></script>
