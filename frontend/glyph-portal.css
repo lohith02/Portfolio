@@ -68,26 +68,68 @@
   mix-blend-mode: soft-light;
 }
 
+.glyph-portal__hero-media {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 72%;
+  height: 100%;
+  opacity: var(--gp-hero-photo-opacity, 0);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 12%, rgba(0, 0, 0, 0.88) 28%, #000 40%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 12%, rgba(0, 0, 0, 0.88) 28%, #000 40%);
+}
+
+.glyph-portal__hero-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
+.glyph-portal__scene-scrim {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  opacity: var(--gp-hero-photo-opacity, 0);
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(9, 43, 33, 0.45) 0%, transparent 26%),
+    linear-gradient(
+      90deg,
+      rgba(9, 43, 33, 0.96) 0%,
+      rgba(9, 43, 33, 0.86) 24%,
+      rgba(9, 43, 33, 0.28) 44%,
+      rgba(9, 43, 33, 0.04) 64%,
+      rgba(9, 43, 33, 0.02) 100%
+    );
+}
+
 .glyph-portal__scene-glow {
   position: absolute;
+  z-index: 1;
   top: 50%;
   left: 50%;
   width: min(78vw, 1000px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: rgba(57, 133, 87, 0.16);
+  background: rgba(57, 133, 87, 0.14);
   filter: blur(100px);
   transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
 .glyph-portal__scene-copy {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   top: 50%;
-  left: clamp(24px, 8vw, 128px);
-  width: min(760px, 82vw);
+  left: clamp(24px, 5vw, 76px);
+  width: min(36vw, 480px);
   opacity: 0;
-  transform: translateY(-42%);
+  transform: translateY(-50%);
   will-change: opacity, transform;
 }
 
@@ -104,11 +146,53 @@
 }
 
 .glyph-portal__scene-copy h2 {
-  max-width: 760px;
+  max-width: 480px;
   margin: 0;
-  font: 400 clamp(3rem, 8vw, 7.3rem)/0.98 "Archivo Black", "Arial Black", sans-serif;
-  letter-spacing: -0.065em;
+  font: 400 clamp(2.4rem, 4.9vw, 4.5rem)/1.03 "Archivo Black", "Arial Black", sans-serif;
+  letter-spacing: -0.055em;
   text-wrap: balance;
+  color: #f5f7f2;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 767px) {
+  .glyph-portal__hero-media {
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .glyph-portal__hero-img {
+    object-position: 52% 40%;
+  }
+
+  .glyph-portal__scene-scrim {
+    background: linear-gradient(
+      to top,
+      rgba(9, 43, 33, 0.94) 0%,
+      rgba(9, 43, 33, 0.72) 22%,
+      rgba(9, 43, 33, 0.14) 44%,
+      rgba(9, 43, 33, 0.04) 100%
+    );
+  }
+
+  .glyph-portal__scene-copy {
+    top: auto;
+    bottom: max(32px, env(safe-area-inset-bottom));
+    left: 20px;
+    right: 20px;
+    width: auto;
+    transform: none;
+  }
+
+  .glyph-portal__scene-copy h2 {
+    max-width: 320px;
+    font-size: clamp(2rem, 8.8vw, 2.75rem);
+    line-height: 1.04;
+  }
 }
 
 .glyph-portal__scene-copy > p:not(.glyph-portal__scene-eyebrow) {

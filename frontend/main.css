@@ -5021,6 +5021,8 @@ html:has(.home-page) {
   letter-spacing: 0.02em;
   color: rgba(255, 255, 255, 0.6);
   margin-top: 10px;
+  width: 100%;
+  text-align: center;
 }
 
 /* Mobile & Responsive Adjustments */

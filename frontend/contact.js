@@ -36,12 +36,14 @@ if (whatsappBtn && inquiryForm) {
     const data = new FormData(inquiryForm);
     const name = (data.get('name') || '').toString().trim();
     const service = (data.get('service') || '').toString().trim();
+    const date = (data.get('date') || '').toString().trim();
     const location = (data.get('location') || '').toString().trim();
     const details = (data.get('details') || '').toString().trim();
 
     const lines = [CONTACT.whatsappPrefill || 'Hi Lohith, I would like to enquire about a shoot.'];
     if (name) lines.push(`Name: ${name}`);
     if (service) lines.push(`Service: ${service}`);
+    if (date) lines.push(`Preferred Date: ${date}`);
     if (location) lines.push(`City / Venue: ${location}`);
     if (details) lines.push(`Requirements: ${details}`);
 
@@ -58,6 +60,7 @@ if (inquiryForm) {
     const email = (data.get('email') || '').toString().trim();
     const phone = (data.get('phone') || '').toString().trim();
     const service = (data.get('service') || '').toString().trim();
+    const date = (data.get('date') || '').toString().trim();
     const location = (data.get('location') || '').toString().trim();
     const details = (data.get('details') || '').toString().trim();
 
@@ -82,7 +85,7 @@ if (inquiryForm) {
       const apiRes = await fetch(`${apiUrl}/api/inquiries`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, phone, service, location, details })
+        body: JSON.stringify({ name, email, phone, service, date, location, details })
       });
       if (apiRes.ok) {
         const result = await apiRes.json().catch(() => ({}));
@@ -110,7 +113,7 @@ if (inquiryForm) {
     } else if (formStatus) {
       const mailtoSubject = encodeURIComponent(`Shoot Inquiry: ${service || 'Photography'} — ${name}`);
       const mailtoBody = encodeURIComponent(
-        `Full Name: ${name}\nEmail: ${email}\nPhone: ${phone || 'Not provided'}\nService Needed: ${service}\nCity / Venue: ${location || 'Not specified'}\n\nProject Brief:\n${details}`
+        `Full Name: ${name}\nEmail: ${email}\nPhone: ${phone || 'Not provided'}\nService Needed: ${service}\nPreferred Date: ${date || 'Not specified'}\nCity / Venue: ${location || 'Not specified'}\n\nProject Brief:\n${details}`
       );
       formStatus.innerHTML = `Could not reach mail service. <a href="mailto:${OWNER_EMAIL}?subject=${mailtoSubject}&body=${mailtoBody}" style="color:#d7a665;text-decoration:underline;">Send directly via email</a>.`;
       formStatus.style.color = '#f87171';

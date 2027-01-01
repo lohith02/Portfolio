@@ -15,6 +15,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="assets/touch-art-emblem.svg" />
   <link rel="icon" type="image/png" href="assets/touch-art-emblem.png" />
+  <link rel="preload" as="image" type="image/webp" href="assets/hero-couple-embrace-desktop.webp" media="(min-width: 768px)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="assets/hero-couple-embrace-mobile.webp" media="(max-width: 767px)" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -94,9 +96,21 @@
       <div class="glyph-portal__track" data-gp-track>
         <div class="glyph-portal__pin" data-gp-pin>
           <div class="glyph-portal__scene">
+            <picture class="glyph-portal__hero-media">
+              <source media="(max-width: 767px)" srcset="assets/hero-couple-embrace-mobile.webp" type="image/webp">
+              <img
+                src="assets/hero-couple-embrace-desktop.webp"
+                alt="A couple in traditional clothing sharing a tender embrace, photographed by CLKZZZ"
+                class="glyph-portal__hero-img"
+                width="1920"
+                height="1280"
+                fetchpriority="high"
+                decoding="async"
+              >
+            </picture>
+            <div class="glyph-portal__scene-scrim" aria-hidden="true"></div>
             <div class="glyph-portal__scene-glow" aria-hidden="true"></div>
             <div class="glyph-portal__scene-copy" data-gp-reveal aria-hidden="true" inert>
-              <p class="glyph-portal__scene-eyebrow">CLKZZZ / THE VISUAL ARCHIVE</p>
               <h2>Every frame holds a feeling.</h2>
             </div>
           </div>
@@ -129,7 +143,7 @@
               <span data-gp-hit-letter>C</span><span data-gp-hit-letter>L</span><span data-gp-hit-letter>K</span><span
                 data-gp-hit-letter>Z</span><span data-gp-hit-letter>Z</span><span data-gp-hit-letter>Z</span>
             </h1>
-            <p class="glyph-portal__tagline">Stories in light, motion, and character.</p>
+            <p class="glyph-portal__tagline">Stories through Lens...</p>
             <a class="glyph-portal__enter glyph-portal__scroll-cue" href="#archived-works"
               aria-label="Scroll down page">
               <span class="scroll-cue-arrow scroll-cue-arrow--left" aria-hidden="true">&darr;</span>
@@ -161,7 +175,7 @@
               <span>LIVE EVENT</span>
               <span class="orbit-card-stack__stat">Live energy</span>
             </span>
-            <img src="assets/invincia/invincia-27.jpg" alt="" class="orbit-card-stack__cover-img" aria-hidden="true"
+            <img src="assets/invincia/invincia-cover.jpg" alt="" class="orbit-card-stack__cover-img" aria-hidden="true"
               loading="lazy" />
             <span class="orbit-card-stack__card-copy">
               <span class="orbit-card-stack__role">Festival archive</span>
@@ -181,8 +195,8 @@
               <span>PORTRAITS</span>
               <span class="orbit-card-stack__stat">People</span>
             </span>
-            <img src="assets/portraits/media_1794279770790_7010941b.jpg" alt="" class="orbit-card-stack__cover-img"
-              aria-hidden="true" loading="lazy" />
+            <img src="assets/portraits/portraits-cover.jpg" alt="" class="orbit-card-stack__cover-img"
+              aria-hidden="true" loading="lazy" style="object-position: center 22%;" />
             <span class="orbit-card-stack__card-copy">
               <span class="orbit-card-stack__role">Portrait archive</span>
               <span class="orbit-card-stack__name">Portraits in Stillness</span>
@@ -221,7 +235,7 @@
               <span>CULTURAL</span>
               <span class="orbit-card-stack__stat">Culture</span>
             </span>
-            <img src="assets/kal-utsav/kal-utsav-cover.jpg" alt="" class="orbit-card-stack__cover-img"
+            <img src="assets/kal-utsav/kal-utsav-cover.jpg?v=20261229" alt="" class="orbit-card-stack__cover-img"
               aria-hidden="true" loading="lazy" />
             <span class="orbit-card-stack__card-copy">
               <span class="orbit-card-stack__role">Festival archive</span>
@@ -356,7 +370,7 @@
 
       <!-- Copyright Notice -->
       <div class="cyber-footer-copyright">
-        <span data-contact-text="location">Based in India. Available for travel.</span> &bull; <span>Copyright &copy; 2026 CLKZZZ, Inc. All Rights Reserved.</span>
+        <span>Copyright &copy; 2026 CLKZZZ, Inc. All Rights Reserved.</span>
       </div>
     </div>
   </footer>

@@ -272,7 +272,7 @@
   height: 100%;
   object-fit: cover;
   opacity: 0.52;
-  filter: saturate(1.05) contrast(1.04);
+  filter: grayscale(1) contrast(1.06);
   mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0.92) 44%, rgba(0, 0, 0, 0.14) 100%);
   -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0.92) 44%, rgba(0, 0, 0, 0.14) 100%);
   pointer-events: none;

@@ -126,6 +126,8 @@
     const coverOpacity = 1 - smooth(0.72, 0.82, progress);
     const introOpacity = 1 - smooth(0.02, 0.16, progress);
     const revealOpacity = smooth(0.78, 0.92, progress);
+    const heroPhotoOpacity = smooth(0.08, 0.42, progress);
+    root.style.setProperty("--gp-hero-photo-opacity", heroPhotoOpacity.toFixed(3));
     art.style.opacity = String(coverOpacity);
     intro.style.opacity = String(introOpacity);
     intro.style.pointerEvents = progress < 0.16 ? "auto" : "none";
